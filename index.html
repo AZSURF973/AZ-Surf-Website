@@ -201,7 +201,7 @@
       <!-- HOLIDAY & BIRTHDAY COUNTDOWN BANNERS -->
       <div id="holiday-countdown-banner" class="hidden bg-gradient-to-r from-[#141414] via-[#1A1A1A] to-[#DA291C]/20 border border-[#DA291C]/40 rounded-xl p-4 flex-wrap items-center justify-between gap-3 shadow-xl text-xs sm:text-sm text-white font-medium">
       </div>
-      <div id="birthday-countdown-banner" class="hidden bg-gradient-to-r from-[#141414] via-[#1A1A1A] to-[#DA291C]/20 border border-[#DA291C]/40 rounded-xl p-4 flex-wrap items-center justify-between gap-3 shadow-xl text-xs sm:text-sm text-white font-medium">
+      <div id="birthday-countdown-banner" class="hidden bg-gradient-to-r from-[#141414] via-[#1A1A1A] to-[#DA291C]/20 border border-[#DA291C]/40 rounded-xl p-4 flex-wrap items-center justify-between gap-3 shadow-xl text-xs sm:text-sm text-white font-medium cursor-pointer" onclick="openBirthdayShoutoutModal()">
       </div>
 
       <!-- MATCH COUNTDOWN & WEATHER WIDGET ROW -->
@@ -326,20 +326,20 @@
 
         <div class="space-y-2 mb-6 bg-black/50 p-4 rounded-xl border border-[#262626]">
           <div class="flex justify-between text-xs font-semibold">
-            <span class="text-slate-300"><span data-i18n="lbl_winrate">Win Rate</span>: <strong id="win-rate-pct" class="text-[#DA291C]">0%</strong></span>
+            <span class="text-slate-300"><span data-i18n="lbl_winrate">Win Rate</span>: <strong id="win-rate-pct" class="text-emerald-400">0%</strong></span>
             <span class="text-slate-400"><span id="goals-per-game">0.0</span> <span data-i18n="lbl_gpg">Goals / Game</span></span>
           </div>
           <div class="w-full bg-black rounded-full h-3 overflow-hidden flex border border-[#262626]">
-            <div id="bar-wins" class="bg-gradient-to-r from-[#DA291C] to-[#FF3333] h-full transition-all duration-500" style="width: 0%"></div>
-            <div id="bar-draws" class="bg-slate-600 h-full transition-all duration-500" style="width: 0%"></div>
-            <div id="bar-losses" class="bg-slate-800 h-full transition-all duration-500" style="width: 0%"></div>
+            <div id="bar-wins" class="bg-emerald-500 h-full transition-all duration-500" style="width: 0%"></div>
+            <div id="bar-draws" class="bg-amber-500 h-full transition-all duration-500" style="width: 0%"></div>
+            <div id="bar-losses" class="bg-rose-500 h-full transition-all duration-500" style="width: 0%"></div>
           </div>
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-center">
           <div class="bg-black border border-[#262626] p-3.5 rounded-xl shadow-inner">
             <span class="text-[10px] text-slate-400 font-bold uppercase block">Win %</span>
-            <span id="metric-win-pct" class="text-lg sm:text-xl font-black text-[#DA291C]">0%</span>
+            <span id="metric-win-pct" class="text-lg sm:text-xl font-black text-emerald-400">0%</span>
           </div>
           <div class="bg-black border border-[#262626] p-3.5 rounded-xl shadow-inner">
             <span class="text-[10px] text-slate-400 font-bold uppercase block" data-i18n="met_gd">Goal Diff</span>
@@ -347,7 +347,7 @@
           </div>
           <div class="bg-black border border-[#262626] p-3.5 rounded-xl shadow-inner">
             <span class="text-[10px] text-slate-400 font-bold uppercase block" data-i18n="met_gaa">Avg Goals Allowed</span>
-            <span id="metric-gaa" class="text-lg sm:text-xl font-black text-[#DA291C]">0.0</span>
+            <span id="metric-gaa" class="text-lg sm:text-xl font-black text-emerald-400">0.0</span>
           </div>
           <div class="bg-black border border-[#262626] p-3.5 rounded-xl shadow-inner">
             <span class="text-[10px] text-slate-400 font-bold uppercase block" data-i18n="met_total">Total Matches</span>
@@ -486,11 +486,11 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 bg-gradient-to-b from-black via-[#0A0A0A] to-black border-2 border-[#DA291C]/40 rounded-2xl p-4 relative min-h-[460px] sm:min-h-[520px] flex flex-col justify-between overflow-hidden shadow-2xl">
-          <div class="absolute inset-x-0 top-1/2 h-0.5 bg-[#DA291C]/30"></div>
-          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 border-2 border-[#DA291C]/30 rounded-full"></div>
-          <div class="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-20 border-b-2 border-x-2 border-[#DA291C]/30 rounded-b-xl"></div>
-          <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-48 h-20 border-t-2 border-x-2 border-[#DA291C]/30 rounded-t-xl"></div>
+        <div class="lg:col-span-2 bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-950 border-2 border-emerald-500/40 rounded-2xl p-4 relative min-h-[460px] sm:min-h-[520px] flex flex-col justify-between overflow-hidden shadow-2xl">
+          <div class="absolute inset-x-0 top-1/2 h-0.5 bg-white/40"></div>
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 border-2 border-white/40 rounded-full"></div>
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-20 border-b-2 border-x-2 border-white/40 rounded-b-xl"></div>
+          <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-48 h-20 border-t-2 border-x-2 border-white/40 rounded-t-xl"></div>
 
           <canvas id="pitch-drawing-canvas" class="absolute inset-0 z-20 w-full h-full cursor-crosshair touch-none"></canvas>
           <div id="pitch-slots-container" class="relative w-full h-[440px] sm:h-[500px] z-30 pointer-events-none"></div>
@@ -584,22 +584,22 @@
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
           <div class="bg-black border border-[#262626] p-4 rounded-xl shadow-inner">
             <span class="text-[10px] text-slate-400 font-bold uppercase block">Shot Conversion Rate</span>
-            <span id="adv-shot-conversion" class="text-xl font-black text-[#DA291C]">0%</span>
+            <span id="adv-shot-conversion" class="text-xl font-black text-emerald-400">0%</span>
             <span class="text-[9px] text-slate-500 block mt-0.5">Goals / Total Shots</span>
           </div>
           <div class="bg-black border border-[#262626] p-4 rounded-xl shadow-inner">
             <span class="text-[10px] text-slate-400 font-bold uppercase block">Goal Contribution Ratio</span>
-            <span id="adv-goal-contrib" class="text-xl font-black text-[#DA291C]">0.0</span>
+            <span id="adv-goal-contrib" class="text-xl font-black text-emerald-400">0.0</span>
             <span class="text-[9px] text-slate-500 block mt-0.5">(Goals + Assists) / Match</span>
           </div>
           <div class="bg-black border border-[#262626] p-4 rounded-xl shadow-inner">
             <span class="text-[10px] text-slate-400 font-bold uppercase block">Clean Sheet Rate</span>
-            <span id="adv-cleansheet-rate" class="text-xl font-black text-[#DA291C]">0%</span>
+            <span id="adv-cleansheet-rate" class="text-xl font-black text-emerald-400">0%</span>
             <span class="text-[9px] text-slate-500 block mt-0.5">Matches with 0 Goals Allowed</span>
           </div>
           <div class="bg-black border border-[#262626] p-4 rounded-xl shadow-inner">
             <span class="text-[10px] text-slate-400 font-bold uppercase block">Fair Play Discipline</span>
-            <span id="adv-fairplay" class="text-xl font-black text-[#DA291C]">0 Cards</span>
+            <span id="adv-fairplay" class="text-xl font-black text-emerald-400">0 Cards</span>
             <span class="text-[9px] text-slate-500 block mt-0.5">Total Yellow / Red Cards</span>
           </div>
         </div>
@@ -650,8 +650,9 @@
         <div class="absolute -right-10 -top-10 w-40 h-40 bg-[#DA291C]/10 rounded-full blur-3xl pointer-events-none"></div>
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#262626]">
           <div class="flex items-center space-x-4">
-            <div id="mystats-jersey" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#DA291C] to-[#FF3333] text-white font-mono font-black text-2xl flex items-center justify-center border-2 border-white/20 shadow-lg">
-              #0
+            <div id="mystats-jersey" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#DA291C] to-[#FF3333] text-white font-mono font-black text-2xl flex items-center justify-center border-2 border-white/20 shadow-lg relative overflow-hidden">
+              <span id="mystats-jersey-num-text">#0</span>
+              <img id="mystats-avatar-preview" src="" alt="Avatar" class="absolute inset-0 w-full h-full object-cover hidden" />
             </div>
             <div>
               <div class="flex items-center space-x-2">
@@ -663,14 +664,14 @@
           </div>
           <button onclick="openMyProfileModal()" class="bg-gradient-to-r from-[#DA291C] to-[#FF3333] hover:opacity-90 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md flex items-center space-x-1.5">
             <i data-lucide="edit-3" class="w-4 h-4"></i>
-            <span>Edit My Profile & Birthday</span>
+            <span>Edit My Profile & Trading Card</span>
           </button>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6 text-center">
           <div class="bg-black border border-[#262626] p-3.5 rounded-xl shadow-inner">
             <span class="text-[10px] text-slate-400 uppercase font-bold block">Goals</span>
-            <span id="mystats-goals" class="text-2xl font-black text-[#DA291C]">0</span>
+            <span id="mystats-goals" class="text-2xl font-black text-emerald-400">0</span>
           </div>
           <div class="bg-black border border-[#262626] p-3.5 rounded-xl shadow-inner">
             <span class="text-[10px] text-slate-400 uppercase font-bold block">Shots</span>
@@ -686,7 +687,7 @@
           </div>
           <div class="bg-black border border-[#262626] p-3.5 rounded-xl col-span-2 sm:col-span-1 shadow-inner">
             <span class="text-[10px] text-slate-400 uppercase font-bold block">Cards (Y / R)</span>
-            <span id="mystats-cards" class="text-2xl font-black text-[#DA291C]">0 / 0</span>
+            <span id="mystats-cards" class="text-2xl font-black text-amber-400">0 / 0</span>
           </div>
         </div>
 
@@ -722,7 +723,7 @@
           </div>
           <div class="bg-black/50 border border-[#262626] rounded-xl p-4">
             <span class="text-[10px] text-slate-400 uppercase font-bold block mb-1">Disciplinary Clean Record</span>
-            <span id="mystats-discipline" class="text-xl font-black text-[#DA291C]">Perfect 🟢</span>
+            <span id="mystats-discipline" class="text-xl font-black text-emerald-400">Perfect 🟢</span>
             <p class="text-[11px] text-slate-400 mt-1">Based on active yellow and red card counts.</p>
           </div>
         </div>
@@ -730,9 +731,10 @@
         <div class="bg-black/50 border border-[#262626] rounded-xl p-4 space-y-3">
           <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center space-x-2">
             <i data-lucide="user-check" class="w-4 h-4 text-[#DA291C]"></i>
-            <span>Custom Public Profile Details</span>
+            <span>Custom Trading Card Bio & Comments</span>
           </h4>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <p id="mystats-disp-bio" class="text-xs text-slate-200 italic bg-black p-3 rounded-xl border border-[#262626]">No custom bio written yet.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs pt-1">
             <div class="bg-black p-3 rounded-xl border border-[#262626]">
               <span class="text-slate-400 block mb-0.5">Nickname:</span>
               <strong id="mystats-disp-nickname" class="text-white text-sm">None set</strong>
@@ -766,9 +768,9 @@
       <p class="text-xs text-slate-400 mb-4">Read-only view of the current tactics board formation.</p>
 
       <!-- Mini Pitch Rendering -->
-      <div class="bg-black border-2 border-[#DA291C]/40 rounded-2xl p-3 relative h-80 flex flex-col justify-between overflow-hidden shadow-inner mb-4">
-        <div class="absolute inset-x-0 top-1/2 h-0.5 bg-[#DA291C]/30"></div>
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 border-2 border-[#DA291C]/30 rounded-full"></div>
+      <div class="bg-emerald-950 border-2 border-emerald-500/40 rounded-2xl p-3 relative h-80 flex flex-col justify-between overflow-hidden shadow-inner mb-4">
+        <div class="absolute inset-x-0 top-1/2 h-0.5 bg-white/40"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 border-2 border-white/40 rounded-full"></div>
         <div id="mini-pitch-slots" class="relative w-full h-full z-10 pointer-events-none"></div>
       </div>
 
@@ -811,20 +813,28 @@
     </div>
   </div>
 
-  <!-- MY PROFILE / SETTINGS MODAL -->
+  <!-- MY PROFILE / TRADING CARD EDIT MODAL -->
   <div id="my-profile-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-[#0A0A0A] border border-[#262626] rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+    <div class="bg-[#0A0A0A] border border-[#262626] rounded-2xl max-w-md w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
       <button onclick="toggleModal('my-profile-modal', false)" class="absolute top-4 right-4 text-slate-400 hover:text-white">
         <i data-lucide="x" class="w-6 h-6"></i>
       </button>
 
-      <h3 class="text-lg font-bold text-white mb-1">My Profile & Birthday Settings</h3>
-      <p class="text-xs text-slate-400 mb-4">Add your phone number for direct texting and your birthday for the team countdown!</p>
+      <h3 class="text-lg font-bold text-white mb-1">Edit My Profile & Trading Card</h3>
+      <p class="text-xs text-slate-400 mb-4">Upload your trading card photo, write a bio, add your phone & birthday!</p>
 
       <form id="my-profile-form" onsubmit="handleMyProfileSubmit(event)" class="space-y-3">
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Signed in as:</label>
           <p id="my-profile-identity" class="text-xs font-bold text-[#DA291C] bg-black p-2.5 rounded-xl border border-[#262626]"></p>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Trading Card Photo</label>
+          <input type="file" id="profile-avatar-input" accept="image/*" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-slate-300 file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#DA291C] file:text-white hover:file:opacity-90 cursor-pointer shadow-inner" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Trading Card Bio / Random Comments</label>
+          <textarea id="profile-bio" rows="3" placeholder="Tell us about yourself, favorite player, or fun facts..." class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner"></textarea>
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Optional Nickname</label>
@@ -835,7 +845,7 @@
           <input type="tel" id="profile-phone" placeholder="e.g. 6025550199" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Birthday (For Team Countdown)</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Birthday (For Team Countdown & Confetti)</label>
           <input type="date" id="profile-birthday" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
         </div>
 
@@ -843,9 +853,40 @@
           <button type="button" onclick="signOut()" class="px-3.5 py-2 text-xs text-[#DA291C] hover:text-white border border-[#DA291C]/30 rounded-xl font-semibold">Sign Out</button>
           <div class="space-x-2">
             <button type="button" onclick="toggleModal('my-profile-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl">Cancel</button>
-            <button type="submit" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow">Save Profile</button>
+            <button type="submit" id="save-profile-btn" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow">Save Profile</button>
           </div>
         </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BIRTHDAY SHOUTOUT & COMMENTS MODAL -->
+  <div id="birthday-shoutout-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#0A0A0A] border border-[#DA291C]/50 rounded-2xl max-w-md w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="toggleModal('birthday-shoutout-modal', false)" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+
+      <div class="text-center mb-5">
+        <span class="text-3xl">🎉🎂🎈</span>
+        <h3 id="bday-modal-title" class="text-xl font-black text-white mt-2">Happy Birthday!</h3>
+        <p class="text-xs text-slate-400 mt-1">Leave a birthday shoutout comment for your teammate!</p>
+      </div>
+
+      <div id="birthday-comments-list" class="space-y-2.5 mb-4 max-h-48 overflow-y-auto">
+        <p class="text-xs text-slate-500 text-center py-2">Loading birthday messages...</p>
+      </div>
+
+      <form onsubmit="handleBirthdayCommentSubmit(event)" class="space-y-3 pt-3 border-t border-[#262626]">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Your Name / Author</label>
+          <input type="text" id="bday-comment-author" required placeholder="e.g. CJ (Player)" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Birthday Message</label>
+          <textarea id="bday-comment-text" required rows="2" placeholder="Happy Birthday! Have an awesome day!" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner"></textarea>
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl text-xs hover:opacity-90 shadow">Post Birthday Wish 🎉</button>
       </form>
     </div>
   </div>
@@ -1074,7 +1115,7 @@
     </div>
   </div>
 
-  <!-- PLAYER DETAILED ANALYTICS & EDIT MODAL -->
+  <!-- PLAYER DETAILED TRADING CARD & EDIT MODAL -->
   <div id="player-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-[#0A0A0A] border border-[#262626] rounded-2xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
       <button onclick="toggleModal('player-modal', false)" class="absolute top-4 right-4 text-slate-400 hover:text-white">
@@ -1082,8 +1123,9 @@
       </button>
 
       <div class="flex items-center space-x-4 mb-6">
-        <div id="pm-jersey-badge" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#DA291C]/30 to-[#DA291C]/10 text-[#DA291C] font-mono font-black text-2xl flex items-center justify-center border border-[#DA291C]/40 shrink-0 shadow">
-          #0
+        <div id="pm-jersey-badge" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#DA291C]/30 to-[#DA291C]/10 text-[#DA291C] font-mono font-black text-2xl flex items-center justify-center border border-[#DA291C]/40 shrink-0 shadow relative overflow-hidden">
+          <span id="pm-badge-num">#0</span>
+          <img id="pm-avatar-img" src="" alt="Avatar" class="absolute inset-0 w-full h-full object-cover hidden" />
         </div>
         <div>
           <div class="flex items-center space-x-2">
@@ -1094,15 +1136,16 @@
         </div>
       </div>
 
-      <div id="pm-optional-info" class="hidden mb-6 bg-black/80 border border-[#262626] p-3.5 rounded-xl text-xs space-y-2">
+      <div id="pm-optional-info" class="hidden mb-6 bg-black/80 border border-[#262626] p-4 rounded-xl text-xs space-y-2">
         <p class="text-slate-300"><strong class="text-[#DA291C]">Nickname:</strong> <span id="pm-disp-nickname">-</span></p>
+        <p class="text-slate-200 italic mt-1" id="pm-disp-bio">No bio provided.</p>
         <div id="pm-sms-container" class="pt-1"></div>
       </div>
 
       <div class="grid grid-cols-4 gap-2 mb-6 bg-black/60 p-3.5 rounded-2xl border border-[#262626] text-center shadow-inner">
         <div>
           <span class="text-[10px] text-slate-400 uppercase font-semibold">Goals</span>
-          <p id="pm-goals" class="text-lg font-black text-[#DA291C]">0</p>
+          <p id="pm-goals" class="text-lg font-black text-emerald-400">0</p>
         </div>
         <div>
           <span class="text-[10px] text-slate-400 uppercase font-semibold">Shots</span>
@@ -1262,6 +1305,7 @@
     let injuries = [];
     let userProfiles = [];
     let matchComments = [];
+    let birthdayComments = [];
     let currentUser = JSON.parse(localStorage.getItem('az_surf_user') || 'null');
 
     // SQUAD BIRTHDAYS LIST
@@ -1394,7 +1438,11 @@
     }
 
     function triggerConfetti() {
-      confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+      confetti({ particleCount: 150, spread: 100, origin: { y: 0.5 } });
+      setTimeout(() => {
+        confetti({ particleCount: 100, angle: 60, spread: 55, origin: { x: 0 } });
+        confetti({ particleCount: 100, angle: 120, spread: 55, origin: { x: 1 } });
+      }, 300);
     }
 
     function toggleMobileMenu(show) {
@@ -1420,6 +1468,7 @@
         mapUrl: 'https://maps.google.com/?q=14425+N+32nd+St+Phoenix+AZ',
         studs: 'Firm Ground Cleats',
         clothes: 'Black Kit',
+        kitType: 'black',
         hydration: '2 Water Bottles + Electrolytes'
       },
       { 
@@ -1431,7 +1480,8 @@
         location: 'TBD', 
         mapUrl: '',
         studs: 'TBD',
-        clothes: 'TBD',
+        clothes: 'Yellow Kit',
+        kitType: 'yellow',
         hydration: 'TBD'
       }
     ];
@@ -1537,6 +1587,7 @@ END:VCALENDAR`;
       updateAuthButtonUI();
       updateMyStatsTabVisibility();
       checkMatchDayStatus();
+      initAutomatedReminders();
     });
 
     function checkMatchDayStatus() {
@@ -1556,6 +1607,30 @@ END:VCALENDAR`;
         if (mobileMenuMatchDay) mobileMenuMatchDay.classList.add('hidden');
         if (mobileBottomMatchDay) mobileBottomMatchDay.classList.add('hidden');
       }
+    }
+
+    function initAutomatedReminders() {
+      if (!("Notification" in window)) return;
+      if (Notification.permission === "default") {
+        Notification.requestPermission();
+      }
+
+      const now = new Date().getTime();
+      schedule.forEach(item => {
+        const matchTime = new Date(item.dateStr).getTime();
+        const diff = matchTime - now;
+        // 24 hours in ms = 86400000
+        if (diff > 0 && diff <= 86400000 && Notification.permission === "granted") {
+          const notifKey = `reminded_${item.title}`;
+          if (!localStorage.getItem(notifKey)) {
+            new Notification("🔥 AZ Surf U13 Game Tomorrow!", {
+              body: `${item.title} at ${item.time}. Location: ${item.location}. Uniform: ${item.clothes}.`,
+              icon: "https://i.postimg.cc/J7fdWVK/images.jpg"
+            });
+            localStorage.setItem(notifKey, "true");
+          }
+        }
+      });
     }
 
     async function handleMediaUpload(event) {
@@ -1648,7 +1723,7 @@ END:VCALENDAR`;
       const player = players.find(p => p.id === playerId);
       if (!player) return;
 
-      const existing = userProfiles.find(up => up.player_id === playerId) || { player_id: playerId, role, nickname: '', phone: '', birthday: '' };
+      const existing = userProfiles.find(up => up.player_id === playerId) || { player_id: playerId, role, nickname: '', phone: '', birthday: '', avatar_url: '', bio: '' };
 
       currentUser = {
         playerId: player.id,
@@ -1656,7 +1731,9 @@ END:VCALENDAR`;
         role: role,
         nickname: existing.nickname || '',
         phone: existing.phone || '',
-        birthday: existing.birthday || ''
+        birthday: existing.birthday || '',
+        avatar_url: existing.avatar_url || '',
+        bio: existing.bio || ''
       };
 
       localStorage.setItem('az_surf_user', JSON.stringify(currentUser));
@@ -1674,6 +1751,7 @@ END:VCALENDAR`;
       document.getElementById('profile-nickname').value = currentUser.nickname || '';
       document.getElementById('profile-phone').value = currentUser.phone || '';
       document.getElementById('profile-birthday').value = currentUser.birthday || '';
+      document.getElementById('profile-bio').value = currentUser.bio || '';
       toggleModal('my-profile-modal', true);
     }
 
@@ -1681,32 +1759,60 @@ END:VCALENDAR`;
       e.preventDefault();
       playFeedback();
 
+      const saveBtn = document.getElementById('save-profile-btn');
+      if (saveBtn) { saveBtn.innerText = "Saving..."; saveBtn.disabled = true; }
+
       const nickname = document.getElementById('profile-nickname').value.trim();
       const phone = document.getElementById('profile-phone').value.trim();
       const birthday = document.getElementById('profile-birthday').value.trim();
+      const bio = document.getElementById('profile-bio').value.trim();
+      const fileInput = document.getElementById('profile-avatar-input');
+
+      let avatarUrl = currentUser.avatar_url || '';
+
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        const file = fileInput.files[0];
+        const fileExt = file.name.split('.').pop();
+        const fileName = `avatar_${currentUser.playerId}_${Date.now()}.${fileExt}`;
+
+        const { error: uploadError } = await supabaseClient.storage
+          .from('player-avatars')
+          .upload(fileName, file, { cacheControl: '3600', upsert: true });
+
+        if (uploadError) {
+          alert("Avatar upload failed: " + uploadError.message + "\nMake sure 'player-avatars' bucket is public!");
+        } else {
+          const { data: publicUrlData } = supabaseClient.storage.from('player-avatars').getPublicUrl(fileName);
+          avatarUrl = publicUrlData.publicUrl + `?t=${Date.now()}`;
+        }
+      }
 
       currentUser.nickname = nickname;
       currentUser.phone = phone;
       currentUser.birthday = birthday;
+      currentUser.bio = bio;
+      currentUser.avatar_url = avatarUrl;
       localStorage.setItem('az_surf_user', JSON.stringify(currentUser));
 
       const { error } = await supabaseClient
         .from('user_profiles')
-        .upsert({ player_id: currentUser.playerId, role: currentUser.role, nickname, phone, birthday }, { onConflict: 'player_id' });
+        .upsert({ player_id: currentUser.playerId, role: currentUser.role, nickname, phone, birthday, avatar_url: avatarUrl, bio }, { onConflict: 'player_id' });
+
+      if (saveBtn) { saveBtn.innerText = "Save Profile"; saveBtn.disabled = false; }
 
       if (error) {
         alert("Error saving profile to Supabase: " + error.message);
       } else {
         const idx = userProfiles.findIndex(up => up.player_id === currentUser.playerId);
         if (idx !== -1) {
-          userProfiles[idx] = { ...userProfiles[idx], nickname, phone, birthday };
+          userProfiles[idx] = { ...userProfiles[idx], nickname, phone, birthday, avatar_url: avatarUrl, bio };
         } else {
-          userProfiles.push({ player_id: currentUser.playerId, role: currentUser.role, nickname, phone, birthday });
+          userProfiles.push({ player_id: currentUser.playerId, role: currentUser.role, nickname, phone, birthday, avatar_url: avatarUrl, bio });
         }
         toggleModal('my-profile-modal', false);
         initBirthdayCountdowns();
         renderAll();
-        alert("Profile saved successfully to Supabase!");
+        alert("Trading card profile saved successfully!");
       }
     }
 
@@ -1851,17 +1957,75 @@ END:VCALENDAR`;
       }
 
       if (activeBday) {
+        window.activeBirthdayPlayerName = activeBday.name;
         banner.classList.remove('hidden');
         banner.classList.add('flex');
         if (activeBday.days === 0) {
-          banner.innerHTML = `🎉 <strong>Happy Birthday ${activeBday.name}!</strong> Have an amazing day from everyone at AZ Surf U13! 🎂`;
+          banner.innerHTML = `🎉 <strong>Happy Birthday ${activeBday.name}! Click here for confetti & shoutouts!</strong> 🎂`;
         } else {
-          banner.innerHTML = `🎈 Birthday Countdown: Only <strong>${activeBday.days} days left</strong> until <strong>${activeBday.name}'s</strong> birthday! 🥳`;
+          banner.innerHTML = `🎈 Birthday Countdown: Only <strong>${activeBday.days} days left</strong> until <strong>${activeBday.name}'s</strong> birthday! Click to leave a wish! 🥳`;
         }
       } else {
+        window.activeBirthdayPlayerName = null;
         banner.classList.add('hidden');
         banner.classList.remove('flex');
       }
+    }
+
+    function openBirthdayShoutoutModal() {
+      playFeedback();
+      triggerConfetti();
+      const playerName = window.activeBirthdayPlayerName || 'Teammate';
+      document.getElementById('bday-modal-title').innerText = `Happy Birthday ${playerName}! 🎉`;
+      document.getElementById('bday-comment-author').value = currentUser ? currentUser.playerName : '';
+      renderBirthdayComments();
+      toggleModal('birthday-shoutout-modal', true);
+    }
+
+    async function handleBirthdayCommentSubmit(e) {
+      e.preventDefault();
+      playFeedback();
+      const playerName = window.activeBirthdayPlayerName || 'Teammate';
+      const author_name = document.getElementById('bday-comment-author').value.trim();
+      const comment = document.getElementById('bday-comment-text').value.trim();
+
+      const { data, error } = await supabaseClient.from('birthday_comments').insert([{
+        player_name: playerName,
+        author_name,
+        comment
+      }]).select();
+
+      if (error) {
+        alert("Error posting birthday comment: " + error.message);
+      } else {
+        if (data && data.length > 0) birthdayComments.push(data[0]);
+        document.getElementById('bday-comment-text').value = '';
+        renderBirthdayComments();
+        triggerConfetti();
+      }
+    }
+
+    async function renderBirthdayComments() {
+      const container = document.getElementById('birthday-comments-list');
+      if (!container) return;
+
+      const playerName = window.activeBirthdayPlayerName;
+      const filtered = birthdayComments.filter(c => !playerName || c.player_name === playerName);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500 text-center py-3 italic">No birthday messages yet. Be the first to post one!</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(c => `
+        <div class="bg-black border border-[#262626] p-3 rounded-xl">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold text-[#DA291C]">${c.author_name}</span>
+            <span class="text-[9px] text-slate-500 font-mono">${new Date(c.created_at).toLocaleDateString()}</span>
+          </div>
+          <p class="text-xs text-slate-200">${c.comment}</p>
+        </div>
+      `).join('');
     }
 
     async function loadDataFromDatabase() {
@@ -1873,6 +2037,7 @@ END:VCALENDAR`;
       const { data: dbInjuries } = await supabaseClient.from('injuries').select('*');
       const { data: dbUserProfiles } = await supabaseClient.from('user_profiles').select('*');
       const { data: dbMatchComments } = await supabaseClient.from('match_comments').select('*');
+      const { data: dbBdayComments } = await supabaseClient.from('birthday_comments').select('*');
 
       if (dbPlayers && dbPlayers.length > 0) {
         players = dbPlayers.map(p => ({
@@ -1887,6 +2052,7 @@ END:VCALENDAR`;
       if (dbMilestones) milestones = dbMilestones;
       if (dbInjuries) injuries = dbInjuries;
       if (dbUserProfiles) userProfiles = dbUserProfiles;
+      if (dbBdayComments) birthdayComments = dbBdayComments;
 
       const todayStr = new Date().toISOString().split('T')[0];
       if (dbMatchComments) {
@@ -2091,7 +2257,7 @@ END:VCALENDAR`;
           <div>
             <div class="flex justify-between items-start">
               <div>
-                <span class="text-[10px] bg-[#DA291C]/20 text-[#DA291C] border border-[#DA291C]/30 px-2.5 py-0.5 rounded-lg font-bold uppercase">Today's Fixture</span>
+                <span class="text-[10px] bg-[#DA291C]/20 text-[#DA291C] border border-[#DA291C]/40 px-2.5 py-0.5 rounded-lg font-bold uppercase">Today's Fixture</span>
                 <h3 class="text-base sm:text-lg font-bold text-white mt-1.5">${item.title}</h3>
                 <p class="text-xs text-[#DA291C] mt-1 flex items-center"><i data-lucide="clock" class="w-3.5 h-3.5 mr-1 inline"></i>${item.time}</p>
                 <p class="text-xs text-slate-400 flex items-center mt-0.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 mr-1 inline"></i>${item.location}</p>
@@ -2106,7 +2272,7 @@ END:VCALENDAR`;
                 <span class="text-white font-bold truncate">${item.studs}</span>
               </div>
               <div class="bg-black border border-[#262626] p-2 rounded-xl flex flex-col items-center text-center shadow-inner">
-                <i data-lucide="shirt" class="w-3.5 h-3.5 text-[#DA291C] mb-1"></i>
+                <i data-lucide="shirt" class="w-3.5 h-3.5 ${item.kitType === 'yellow' ? 'text-amber-400' : 'text-slate-300'} mb-1"></i>
                 <span class="text-slate-400 font-semibold">Kit</span>
                 <span class="text-white font-bold truncate">${item.clothes}</span>
               </div>
@@ -2154,7 +2320,7 @@ END:VCALENDAR`;
           `;
         } else {
           slotDiv.innerHTML = `
-            <div class="w-7 h-7 rounded-full bg-black/60 border border-dashed border-[#DA291C] text-[#DA291C] font-bold flex items-center justify-center text-[9px]">
+            <div class="w-7 h-7 rounded-full bg-black/60 border border-dashed border-white/50 text-white font-bold flex items-center justify-center text-[9px]">
               ${slot.label}
             </div>
           `;
@@ -2168,7 +2334,17 @@ END:VCALENDAR`;
       const p = players.find(x => x.id === currentUser.playerId);
       if (!p) return;
 
-      document.getElementById('mystats-jersey').innerText = `#${p.number}`;
+      document.getElementById('mystats-jersey-num-text').innerText = `#${p.number}`;
+      const avatarImg = document.getElementById('mystats-avatar-preview');
+      if (currentUser.avatar_url) {
+        avatarImg.src = currentUser.avatar_url;
+        avatarImg.classList.remove('hidden');
+        document.getElementById('mystats-jersey-num-text').classList.add('hidden');
+      } else {
+        avatarImg.classList.add('hidden');
+        document.getElementById('mystats-jersey-num-text').classList.remove('hidden');
+      }
+
       document.getElementById('mystats-name').innerText = p.name;
       document.getElementById('mystats-role-badge').innerText = currentUser.role;
       document.getElementById('mystats-position').innerText = `${p.pos || 'Player'} ${p.isCaptain ? '• Team Captain' : ''}`;
@@ -2181,10 +2357,11 @@ END:VCALENDAR`;
 
       document.getElementById('mystats-contributions').innerText = (p.goals || 0) + (p.assists || 0);
 
-      const profileInfo = userProfiles.find(up => up.player_id === p.id);
+      const profileInfo = userProfiles.find(up => up.player_id === p.id) || currentUser;
       document.getElementById('mystats-disp-nickname').innerText = (profileInfo && profileInfo.nickname) ? profileInfo.nickname : 'None set';
       document.getElementById('mystats-disp-phone').innerText = (profileInfo && profileInfo.phone) ? profileInfo.phone : 'None set';
       document.getElementById('mystats-disp-birthday').innerText = (profileInfo && profileInfo.birthday) ? profileInfo.birthday : 'None set';
+      document.getElementById('mystats-disp-bio').innerText = (profileInfo && profileInfo.bio) ? `"${profileInfo.bio}"` : 'No custom bio written yet.';
 
       renderMyStatsChart(p);
     }
@@ -2396,15 +2573,28 @@ END:VCALENDAR`;
 
       grid.innerHTML = injuries.map(i => {
         let statusColor = 'bg-[#DA291C]/20 text-[#DA291C] border-[#DA291C]/30';
-        if (i.status === 'Day-to-Day') statusColor = 'bg-[#DA291C]/20 text-[#DA291C] border-[#DA291C]/30';
-        if (i.status === 'Full Recovery' || i.status.includes('Cleared')) statusColor = 'bg-[#DA291C]/20 text-[#DA291C] border-[#DA291C]/30';
+        if (i.status === 'Day-to-Day') statusColor = 'bg-amber-500/20 text-amber-400 border-amber-500/30';
+        if (i.status === 'Full Recovery' || i.status.includes('Cleared')) statusColor = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
+
+        const matchedPlayer = players.find(p => p.name.toLowerCase() === i.player_name.toLowerCase());
+        const upProfile = matchedPlayer ? userProfiles.find(up => up.player_id === matchedPlayer.id) : null;
+        const avatarUrl = upProfile && upProfile.avatar_url ? upProfile.avatar_url : '';
+        const playerNum = matchedPlayer ? matchedPlayer.number : '';
+
+        let avatarHtml = `<span class="w-8 h-8 rounded-full bg-gradient-to-br from-[#DA291C] to-[#FF3333] text-white font-mono font-black flex items-center justify-center text-xs shrink-0 shadow">#${playerNum}</span>`;
+        if (avatarUrl) {
+          avatarHtml = `<img src="${avatarUrl}" alt="${i.player_name}" class="w-8 h-8 rounded-full object-cover border border-[#DA291C] shrink-0 shadow" />`;
+        }
 
         return `
           <div class="bg-[#141414] border border-[#262626] rounded-2xl p-4 flex flex-col justify-between space-y-3 shadow-xl">
             <div class="flex justify-between items-start">
-              <div>
-                <h3 class="font-bold text-white text-base">${i.player_name}</h3>
-                <p class="text-xs text-slate-400 mt-0.5">Issue: <span class="text-slate-200 font-semibold">${i.injury_type}</span></p>
+              <div class="flex items-center space-x-2.5">
+                ${avatarHtml}
+                <div>
+                  <h3 class="font-bold text-white text-base">${i.player_name}</h3>
+                  <p class="text-xs text-slate-400 mt-0.5">Issue: <span class="text-slate-200 font-semibold">${i.injury_type}</span></p>
+                </div>
               </div>
               <span class="text-[10px] font-bold px-2 py-1 rounded-xl border ${statusColor}">${i.status}</span>
             </div>
@@ -2716,10 +2906,10 @@ END:VCALENDAR`;
           `;
         } else {
           slotDiv.innerHTML = `
-            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/70 border-2 border-dashed border-[#DA291C]/50 text-[#DA291C] font-bold flex items-center justify-center text-[11px] sm:text-xs group-hover:border-white transition-colors shadow-inner">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/70 border-2 border-dashed border-white/60 text-white font-bold flex items-center justify-center text-[11px] sm:text-xs group-hover:border-white transition-colors shadow-inner">
               ${slot.label}
             </div>
-            <span class="text-[8px] sm:text-[9px] font-semibold text-[#DA291C]/70 mt-0.5 sm:mt-1 uppercase tracking-wider">${slot.label}</span>
+            <span class="text-[8px] sm:text-[9px] font-semibold text-white/80 mt-0.5 sm:mt-1 uppercase tracking-wider">${slot.label}</span>
           `;
         }
         container.appendChild(slotDiv);
@@ -2808,15 +2998,25 @@ END:VCALENDAR`;
       const gaAvg = totalGames > 0 ? (goalsConceded / totalGames).toFixed(1) : '0.0';
       const goalDiff = totalGoals - goalsConceded;
 
-      document.getElementById('win-rate-pct').innerText = `${winPct}%`;
+      const winRateEl = document.getElementById('win-rate-pct');
+      winRateEl.innerText = `${winPct}%`;
+      winRateEl.className = `text-lg sm:text-2xl font-black ${winPct >= 60 ? 'text-emerald-400' : winPct >= 40 ? 'text-amber-400' : 'text-rose-500'}`;
+
       document.getElementById('goals-per-game').innerText = gpg;
       document.getElementById('bar-wins').style.width = `${winPct}%`;
       document.getElementById('bar-draws').style.width = `${drawPct}%`;
       document.getElementById('bar-losses').style.width = `${lossPct}%`;
 
-      document.getElementById('metric-win-pct').innerText = `${winPct}%`;
+      const metricWinPct = document.getElementById('metric-win-pct');
+      metricWinPct.innerText = `${winPct}%`;
+      metricWinPct.className = `text-lg sm:text-xl font-black ${winPct >= 60 ? 'text-emerald-400' : winPct >= 40 ? 'text-amber-400' : 'text-rose-500'}`;
+
       document.getElementById('metric-gd').innerText = (goalDiff >= 0 ? `+${goalDiff}` : `${goalDiff}`);
-      document.getElementById('metric-gaa').innerText = gaAvg;
+      
+      const metricGaa = document.getElementById('metric-gaa');
+      metricGaa.innerText = gaAvg;
+      metricGaa.className = `text-lg sm:text-xl font-black ${parseFloat(gaAvg) <= 1.0 ? 'text-emerald-400' : parseFloat(gaAvg) <= 2.0 ? 'text-amber-400' : 'text-rose-500'}`;
+
       document.getElementById('metric-total-games').innerText = totalGames;
 
       const formContainer = document.getElementById('form-guide-container');
@@ -2826,8 +3026,9 @@ END:VCALENDAR`;
       } else {
         formContainer.innerHTML = recent5.map(g => {
           let bg = 'bg-slate-700 text-slate-200';
-          if (g.result === 'WIN') bg = 'bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold';
-          if (g.result === 'LOSS') bg = 'bg-[#262626] text-slate-300';
+          if (g.result === 'WIN') bg = 'bg-emerald-500 text-white font-bold';
+          if (g.result === 'LOSS') bg = 'bg-rose-500 text-white font-bold';
+          if (g.result === 'DRAW') bg = 'bg-amber-500 text-white font-bold';
           return `<span class="w-5 h-5 rounded-md ${bg} text-[10px] font-black flex items-center justify-center shadow-sm">${g.result[0]}</span>`;
         }).join('');
       }
@@ -2858,16 +3059,20 @@ END:VCALENDAR`;
       rosterGrid.innerHTML = filtered.map(p => {
         const isMe = currentUser && currentUser.playerId === p.id;
         const profileInfo = userProfiles.find(up => up.player_id === p.id);
+        const avatarUrl = profileInfo && profileInfo.avatar_url ? profileInfo.avatar_url : '';
         const nicknameDisplay = profileInfo && profileInfo.nickname ? `<span class="text-[10px] text-[#DA291C] font-semibold block mt-1">"${profileInfo.nickname}"</span>` : '';
         const phoneButton = profileInfo && profileInfo.phone ? `<a href="sms:${profileInfo.phone}" onclick="event.stopPropagation()" class="mt-2 inline-flex items-center space-x-1 bg-[#DA291C]/20 border border-[#DA291C]/40 text-[#DA291C] hover:bg-[#DA291C] hover:text-white px-2.5 py-1.5 rounded-xl text-[10px] font-bold transition-all shadow-sm"><i data-lucide="message-circle" class="w-3 h-3"></i><span>Text Player</span></a>` : '';
+
+        let badgeAvatarHtml = `<span class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#DA291C]/30 to-[#DA291C]/10 text-[#DA291C] font-mono font-black flex items-center justify-center text-base border border-[#DA291C]/40 shrink-0 shadow-inner">#${p.number}</span>`;
+        if (avatarUrl) {
+          badgeAvatarHtml = `<img src="${avatarUrl}" alt="${p.name}" class="w-10 h-10 rounded-xl object-cover border border-[#DA291C] shrink-0 shadow-inner" />`;
+        }
 
         return `
           <div onclick="openPlayerModal(${p.id})" class="bg-[#141414] border ${isMe ? 'border-[#DA291C] shadow-xl shadow-[#DA291C]/20 ring-1 ring-[#DA291C]' : 'border-[#262626]'} rounded-2xl p-4 hover:border-[#DA291C]/60 cursor-pointer transition-all hover:scale-[1.02] relative shadow-lg flex flex-col justify-between">
             <div>
               <div class="flex justify-between items-start mb-3">
-                <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#DA291C]/30 to-[#DA291C]/10 text-[#DA291C] font-mono font-black flex items-center justify-center text-base border border-[#DA291C]/40 shrink-0 shadow-inner">
-                  #${p.number}
-                </span>
+                ${badgeAvatarHtml}
                 <div class="flex items-center space-x-1">
                   ${isMe ? '<span class="bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white text-[10px] font-black px-2 py-0.5 rounded-lg uppercase tracking-wider animate-pulse shadow">Me</span>' : ''}
                   ${p.isCaptain ? '<span class="bg-[#DA291C]/20 text-[#DA291C] border border-[#DA291C]/40 text-[10px] font-extrabold px-2 py-0.5 rounded-lg uppercase">Captain</span>' : ''}
@@ -2886,7 +3091,7 @@ END:VCALENDAR`;
               <div class="grid grid-cols-4 gap-1.5 bg-black/60 p-2.5 rounded-xl text-center text-xs mt-3 border border-[#262626] shadow-inner">
                 <div>
                   <span class="block text-[9px] text-slate-400 font-semibold">G</span>
-                  <span class="font-bold text-[#DA291C]">${p.goals || 0}</span>
+                  <span class="font-bold text-emerald-400">${p.goals || 0}</span>
                 </div>
                 <div>
                   <span class="block text-[9px] text-slate-400 font-semibold">Sh</span>
@@ -2913,7 +3118,30 @@ END:VCALENDAR`;
       const p = players.find(x => x.id === playerId);
       if (!p) return;
 
-      document.getElementById('pm-jersey-badge').innerText = `#${p.number}`;
+      const profileInfo = userProfiles.find(up => up.player_id === p.id);
+      const avatarUrl = profileInfo && profileInfo.avatar_url ? profileInfo.avatar_url : '';
+
+      const jerseyBadge = document.getElementById('pm-jersey-badge');
+      const pmBadgeNum = document.getElementById('pm-badge-num');
+      let pmAvatarImg = document.getElementById('pm-avatar-img');
+
+      if (!pmAvatarImg) {
+        pmAvatarImg = document.createElement('img');
+        pmAvatarImg.id = 'pm-avatar-img';
+        pmAvatarImg.className = 'absolute inset-0 w-full h-full object-cover hidden';
+        jerseyBadge.appendChild(pmAvatarImg);
+      }
+
+      if (avatarUrl) {
+        pmAvatarImg.src = avatarUrl;
+        pmAvatarImg.classList.remove('hidden');
+        pmBadgeNum.classList.add('hidden');
+      } else {
+        pmAvatarImg.classList.add('hidden');
+        pmBadgeNum.classList.remove('hidden');
+        pmBadgeNum.innerText = `#${p.number}`;
+      }
+
       document.getElementById('pm-name').innerText = p.name;
       document.getElementById('pm-pos').innerText = p.pos || 'Player';
 
@@ -2921,12 +3149,12 @@ END:VCALENDAR`;
       if (p.isCaptain) captTag.classList.remove('hidden');
       else captTag.classList.add('hidden');
 
-      const profileInfo = userProfiles.find(up => up.player_id === p.id);
       const optionalBox = document.getElementById('pm-optional-info');
       const smsContainer = document.getElementById('pm-sms-container');
 
-      if (profileInfo && (profileInfo.nickname || profileInfo.phone)) {
+      if (profileInfo && (profileInfo.nickname || profileInfo.phone || profileInfo.bio)) {
         document.getElementById('pm-disp-nickname').innerText = profileInfo.nickname || 'None';
+        document.getElementById('pm-disp-bio').innerText = profileInfo.bio ? `"${profileInfo.bio}"` : 'No custom bio provided.';
         if (profileInfo.phone) {
           smsContainer.innerHTML = `<a href="sms:${profileInfo.phone}" class="inline-flex items-center space-x-1.5 bg-[#DA291C]/20 border border-[#DA291C]/40 text-[#DA291C] hover:bg-[#DA291C] hover:text-white px-3 py-1.5 rounded-xl text-xs font-bold transition-all shadow-sm"><i data-lucide="message-circle" class="w-4 h-4"></i><span>Text Player (${profileInfo.phone})</span></a>`;
         } else {
@@ -3003,20 +3231,22 @@ END:VCALENDAR`;
       const sortedGames = [...games].reverse();
 
       container.innerHTML = sortedGames.map(g => {
-        let badgeStyle = 'bg-[#262626] text-slate-300 border-[#262626]';
+        let badgeStyle = 'bg-slate-700 text-slate-200 border-slate-600';
         let badgeIcon = 'minus';
-        let winGlow = '';
+        let winGlow = 'border-l-4 border-l-slate-500';
 
         if (g.result === 'WIN') {
-          badgeStyle = 'bg-[#DA291C]/20 text-[#DA291C] border-[#DA291C]/40 shadow-sm shadow-[#DA291C]/10';
+          badgeStyle = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40 shadow-sm';
           badgeIcon = 'trophy';
-          winGlow = 'border-l-4 border-l-[#DA291C]';
+          winGlow = 'border-l-4 border-l-emerald-500';
         } else if (g.result === 'LOSS') {
-          badgeStyle = 'bg-[#262626] text-slate-400 border-[#262626]';
+          badgeStyle = 'bg-rose-500/20 text-rose-400 border-rose-500/40 shadow-sm';
           badgeIcon = 'x-circle';
-          winGlow = 'border-l-4 border-l-slate-700';
-        } else {
-          winGlow = 'border-l-4 border-l-slate-500';
+          winGlow = 'border-l-4 border-l-rose-500';
+        } else if (g.result === 'DRAW') {
+          badgeStyle = 'bg-amber-500/20 text-amber-400 border-amber-500/40 shadow-sm';
+          badgeIcon = 'minus-circle';
+          winGlow = 'border-l-4 border-l-amber-500';
         }
 
         return `
@@ -3109,10 +3339,21 @@ END:VCALENDAR`;
       const totalYellows = players.reduce((s, p) => s + (p.yc || 0), 0);
       const totalReds = players.reduce((s, p) => s + (p.rc || 0), 0);
 
-      document.getElementById('adv-shot-conversion').innerText = `${shotConversion}%`;
-      document.getElementById('adv-goal-contrib').innerText = goalContribRatio;
-      document.getElementById('adv-cleansheet-rate').innerText = `${cleanSheetRate}%`;
-      document.getElementById('adv-fairplay').innerText = `${totalYellows}Y / ${totalReds}R`;
+      const shotConvEl = document.getElementById('adv-shot-conversion');
+      shotConvEl.innerText = `${shotConversion}%`;
+      shotConvEl.className = `text-xl font-black ${shotConversion >= 25 ? 'text-emerald-400' : shotConversion >= 15 ? 'text-amber-400' : 'text-rose-500'}`;
+
+      const goalContribEl = document.getElementById('adv-goal-contrib');
+      goalContribEl.innerText = goalContribRatio;
+      goalContribEl.className = `text-xl font-black ${parseFloat(goalContribRatio) >= 2.0 ? 'text-emerald-400' : parseFloat(goalContribRatio) >= 1.0 ? 'text-amber-400' : 'text-rose-500'}`;
+
+      const cleanSheetEl = document.getElementById('adv-cleansheet-rate');
+      cleanSheetEl.innerText = `${cleanSheetRate}%`;
+      cleanSheetEl.className = `text-xl font-black ${cleanSheetRate >= 40 ? 'text-emerald-400' : cleanSheetRate >= 20 ? 'text-amber-400' : 'text-rose-500'}`;
+
+      const fairPlayEl = document.getElementById('adv-fairplay');
+      fairPlayEl.innerText = `${totalYellows}Y / ${totalReds}R`;
+      fairPlayEl.className = `text-xl font-black ${totalReds === 0 && totalYellows <= 3 ? 'text-emerald-400' : totalReds <= 1 ? 'text-amber-400' : 'text-rose-500'}`;
 
       const goalsList = document.getElementById('leaderboard-goals');
       const assistsList = document.getElementById('leaderboard-assists');
@@ -3124,32 +3365,50 @@ END:VCALENDAR`;
 
       const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
 
-      const generateListHtml = (list, colorClass) => {
+      const generateListHtml = (list, statKey) => {
         return list.map((p, idx) => {
           const isPodium = idx < 3;
           const nameSizeClass = isPodium ? 'text-sm sm:text-base font-extrabold text-white' : 'text-xs text-slate-300 font-semibold';
           const numSizeClass = isPodium ? 'text-lg font-black' : 'text-sm font-bold';
           const bgStyle = isPodium ? 'bg-black border-[#262626] shadow-md scale-[1.01]' : 'bg-black/40 border-[#262626]';
 
+          const val = p[statKey] || 0;
+          let colorClass = 'text-rose-500';
+          if (statKey === 'goals') {
+            colorClass = val >= 5 ? 'text-emerald-400' : val >= 2 ? 'text-amber-400' : 'text-rose-500';
+          } else if (statKey === 'assists') {
+            colorClass = val >= 4 ? 'text-emerald-400' : val >= 2 ? 'text-amber-400' : 'text-rose-500';
+          } else if (statKey === 'saves') {
+            colorClass = val >= 10 ? 'text-emerald-400' : val >= 5 ? 'text-amber-400' : 'text-rose-500';
+          }
+
+          const profileInfo = userProfiles.find(up => up.player_id === p.id);
+          const avatarUrl = profileInfo && profileInfo.avatar_url ? profileInfo.avatar_url : '';
+          let avatarHtml = `<span class="w-7 h-7 rounded-full bg-gradient-to-br from-[#DA291C] to-[#FF3333] text-white font-mono font-black flex items-center justify-center text-[10px] shrink-0 border border-[#DA291C]/40">#${p.number}</span>`;
+          if (avatarUrl) {
+            avatarHtml = `<img src="${avatarUrl}" alt="${p.name}" class="w-7 h-7 rounded-full object-cover border border-[#DA291C] shrink-0" />`;
+          }
+
           return `
             <li class="flex justify-between items-center p-3.5 rounded-xl border transition-all ${bgStyle}">
               <div class="flex items-center space-x-3">
                 <span class="${isPodium ? 'text-xl' : 'text-sm'}">${medals[idx] || ''}</span>
+                ${avatarHtml}
                 <div>
                   <span class="${nameSizeClass}">
-                    <strong class="${colorClass} font-mono">#${p.number}</strong> ${p.name} ${p.isCaptain ? '(C)' : ''}
+                    ${p.name} ${p.isCaptain ? '(C)' : ''}
                   </span>
                 </div>
               </div>
-              <span class="${numSizeClass} ${colorClass} font-mono">${p.goals || p.assists || p.saves || 0}</span>
+              <span class="${numSizeClass} ${colorClass} font-mono">${val}</span>
             </li>
           `;
         }).join('');
       };
 
-      goalsList.innerHTML = generateListHtml(byGoals, 'text-[#DA291C]');
-      assistsList.innerHTML = generateListHtml(byAssists, 'text-[#DA291C]');
-      savesList.innerHTML = bySaves.length > 0 ? generateListHtml(bySaves, 'text-[#DA291C]') : `<p class="text-xs text-slate-500 py-6 text-center">No goalie saves logged yet.</p>`;
+      goalsList.innerHTML = generateListHtml(byGoals, 'goals');
+      assistsList.innerHTML = generateListHtml(byAssists, 'assists');
+      savesList.innerHTML = bySaves.length > 0 ? generateListHtml(bySaves, 'saves') : `<p class="text-xs text-slate-500 py-6 text-center">No goalie saves logged yet.</p>`;
     }
 
     function renderSchedule() {
@@ -3180,8 +3439,8 @@ END:VCALENDAR`;
               <span class="text-white font-bold truncate max-w-full">${item.studs}</span>
             </div>
             <div class="bg-black border border-[#262626] p-2 rounded-xl flex flex-col items-center text-center shadow-inner">
-              <i data-lucide="shirt" class="w-3.5 h-3.5 text-[#DA291C] mb-1"></i>
-              <span class="text-slate-400 font-semibold">Layers</span>
+              <i data-lucide="shirt" class="w-3.5 h-3.5 ${item.kitType === 'yellow' ? 'text-amber-400' : 'text-slate-300'} mb-1"></i>
+              <span class="text-slate-400 font-semibold">Kit</span>
               <span class="text-white font-bold truncate max-w-full">${item.clothes}</span>
             </div>
             <div class="bg-black border border-[#262626] p-2 rounded-xl flex flex-col items-center text-center shadow-inner">
