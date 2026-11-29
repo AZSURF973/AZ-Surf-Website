@@ -33,7 +33,7 @@
   </script>
   <style>
     .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   </style>
 </head>
 <body class="min-h-screen text-slate-100 font-sans flex flex-col bg-black pb-28 md:pb-12 antialiased selection:bg-[#DA291C] selection:text-white overflow-x-hidden">
@@ -60,15 +60,15 @@
       <!-- Desktop Navigation Tabs -->
       <nav id="desktop-nav" class="hidden md:flex space-x-1 items-center overflow-x-auto no-scrollbar">
         <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-[#DA291C] bg-[#141414] border border-[#DA291C]/30 shrink-0 shadow-sm" data-i18n="nav_overview">Overview</button>
-        <button onclick="switchTab('matchday')" id="tab-matchday" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#DA291C] hover:text-white hover:bg-[#141414] transition-all shrink-0 hidden animate-pulse border border-[#DA291C]/50">🔥 Match Day</button>
-        <button onclick="switchTab('roster')" id="tab-roster" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-[#141414] transition-all shrink-0">Roster</button>
-        <button onclick="switchTab('tactics')" id="tab-tactics" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-[#141414] transition-all shrink-0">Tactics</button>
-        <button onclick="switchTab('games')" id="tab-games" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-[#141414] transition-all shrink-0">Games</button>
-        <button onclick="switchTab('photos')" id="tab-photos" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-[#141414] transition-all shrink-0">📸 Photos</button>
-        <button onclick="switchTab('injury')" id="tab-injury" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-[#141414] transition-all shrink-0">Recovery</button>
-        <button onclick="switchTab('leaderboards')" id="tab-leaderboards" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-[#141414] transition-all shrink-0">Leaders</button>
-        <button onclick="switchTab('schedule')" id="tab-schedule" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-[#141414] transition-all shrink-0">Schedule</button>
-        <button onclick="switchTab('mystats')" id="tab-mystats" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#DA291C] hover:text-white hover:bg-[#141414] transition-all shrink-0 hidden border border-[#DA291C]/30">⭐ My Stats</button>
+        <button onclick="switchTab('matchday')" id="tab-matchday" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#DA291C] hover:text-white hover:bg-[#141414] transition-all shrink-0 hidden animate-pulse border border-[#DA291C]/50" data-i18n="nav_matchday">🔥 Match Day</button>
+        <button onclick="switchTab('roster')" id="tab-roster" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-[#141414] transition-all shrink-0" data-i18n="nav_roster">Roster</button>
+        <button onclick="switchTab('tactics')" id="tab-tactics" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-[#141414] transition-all shrink-0" data-i18n="nav_tactics">Tactics</button>
+        <button onclick="switchTab('games')" id="tab-games" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-[#141414] transition-all shrink-0" data-i18n="nav_games">Games</button>
+        <button onclick="switchTab('photos')" id="tab-photos" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-[#141414] transition-all shrink-0" data-i18n="nav_photos">📸 Photos</button>
+        <button onclick="switchTab('injury')" id="tab-injury" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-[#141414] transition-all shrink-0" data-i18n="nav_recovery">Recovery</button>
+        <button onclick="switchTab('leaderboards')" id="tab-leaderboards" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-[#141414] transition-all shrink-0" data-i18n="nav_leaders">Leaders</button>
+        <button onclick="switchTab('schedule')" id="tab-schedule" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-[#141414] transition-all shrink-0" data-i18n="nav_schedule">Schedule</button>
+        <button onclick="switchTab('mystats')" id="tab-mystats" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#DA291C] hover:text-white hover:bg-[#141414] transition-all shrink-0 hidden border border-[#DA291C]/30" data-i18n="nav_mystats">⭐ My Stats</button>
       </nav>
 
       <!-- Action Buttons & Lang Toggle -->
@@ -83,7 +83,7 @@
         </button>
         <button onclick="toggleModal('admin-modal', true)" class="flex items-center space-x-1 bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white px-2.5 py-1.5 rounded-lg font-bold text-[11px] sm:text-xs hover:opacity-90 transition-all shadow-md shrink-0">
           <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Stats</span>
+          <span class="hidden sm:inline" data-i18n="btn_stats">Stats</span>
         </button>
       </div>
     </div>
@@ -100,7 +100,7 @@
             </div>
             <div>
               <h3 class="font-bold text-white text-sm">AZ SURF U13</h3>
-              <span class="text-[10px] text-[#DA291C] font-semibold">Navigation Menu</span>
+              <span class="text-[10px] text-[#DA291C] font-semibold" data-i18n="nav_menu_sub">Navigation Menu</span>
             </div>
           </div>
           <button onclick="toggleMobileMenu(false)" class="text-slate-400 hover:text-white p-1">
@@ -110,85 +110,85 @@
 
         <div class="space-y-1.5">
           <button onclick="mobileNavClick('overview')" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-bold text-slate-200 hover:bg-[#141414] hover:text-[#DA291C] border border-transparent hover:border-[#DA291C]/30 transition-all flex items-center space-x-3">
-            <i data-lucide="home" class="w-4 h-4 text-[#DA291C]"></i><span>Overview</span>
+            <i data-lucide="home" class="w-4 h-4 text-[#DA291C]"></i><span data-i18n="nav_overview">Overview</span>
           </button>
           <button onclick="mobileNavClick('matchday')" id="mobile-menu-matchday" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-bold text-[#DA291C] bg-[#141414] border border-[#DA291C]/40 transition-all flex items-center space-x-3 hidden">
-            <i data-lucide="flame" class="w-4 h-4 text-[#DA291C]"></i><span>Match Day Hub</span>
+            <i data-lucide="flame" class="w-4 h-4 text-[#DA291C]"></i><span data-i18n="nav_matchday">Match Day Hub</span>
           </button>
           <button onclick="mobileNavClick('roster')" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-bold text-slate-200 hover:bg-[#141414] hover:text-[#DA291C] border border-transparent hover:border-[#DA291C]/30 transition-all flex items-center space-x-3">
-            <i data-lucide="users" class="w-4 h-4 text-[#DA291C]"></i><span>Roster</span>
+            <i data-lucide="users" class="w-4 h-4 text-[#DA291C]"></i><span data-i18n="nav_roster">Roster</span>
           </button>
           <button onclick="mobileNavClick('tactics')" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-bold text-slate-200 hover:bg-[#141414] hover:text-[#DA291C] border border-transparent hover:border-[#DA291C]/30 transition-all flex items-center space-x-3">
-            <i data-lucide="layout" class="w-4 h-4 text-[#DA291C]"></i><span>Tactics Board</span>
+            <i data-lucide="layout" class="w-4 h-4 text-[#DA291C]"></i><span data-i18n="nav_tactics">Tactics Board</span>
           </button>
           <button onclick="mobileNavClick('games')" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-bold text-slate-200 hover:bg-[#141414] hover:text-[#DA291C] border border-transparent hover:border-[#DA291C]/30 transition-all flex items-center space-x-3">
-            <i data-lucide="trophy" class="w-4 h-4 text-[#DA291C]"></i><span>Match History</span>
+            <i data-lucide="trophy" class="w-4 h-4 text-[#DA291C]"></i><span data-i18n="nav_games">Match History</span>
           </button>
           <button onclick="mobileNavClick('photos')" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-bold text-slate-200 hover:bg-[#141414] hover:text-[#DA291C] border border-transparent hover:border-[#DA291C]/30 transition-all flex items-center space-x-3">
-            <i data-lucide="image" class="w-4 h-4 text-[#DA291C]"></i><span>Team Photos</span>
+            <i data-lucide="image" class="w-4 h-4 text-[#DA291C]"></i><span data-i18n="nav_photos">Team Photos</span>
           </button>
           <button onclick="mobileNavClick('injury')" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-bold text-slate-200 hover:bg-[#141414] hover:text-[#DA291C] border border-transparent hover:border-[#DA291C]/30 transition-all flex items-center space-x-3">
-            <i data-lucide="activity" class="w-4 h-4 text-[#DA291C]"></i><span>Recovery Log</span>
+            <i data-lucide="activity" class="w-4 h-4 text-[#DA291C]"></i><span data-i18n="nav_recovery">Recovery Log</span>
           </button>
           <button onclick="mobileNavClick('leaderboards')" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-bold text-slate-200 hover:bg-[#141414] hover:text-[#DA291C] border border-transparent hover:border-[#DA291C]/30 transition-all flex items-center space-x-3">
-            <i data-lucide="award" class="w-4 h-4 text-[#DA291C]"></i><span>Leaders / Team Stats</span>
+            <i data-lucide="award" class="w-4 h-4 text-[#DA291C]"></i><span data-i18n="nav_leaders">Leaders / Team Stats</span>
           </button>
           <button onclick="mobileNavClick('schedule')" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-bold text-slate-200 hover:bg-[#141414] hover:text-[#DA291C] border border-transparent hover:border-[#DA291C]/30 transition-all flex items-center space-x-3">
-            <i data-lucide="calendar" class="w-4 h-4 text-[#DA291C]"></i><span>Schedule</span>
+            <i data-lucide="calendar" class="w-4 h-4 text-[#DA291C]"></i><span data-i18n="nav_schedule">Schedule</span>
           </button>
           <button onclick="mobileNavClick('mystats')" id="mobile-menu-mystats" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-bold text-[#DA291C] bg-[#141414] border border-[#DA291C]/40 transition-all flex items-center space-x-3 hidden">
-            <i data-lucide="star" class="w-4 h-4 text-[#DA291C]"></i><span>⭐ My Stats Dashboard</span>
+            <i data-lucide="star" class="w-4 h-4 text-[#DA291C]"></i><span data-i18n="nav_mystats">⭐ My Stats Dashboard</span>
           </button>
         </div>
       </div>
 
       <div class="pt-4 border-t border-[#262626] text-center">
-        <p class="text-[10px] text-slate-500">AZ Surf U13 Boys Club Soccer • Peoria, AZ</p>
+        <p class="text-[10px] text-slate-500" data-i18n="footer_club">AZ Surf U13 Boys Club Soccer • Peoria, AZ</p>
       </div>
     </div>
   </div>
 
-  <!-- FIXED BOTTOM MOBILE NAVIGATION BAR (ALL TABS INCLUDED) -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-black/95 backdrop-blur-md border-t border-[#262626] z-40 px-2 py-2 flex items-center gap-1 shadow-2xl overflow-x-auto no-scrollbar">
+  <!-- FIXED BOTTOM MOBILE NAVIGATION BAR (IPHONE SMOOTH TOUCH SCROLLING) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-black/95 backdrop-blur-md border-t border-[#262626] z-40 px-2 py-2 flex items-center gap-1 shadow-2xl overflow-x-auto no-scrollbar" style="-webkit-overflow-scrolling: touch;">
     <button onclick="switchTab('overview')" id="bm-tab-overview" class="bottom-tab-btn flex flex-col items-center justify-center min-w-[56px] text-[#DA291C] bg-[#141414] border border-[#DA291C]/30 p-1.5 rounded-xl transition-all shrink-0">
       <i data-lucide="home" class="w-4 h-4"></i>
-      <span class="text-[9px] font-bold mt-0.5 truncate w-full text-center">Overview</span>
+      <span class="text-[9px] font-bold mt-0.5 truncate w-full text-center" data-i18n="bm_overview">Overview</span>
     </button>
     <button onclick="switchTab('matchday')" id="bm-tab-matchday" class="bottom-tab-btn flex flex-col items-center justify-center min-w-[56px] text-[#DA291C] bg-[#141414] border border-[#DA291C]/50 p-1.5 rounded-xl transition-all shrink-0 hidden animate-pulse">
       <i data-lucide="flame" class="w-4 h-4"></i>
-      <span class="text-[9px] font-bold mt-0.5 truncate w-full text-center">MatchDay</span>
+      <span class="text-[9px] font-bold mt-0.5 truncate w-full text-center" data-i18n="bm_matchday">MatchDay</span>
     </button>
     <button onclick="switchTab('roster')" id="bm-tab-roster" class="bottom-tab-btn flex flex-col items-center justify-center min-w-[56px] text-slate-400 hover:text-white bg-[#141414] border border-[#262626] p-1.5 rounded-xl transition-all shrink-0">
       <i data-lucide="users" class="w-4 h-4"></i>
-      <span class="text-[9px] font-medium mt-0.5 truncate w-full text-center">Roster</span>
+      <span class="text-[9px] font-medium mt-0.5 truncate w-full text-center" data-i18n="bm_roster">Roster</span>
     </button>
     <button onclick="switchTab('tactics')" id="bm-tab-tactics" class="bottom-tab-btn flex flex-col items-center justify-center min-w-[56px] text-slate-400 hover:text-white bg-[#141414] border border-[#262626] p-1.5 rounded-xl transition-all shrink-0">
       <i data-lucide="layout" class="w-4 h-4"></i>
-      <span class="text-[9px] font-medium mt-0.5 truncate w-full text-center">Tactics</span>
+      <span class="text-[9px] font-medium mt-0.5 truncate w-full text-center" data-i18n="bm_tactics">Tactics</span>
     </button>
     <button onclick="switchTab('games')" id="bm-tab-games" class="bottom-tab-btn flex flex-col items-center justify-center min-w-[56px] text-slate-400 hover:text-white bg-[#141414] border border-[#262626] p-1.5 rounded-xl transition-all shrink-0">
       <i data-lucide="trophy" class="w-4 h-4"></i>
-      <span class="text-[9px] font-medium mt-0.5 truncate w-full text-center">Games</span>
+      <span class="text-[9px] font-medium mt-0.5 truncate w-full text-center" data-i18n="bm_games">Games</span>
     </button>
     <button onclick="switchTab('photos')" id="bm-tab-photos" class="bottom-tab-btn flex flex-col items-center justify-center min-w-[56px] text-slate-400 hover:text-white bg-[#141414] border border-[#262626] p-1.5 rounded-xl transition-all shrink-0">
       <i data-lucide="image" class="w-4 h-4"></i>
-      <span class="text-[9px] font-medium mt-0.5 truncate w-full text-center">Photos</span>
+      <span class="text-[9px] font-medium mt-0.5 truncate w-full text-center" data-i18n="bm_photos">Photos</span>
     </button>
     <button onclick="switchTab('injury')" id="bm-tab-injury" class="bottom-tab-btn flex flex-col items-center justify-center min-w-[56px] text-slate-400 hover:text-white bg-[#141414] border border-[#262626] p-1.5 rounded-xl transition-all shrink-0">
       <i data-lucide="activity" class="w-4 h-4"></i>
-      <span class="text-[9px] font-medium mt-0.5 truncate w-full text-center">Recovery</span>
+      <span class="text-[9px] font-medium mt-0.5 truncate w-full text-center" data-i18n="bm_recovery">Recovery</span>
     </button>
     <button onclick="switchTab('leaderboards')" id="bm-tab-leaderboards" class="bottom-tab-btn flex flex-col items-center justify-center min-w-[56px] text-slate-400 hover:text-white bg-[#141414] border border-[#262626] p-1.5 rounded-xl transition-all shrink-0">
       <i data-lucide="award" class="w-4 h-4"></i>
-      <span class="text-[9px] font-medium mt-0.5 truncate w-full text-center">Leaders</span>
+      <span class="text-[9px] font-medium mt-0.5 truncate w-full text-center" data-i18n="bm_leaders">Leaders</span>
     </button>
     <button onclick="switchTab('schedule')" id="bm-tab-schedule" class="bottom-tab-btn flex flex-col items-center justify-center min-w-[56px] text-slate-400 hover:text-white bg-[#141414] border border-[#262626] p-1.5 rounded-xl transition-all shrink-0">
       <i data-lucide="calendar" class="w-4 h-4"></i>
-      <span class="text-[9px] font-medium mt-0.5 truncate w-full text-center">Schedule</span>
+      <span class="text-[9px] font-medium mt-0.5 truncate w-full text-center" data-i18n="bm_schedule">Schedule</span>
     </button>
     <button onclick="switchTab('mystats')" id="bm-tab-mystats" class="bottom-tab-btn flex flex-col items-center justify-center min-w-[56px] text-[#DA291C] bg-[#141414] border border-[#DA291C]/30 p-1.5 rounded-xl transition-all shrink-0 hidden">
       <i data-lucide="star" class="w-4 h-4"></i>
-      <span class="text-[9px] font-bold mt-0.5 truncate w-full text-center">MyStats</span>
+      <span class="text-[9px] font-bold mt-0.5 truncate w-full text-center" data-i18n="bm_mystats">MyStats</span>
     </button>
   </nav>
 
@@ -212,7 +212,7 @@
               <i data-lucide="timer" class="w-5 h-5"></i>
             </div>
             <div>
-              <span id="countdown-label" class="text-[10px] font-black text-[#DA291C] uppercase tracking-wider">Next Kickoff Countdown</span>
+              <span id="countdown-label" class="text-[10px] font-black text-[#DA291C] uppercase tracking-wider" data-i18n="lbl_next_kickoff">Next Kickoff Countdown</span>
               <h4 id="countdown-timer" class="font-mono font-black text-white text-base sm:text-lg">Loading schedule...</h4>
             </div>
           </div>
@@ -229,7 +229,7 @@
               <h4 id="weather-widget" class="font-bold text-white text-base">Fetching weather...</h4>
             </div>
           </div>
-          <span class="text-[10px] bg-black border border-[#262626] text-slate-300 px-2.5 py-1 rounded-lg">Live API</span>
+          <span class="text-[10px] bg-black border border-[#262626] text-slate-300 px-2.5 py-1 rounded-lg" data-i18n="lbl_live_api">Live API</span>
         </div>
       </div>
       
@@ -319,7 +319,7 @@
           <div class="flex items-center space-x-2 bg-black px-3 py-1.5 rounded-xl border border-[#262626]">
             <span class="text-xs text-slate-400 font-semibold mr-1" data-i18n="lbl_form">Form:</span>
             <div id="form-guide-container" class="flex space-x-1">
-              <span class="text-xs text-slate-500">No games</span>
+              <span class="text-xs text-slate-500" data-i18n="lbl_no_games">No games</span>
             </div>
           </div>
         </div>
@@ -338,7 +338,7 @@
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-center">
           <div class="bg-black border border-[#262626] p-3.5 rounded-xl shadow-inner">
-            <span class="text-[10px] text-slate-400 font-bold uppercase block">Win %</span>
+            <span class="text-[10px] text-slate-400 font-bold uppercase block" data-i18n="met_win_pct">Win %</span>
             <span id="metric-win-pct" class="text-lg sm:text-xl font-black text-emerald-400">0%</span>
           </div>
           <div class="bg-black border border-[#262626] p-3.5 rounded-xl shadow-inner">
@@ -362,13 +362,13 @@
       <div class="bg-gradient-to-r from-[#141414] via-[#1C1C1C] to-[#DA291C]/20 border-2 border-[#DA291C]/60 rounded-2xl p-5 sm:p-6 shadow-2xl relative overflow-hidden">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div>
-            <span class="bg-[#DA291C]/20 text-[#DA291C] border border-[#DA291C]/40 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">🔥 Today Is Match Day!</span>
-            <h2 class="text-xl sm:text-2xl font-black text-white mt-2">AZ Surf U13 Match Hub</h2>
-            <p class="text-xs sm:text-sm text-slate-300">Live comments and match day line-up proposals below.</p>
+            <span class="bg-[#DA291C]/20 text-[#DA291C] border border-[#DA291C]/40 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm" data-i18n="badge_matchday">🔥 Today Is Match Day!</span>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-2" data-i18n="matchday_hub_title">AZ Surf U13 Match Hub</h2>
+            <p class="text-xs sm:text-sm text-slate-300" data-i18n="matchday_hub_sub">Live comments and match day line-up proposals below.</p>
           </div>
           <button onclick="openMatchCommentModal()" class="bg-gradient-to-r from-[#DA291C] to-[#FF3333] hover:opacity-90 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-all shadow-lg flex items-center space-x-2 shrink-0">
             <i data-lucide="message-square" class="w-4 h-4"></i>
-            <span>Add Match Comment</span>
+            <span data-i18n="btn_add_comment">Add Match Comment</span>
           </button>
         </div>
       </div>
@@ -377,7 +377,7 @@
       <div class="space-y-4">
         <h3 class="text-sm font-bold text-white flex items-center space-x-2">
           <i data-lucide="calendar" class="w-4 h-4 text-[#DA291C]"></i>
-          <span>Today's Fixture(s)</span>
+          <span data-i18n="hdr_todays_fixtures">Today's Fixture(s)</span>
         </h3>
         <div id="matchday-fixtures-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <!-- Populated dynamically -->
@@ -389,13 +389,13 @@
         <div>
           <h3 class="font-bold text-white text-base flex items-center space-x-2">
             <i data-lucide="layout" class="w-5 h-5 text-[#DA291C]"></i>
-            <span>Propose Lineup &amp; Tactics for Today</span>
+            <span data-i18n="hdr_propose_tactics">Propose Lineup &amp; Tactics for Today</span>
           </h3>
-          <p class="text-xs text-slate-400 mt-0.5">Preview the starting formation setup for today's fixture.</p>
+          <p class="text-xs text-slate-400 mt-0.5" data-i18n="sub_propose_tactics">Preview the starting formation setup for today's fixture.</p>
         </div>
         <button onclick="openMiniTacticsModal()" class="bg-gradient-to-r from-[#DA291C] to-[#FF3333] hover:opacity-90 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md flex items-center space-x-2 shrink-0">
           <i data-lucide="eye" class="w-4 h-4"></i>
-          <span>Propose / View Tactics (Read-Only)</span>
+          <span data-i18n="btn_view_tactics">Propose / View Tactics (Read-Only)</span>
         </button>
       </div>
 
@@ -404,12 +404,12 @@
         <div class="flex justify-between items-center">
           <h3 class="font-bold text-base sm:text-lg text-white flex items-center space-x-2">
             <i data-lucide="message-circle" class="w-5 h-5 text-[#DA291C]"></i>
-            <span>Live Match Day Comments</span>
+            <span data-i18n="hdr_live_comments">Live Match Day Comments</span>
           </h3>
-          <span class="text-[10px] bg-[#DA291C]/10 text-[#DA291C] border border-[#DA291C]/30 px-2.5 py-1 rounded-lg font-bold">Auto-deletes after match day</span>
+          <span class="text-[10px] bg-[#DA291C]/10 text-[#DA291C] border border-[#DA291C]/30 px-2.5 py-1 rounded-lg font-bold" data-i18n="badge_autodelete">Auto-deletes after match day</span>
         </div>
         <div id="match-comments-container" class="space-y-2.5">
-          <p class="text-xs text-slate-500 py-3 text-center">Loading comments...</p>
+          <p class="text-xs text-slate-500 py-3 text-center" data-i18n="loading_comments">Loading comments...</p>
         </div>
       </div>
     </section>
@@ -425,14 +425,14 @@
         <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
           <div class="relative flex-grow md:flex-grow-0">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
-            <input type="text" id="roster-search" oninput="filterRoster()" placeholder="Search player..." class="bg-black border border-[#262626] rounded-xl pl-9 pr-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] w-full md:w-44 shadow-inner" />
+            <input type="text" id="roster-search" oninput="filterRoster()" placeholder="Search player..." class="bg-black border border-[#262626] rounded-xl pl-9 pr-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] w-full md:w-44 shadow-inner" data-i18n-placeholder="search_placeholder" />
           </div>
           <select id="roster-pos-filter" onchange="filterRoster()" class="bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner font-bold">
-            <option value="ALL">All Positions</option>
-            <option value="Forward">Forwards</option>
-            <option value="Midfield">Midfielders</option>
-            <option value="Defender">Defenders</option>
-            <option value="Goalkeeper">Goalkeepers</option>
+            <option value="ALL" data-i18n="opt_all_pos">All Positions</option>
+            <option value="Forward" data-i18n="opt_forwards">Forwards</option>
+            <option value="Midfield" data-i18n="opt_midfielders">Midfielders</option>
+            <option value="Defender" data-i18n="opt_defenders">Defenders</option>
+            <option value="Goalkeeper" data-i18n="opt_goalkeepers">Goalkeepers</option>
           </select>
         </div>
       </div>
@@ -440,7 +440,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="roster-grid"></div>
     </section>
 
-    <!-- TACTICS & FORMATION BUILDER TAB -->
+    <!-- TACTICS & FORMATION BUILDER TAB (GREEN SOCCER TURF PITCH) -->
     <section id="sec-tactics" class="hidden space-y-6">
       <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 bg-[#141414] border border-[#262626] rounded-2xl p-5 shadow-xl">
         <div>
@@ -453,10 +453,10 @@
 
         <div class="flex flex-wrap items-center gap-2">
           <div class="bg-black border border-[#262626] rounded-xl p-1 flex items-center space-x-1 shadow-inner">
-            <button onclick="setDrawMode('select')" id="tool-select" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#DA291C] text-white transition-all shadow">Players</button>
-            <button onclick="setDrawMode('pen')" id="tool-pen" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white transition-all">✏️ Pen</button>
-            <button onclick="setDrawMode('arrow')" id="tool-arrow" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white transition-all">↗️ Arrow</button>
-            <button onclick="clearCanvas()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-[#DA291C] hover:bg-[#DA291C]/20 transition-all">Clear</button>
+            <button onclick="setDrawMode('select')" id="tool-select" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#DA291C] text-white transition-all shadow" data-i18n="tool_players">Players</button>
+            <button onclick="setDrawMode('pen')" id="tool-pen" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white transition-all" data-i18n="tool_pen">✏️ Pen</button>
+            <button onclick="setDrawMode('arrow')" id="tool-arrow" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white transition-all" data-i18n="tool_arrow">↗️ Arrow</button>
+            <button onclick="clearCanvas()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-[#DA291C] hover:bg-[#DA291C]/20 transition-all" data-i18n="tool_clear">Clear</button>
           </div>
 
           <select id="formation-select" onchange="changeFormation(this.value)" class="bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white font-bold focus:outline-none focus:border-[#DA291C] shadow-inner">
@@ -476,11 +476,11 @@
             <i data-lucide="activity" class="w-5 h-5"></i>
           </div>
           <div>
-            <h4 class="text-xs font-bold text-[#DA291C] uppercase tracking-wide">Tactical Squad Availability</h4>
+            <h4 class="text-xs font-bold text-[#DA291C] uppercase tracking-wide" data-i18n="tactics_avail_title">Tactical Squad Availability</h4>
             <p class="text-xs text-slate-300" id="tactics-recovery-text">Loading player readiness data...</p>
           </div>
         </div>
-        <button onclick="switchTab('injury')" class="bg-black border border-[#262626] hover:border-[#DA291C] text-xs font-semibold px-3 py-2 rounded-xl text-slate-300 hover:text-white transition-all shrink-0 shadow-sm">
+        <button onclick="switchTab('injury')" class="bg-black border border-[#262626] hover:border-[#DA291C] text-xs font-semibold px-3 py-2 rounded-xl text-slate-300 hover:text-white transition-all shrink-0 shadow-sm" data-i18n="btn_manage_recovery">
           Manage Recovery Log
         </button>
       </div>
@@ -499,7 +499,7 @@
         <div class="bg-[#141414] border border-[#262626] rounded-2xl p-5 flex flex-col shadow-xl">
           <h3 class="font-bold text-white text-base mb-1 flex items-center justify-between">
             <span data-i18n="bench_title">Available Roster</span>
-            <span class="text-xs font-normal text-[#DA291C]" id="tap-mode-indicator">Tap player to select</span>
+            <span class="text-xs font-normal text-[#DA291C]" id="tap-mode-indicator" data-i18n="tap_mode_hint">Tap player to select</span>
           </h3>
           <p class="text-xs text-slate-400 mb-4" data-i18n="bench_subtitle">Drag or Tap to place on pitch</p>
           <div id="bench-container" class="space-y-2 flex-grow overflow-y-auto max-h-[440px] pr-1"></div>
@@ -532,19 +532,19 @@
         <div>
           <h2 class="text-lg sm:text-xl font-bold text-white flex items-center space-x-2">
             <i data-lucide="image" class="w-6 h-6 text-[#DA291C]"></i>
-            <span>Team Photos &amp; Match Highlights Gallery</span>
+            <span data-i18n="photos_title">Team Photos &amp; Match Highlights Gallery</span>
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Submit new game photos or highlight clips, and view past memories submitted by the squad.</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="photos_subtitle">Submit new game photos or highlight clips, and view past memories submitted by the squad.</p>
         </div>
         <label class="bg-gradient-to-r from-[#DA291C] to-[#FF3333] hover:opacity-90 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center space-x-2 shadow-lg shrink-0">
           <i data-lucide="upload" class="w-4 h-4"></i>
-          <span id="upload-btn-text">Upload Photo / Video</span>
+          <span id="upload-btn-text" data-i18n="btn_upload">Upload Photo / Video</span>
           <input type="file" id="media-file-input" accept="image/*,video/*" class="hidden" onchange="handleMediaUpload(event)" />
         </label>
       </div>
 
       <div id="team-media-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-        <p class="text-xs text-slate-500 col-span-full text-center py-8 bg-[#141414] border border-[#262626] rounded-2xl">Loading team photos &amp; videos...</p>
+        <p class="text-xs text-slate-500 col-span-full text-center py-8 bg-[#141414] border border-[#262626] rounded-2xl" data-i18n="loading_media">Loading team photos &amp; videos...</p>
       </div>
     </section>
 
@@ -552,17 +552,17 @@
     <section id="sec-injury" class="hidden space-y-6">
       <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 bg-[#141414] border border-[#262626] rounded-2xl p-5 shadow-xl">
         <div>
-          <h2 class="text-lg sm:text-xl font-bold text-white">Player Recovery & Injury Status</h2>
-          <p class="text-xs sm:text-sm text-slate-400">Track player recovery timelines and injury updates</p>
+          <h2 class="text-lg sm:text-xl font-bold text-white" data-i18n="injury_title">Player Recovery & Injury Status</h2>
+          <p class="text-xs sm:text-sm text-slate-400" data-i18n="injury_subtitle">Track player recovery timelines and injury updates</p>
         </div>
         <button onclick="toggleModal('injury-modal', true)" class="bg-gradient-to-r from-[#DA291C] to-[#FF3333] hover:opacity-90 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md flex items-center space-x-1.5 shrink-0">
           <i data-lucide="plus-circle" class="w-4 h-4"></i>
-          <span>Report Injury / Status</span>
+          <span data-i18n="btn_report_injury">Report Injury / Status</span>
         </button>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="injury-cards-grid">
-        <p class="text-xs text-slate-500 col-span-full">Loading recovery logs...</p>
+        <p class="text-xs text-slate-500 col-span-full" data-i18n="loading_recovery">Loading recovery logs...</p>
       </div>
     </section>
 
@@ -570,8 +570,8 @@
     <section id="sec-leaderboards" class="hidden space-y-6">
       <div class="flex justify-between items-center bg-[#141414] border border-[#262626] rounded-2xl p-5 shadow-xl">
         <div>
-          <h2 class="text-lg sm:text-xl font-bold text-white">Leaderboards & Advanced Team Stats</h2>
-          <p class="text-xs sm:text-sm text-slate-400">Top player rankings alongside complex team efficiency metrics</p>
+          <h2 class="text-lg sm:text-xl font-bold text-white" data-i18n="leaders_title">Leaderboards & Advanced Team Stats</h2>
+          <p class="text-xs sm:text-sm text-slate-400" data-i18n="leaders_subtitle">Top player rankings alongside complex team efficiency metrics</p>
         </div>
       </div>
 
@@ -579,28 +579,28 @@
       <div class="bg-[#141414] border border-[#262626] rounded-2xl p-5 shadow-xl space-y-4">
         <h3 class="font-bold text-base text-white flex items-center space-x-2 border-b border-[#262626] pb-3">
           <i data-lucide="trending-up" class="w-5 h-5 text-[#DA291C]"></i>
-          <span>Advanced Team Performance Metrics</span>
+          <span data-i18n="adv_metrics_title">Advanced Team Performance Metrics</span>
         </h3>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
           <div class="bg-black border border-[#262626] p-4 rounded-xl shadow-inner">
-            <span class="text-[10px] text-slate-400 font-bold uppercase block">Shot Conversion Rate</span>
+            <span class="text-[10px] text-slate-400 font-bold uppercase block" data-i18n="met_shot_conv">Shot Conversion Rate</span>
             <span id="adv-shot-conversion" class="text-xl font-black text-emerald-400">0%</span>
-            <span class="text-[9px] text-slate-500 block mt-0.5">Goals / Total Shots</span>
+            <span class="text-[9px] text-slate-500 block mt-0.5" data-i18n="met_goals_shots">Goals / Total Shots</span>
           </div>
           <div class="bg-black border border-[#262626] p-4 rounded-xl shadow-inner">
-            <span class="text-[10px] text-slate-400 font-bold uppercase block">Goal Contribution Ratio</span>
+            <span class="text-[10px] text-slate-400 font-bold uppercase block" data-i18n="met_goal_contrib">Goal Contribution Ratio</span>
             <span id="adv-goal-contrib" class="text-xl font-black text-emerald-400">0.0</span>
-            <span class="text-[9px] text-slate-500 block mt-0.5">(Goals + Assists) / Match</span>
+            <span class="text-[9px] text-slate-500 block mt-0.5" data-i18n="met_ga_match">(Goals + Assists) / Match</span>
           </div>
           <div class="bg-black border border-[#262626] p-4 rounded-xl shadow-inner">
-            <span class="text-[10px] text-slate-400 font-bold uppercase block">Clean Sheet Rate</span>
+            <span class="text-[10px] text-slate-400 font-bold uppercase block" data-i18n="met_clean_sheet">Clean Sheet Rate</span>
             <span id="adv-cleansheet-rate" class="text-xl font-black text-emerald-400">0%</span>
-            <span class="text-[9px] text-slate-500 block mt-0.5">Matches with 0 Goals Allowed</span>
+            <span class="text-[9px] text-slate-500 block mt-0.5" data-i18n="met_cs_desc">Matches with 0 Goals Allowed</span>
           </div>
           <div class="bg-black border border-[#262626] p-4 rounded-xl shadow-inner">
-            <span class="text-[10px] text-slate-400 font-bold uppercase block">Fair Play Discipline</span>
+            <span class="text-[10px] text-slate-400 font-bold uppercase block" data-i18n="met_fair_play">Fair Play Discipline</span>
             <span id="adv-fairplay" class="text-xl font-black text-emerald-400">0 Cards</span>
-            <span class="text-[9px] text-slate-500 block mt-0.5">Total Yellow / Red Cards</span>
+            <span class="text-[9px] text-slate-500 block mt-0.5" data-i18n="met_fp_desc">Total Yellow / Red Cards</span>
           </div>
         </div>
       </div>
@@ -664,29 +664,29 @@
           </div>
           <button onclick="openMyProfileModal()" class="bg-gradient-to-r from-[#DA291C] to-[#FF3333] hover:opacity-90 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md flex items-center space-x-1.5">
             <i data-lucide="edit-3" class="w-4 h-4"></i>
-            <span>Edit My Profile & Trading Card</span>
+            <span data-i18n="btn_edit_profile">Edit My Profile & Trading Card</span>
           </button>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6 text-center">
           <div class="bg-black border border-[#262626] p-3.5 rounded-xl shadow-inner">
-            <span class="text-[10px] text-slate-400 uppercase font-bold block">Goals</span>
+            <span class="text-[10px] text-slate-400 uppercase font-bold block" data-i18n="stat_goals_card">Goals</span>
             <span id="mystats-goals" class="text-2xl font-black text-emerald-400">0</span>
           </div>
           <div class="bg-black border border-[#262626] p-3.5 rounded-xl shadow-inner">
-            <span class="text-[10px] text-slate-400 uppercase font-bold block">Shots</span>
+            <span class="text-[10px] text-slate-400 uppercase font-bold block" data-i18n="stat_shots_card">Shots</span>
             <span id="mystats-shots" class="text-2xl font-black text-white">0</span>
           </div>
           <div class="bg-black border border-[#262626] p-3.5 rounded-xl shadow-inner">
-            <span class="text-[10px] text-slate-400 uppercase font-bold block">Assists</span>
+            <span class="text-[10px] text-slate-400 uppercase font-bold block" data-i18n="stat_assists_card">Assists</span>
             <span id="mystats-assists" class="text-2xl font-black text-white">0</span>
           </div>
           <div class="bg-black border border-[#262626] p-3.5 rounded-xl shadow-inner">
-            <span class="text-[10px] text-slate-400 uppercase font-bold block">Goalie Saves</span>
+            <span class="text-[10px] text-slate-400 uppercase font-bold block" data-i18n="stat_saves_card">Goalie Saves</span>
             <span id="mystats-saves" class="text-2xl font-black text-white">0</span>
           </div>
           <div class="bg-black border border-[#262626] p-3.5 rounded-xl col-span-2 sm:col-span-1 shadow-inner">
-            <span class="text-[10px] text-slate-400 uppercase font-bold block">Cards (Y / R)</span>
+            <span class="text-[10px] text-slate-400 uppercase font-bold block" data-i18n="stat_cards_card">Cards (Y / R)</span>
             <span id="mystats-cards" class="text-2xl font-black text-amber-400">0 / 0</span>
           </div>
         </div>
@@ -695,9 +695,9 @@
           <div class="flex items-center justify-between mb-4">
             <h3 class="text-sm font-bold text-white flex items-center space-x-2">
               <i data-lucide="bar-chart-2" class="w-4 h-4 text-[#DA291C]"></i>
-              <span>Personal Performance vs Team Average</span>
+              <span data-i18n="chart_title">Personal Performance vs Team Average</span>
             </h3>
-            <span class="text-[10px] bg-black border border-[#262626] text-slate-400 px-2.5 py-1 rounded-lg">Live SVG Chart</span>
+            <span class="text-[10px] bg-black border border-[#262626] text-slate-400 px-2.5 py-1 rounded-lg" data-i18n="chart_badge">Live SVG Chart</span>
           </div>
 
           <div class="w-full overflow-x-auto">
@@ -710,41 +710,41 @@
             </svg>
           </div>
           <div class="flex items-center justify-center space-x-6 mt-3 text-[11px] font-semibold">
-            <div class="flex items-center space-x-1.5"><span class="w-3 h-3 bg-[#DA291C] rounded"></span><span class="text-slate-300">My Stats</span></div>
-            <div class="flex items-center space-x-1.5"><span class="w-3 h-3 bg-slate-600 rounded"></span><span class="text-slate-400">Team Average</span></div>
+            <div class="flex items-center space-x-1.5"><span class="w-3 h-3 bg-[#DA291C] rounded"></span><span class="text-slate-300" data-i18n="legend_my_stats">My Stats</span></div>
+            <div class="flex items-center space-x-1.5"><span class="w-3 h-3 bg-slate-600 rounded"></span><span class="text-slate-400" data-i18n="legend_team_avg">Team Average</span></div>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
           <div class="bg-black/50 border border-[#262626] rounded-xl p-4">
-            <span class="text-[10px] text-slate-400 uppercase font-bold block mb-1">Total Goal Contributions (G + A)</span>
+            <span class="text-[10px] text-slate-400 uppercase font-bold block mb-1" data-i18n="lbl_total_contrib">Total Goal Contributions (G + A)</span>
             <span id="mystats-contributions" class="text-xl font-black text-white">0</span>
-            <p class="text-[11px] text-slate-400 mt-1">Combined total of goals scored and assists provided.</p>
+            <p class="text-[11px] text-slate-400 mt-1" data-i18n="desc_contrib">Combined total of goals scored and assists provided.</p>
           </div>
           <div class="bg-black/50 border border-[#262626] rounded-xl p-4">
-            <span class="text-[10px] text-slate-400 uppercase font-bold block mb-1">Disciplinary Clean Record</span>
+            <span class="text-[10px] text-slate-400 uppercase font-bold block mb-1" data-i18n="lbl_clean_record">Disciplinary Clean Record</span>
             <span id="mystats-discipline" class="text-xl font-black text-emerald-400">Perfect 🟢</span>
-            <p class="text-[11px] text-slate-400 mt-1">Based on active yellow and red card counts.</p>
+            <p class="text-[11px] text-slate-400 mt-1" data-i18n="desc_discipline">Based on active yellow and red card counts.</p>
           </div>
         </div>
 
         <div class="bg-black/50 border border-[#262626] rounded-xl p-4 space-y-3">
           <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center space-x-2">
             <i data-lucide="user-check" class="w-4 h-4 text-[#DA291C]"></i>
-            <span>Custom Trading Card Bio & Comments</span>
+            <span data-i18n="lbl_card_bio">Custom Trading Card Bio & Comments</span>
           </h4>
           <p id="mystats-disp-bio" class="text-xs text-slate-200 italic bg-black p-3 rounded-xl border border-[#262626]">No custom bio written yet.</p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs pt-1">
             <div class="bg-black p-3 rounded-xl border border-[#262626]">
-              <span class="text-slate-400 block mb-0.5">Nickname:</span>
+              <span class="text-slate-400 block mb-0.5" data-i18n="lbl_nickname">Nickname:</span>
               <strong id="mystats-disp-nickname" class="text-white text-sm">None set</strong>
             </div>
             <div class="bg-black p-3 rounded-xl border border-[#262626]">
-              <span class="text-slate-400 block mb-0.5">Phone Number:</span>
+              <span class="text-slate-400 block mb-0.5" data-i18n="lbl_phone">Phone Number:</span>
               <strong id="mystats-disp-phone" class="text-white text-sm">None set</strong>
             </div>
             <div class="bg-black p-3 rounded-xl border border-[#262626]">
-              <span class="text-slate-400 block mb-0.5">Birthday:</span>
+              <span class="text-slate-400 block mb-0.5" data-i18n="lbl_birthday">Birthday:</span>
               <strong id="mystats-disp-birthday" class="text-white text-sm">None set</strong>
             </div>
           </div>
@@ -763,11 +763,11 @@
 
       <h3 class="text-lg font-bold text-white mb-1 flex items-center space-x-2">
         <i data-lucide="layout" class="text-[#DA291C] w-5 h-5"></i>
-        <span>Today's Tactical Lineup Preview</span>
+        <span data-i18n="modal_preview_title">Today's Tactical Lineup Preview</span>
       </h3>
-      <p class="text-xs text-slate-400 mb-4">Read-only view of the current tactics board formation.</p>
+      <p class="text-xs text-slate-400 mb-4" data-i18n="modal_preview_sub">Read-only view of the current tactics board formation.</p>
 
-      <!-- Mini Pitch Rendering -->
+      <!-- Mini Pitch Rendering (Green Turf) -->
       <div class="bg-emerald-950 border-2 border-emerald-500/40 rounded-2xl p-3 relative h-80 flex flex-col justify-between overflow-hidden shadow-inner mb-4">
         <div class="absolute inset-x-0 top-1/2 h-0.5 bg-white/40"></div>
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 border-2 border-white/40 rounded-full"></div>
@@ -775,8 +775,8 @@
       </div>
 
       <div class="bg-black border border-[#262626] rounded-xl p-3 text-xs text-slate-300 flex items-center justify-between">
-        <span>To modify this lineup, go to the main <strong>Tactics Board</strong> tab.</span>
-        <button onclick="toggleModal('mini-tactics-modal', false); switchTab('tactics');" class="bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white px-3.5 py-2 rounded-xl font-bold hover:opacity-90 transition-opacity shrink-0">Open Board</button>
+        <span data-i18n="modal_preview_hint">To modify this lineup, go to the main <strong>Tactics Board</strong> tab.</span>
+        <button onclick="toggleModal('mini-tactics-modal', false); switchTab('tactics');" class="bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white px-3.5 py-2 rounded-xl font-bold hover:opacity-90 transition-opacity shrink-0" data-i18n="btn_open_board">Open Board</button>
       </div>
     </div>
   </div>
@@ -788,26 +788,26 @@
         <i data-lucide="x" class="w-6 h-6"></i>
       </button>
 
-      <h3 class="text-lg font-bold text-white mb-1">Sign In / Select Profile</h3>
-      <p class="text-xs text-slate-400 mb-4">Choose your role and select your name from the roster. No password required!</p>
+      <h3 class="text-lg font-bold text-white mb-1" data-i18n="signin_title">Sign In / Select Profile</h3>
+      <p class="text-xs text-slate-400 mb-4" data-i18n="signin_sub">Choose your role and select your name from the roster. No password required!</p>
 
       <form id="signin-form" onsubmit="handleSignInSubmit(event)" class="space-y-3">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">I am a...</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_iam">I am a...</label>
           <select id="signin-role" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] font-bold shadow-inner">
-            <option value="Player">⚽ Player</option>
-            <option value="Parent / Guardian">👨‍👩‍👦 Parent / Guardian</option>
+            <option value="Player" data-i18n="opt_player">⚽ Player</option>
+            <option value="Parent / Guardian" data-i18n="opt_parent">👨‍👩‍👦 Parent / Guardian</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Select Player Name</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_select_player">Select Player Name</label>
           <select id="signin-player-select" required class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] font-bold shadow-inner">
           </select>
         </div>
 
         <div class="pt-3 flex justify-end space-x-2">
-          <button type="button" onclick="toggleModal('signin-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl">Cancel</button>
-          <button type="submit" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow">Continue</button>
+          <button type="button" onclick="toggleModal('signin-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl" data-i18n="btn_cancel">Cancel</button>
+          <button type="submit" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow" data-i18n="btn_continue">Continue</button>
         </div>
       </form>
     </div>
@@ -820,40 +820,40 @@
         <i data-lucide="x" class="w-6 h-6"></i>
       </button>
 
-      <h3 class="text-lg font-bold text-white mb-1">Edit My Profile & Trading Card</h3>
-      <p class="text-xs text-slate-400 mb-4">Upload your trading card photo, write a bio, add your phone & birthday!</p>
+      <h3 class="text-lg font-bold text-white mb-1" data-i18n="profile_modal_title">Edit My Profile & Trading Card</h3>
+      <p class="text-xs text-slate-400 mb-4" data-i18n="profile_modal_sub">Upload your trading card photo, write a bio, add your phone & birthday!</p>
 
       <form id="my-profile-form" onsubmit="handleMyProfileSubmit(event)" class="space-y-3">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Signed in as:</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_signed_in">Signed in as:</label>
           <p id="my-profile-identity" class="text-xs font-bold text-[#DA291C] bg-black p-2.5 rounded-xl border border-[#262626]"></p>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Trading Card Photo</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_card_photo">Trading Card Photo</label>
           <input type="file" id="profile-avatar-input" accept="image/*" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-slate-300 file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#DA291C] file:text-white hover:file:opacity-90 cursor-pointer shadow-inner" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Trading Card Bio / Random Comments</label>
-          <textarea id="profile-bio" rows="3" placeholder="Tell us about yourself, favorite player, or fun facts..." class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner"></textarea>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_card_bio">Trading Card Bio / Random Comments</label>
+          <textarea id="profile-bio" rows="3" placeholder="Tell us about yourself, favorite player, or fun facts..." class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" data-i18n-placeholder="bio_placeholder"></textarea>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Optional Nickname</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_opt_nickname">Optional Nickname</label>
           <input type="text" id="profile-nickname" placeholder="e.g. Speedy" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Phone Number (For SMS Direct Text Button)</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_phone_input">Phone Number (For SMS Direct Text Button)</label>
           <input type="tel" id="profile-phone" placeholder="e.g. 6025550199" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Birthday (For Team Countdown & Confetti)</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_bday_input">Birthday (For Team Countdown & Confetti)</label>
           <input type="date" id="profile-birthday" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
         </div>
 
         <div class="pt-3 flex justify-between items-center">
-          <button type="button" onclick="signOut()" class="px-3.5 py-2 text-xs text-[#DA291C] hover:text-white border border-[#DA291C]/30 rounded-xl font-semibold">Sign Out</button>
+          <button type="button" onclick="signOut()" class="px-3.5 py-2 text-xs text-[#DA291C] hover:text-white border border-[#DA291C]/30 rounded-xl font-semibold" data-i18n="btn_sign_out">Sign Out</button>
           <div class="space-x-2">
-            <button type="button" onclick="toggleModal('my-profile-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl">Cancel</button>
-            <button type="submit" id="save-profile-btn" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow">Save Profile</button>
+            <button type="button" onclick="toggleModal('my-profile-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl" data-i18n="btn_cancel">Cancel</button>
+            <button type="submit" id="save-profile-btn" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow" data-i18n="btn_save_profile">Save Profile</button>
           </div>
         </div>
       </form>
@@ -870,23 +870,23 @@
       <div class="text-center mb-5">
         <span class="text-3xl">🎉🎂🎈</span>
         <h3 id="bday-modal-title" class="text-xl font-black text-white mt-2">Happy Birthday!</h3>
-        <p class="text-xs text-slate-400 mt-1">Leave a birthday shoutout comment for your teammate!</p>
+        <p class="text-xs text-slate-400 mt-1" data-i18n="bday_modal_sub">Leave a birthday shoutout comment for your teammate!</p>
       </div>
 
       <div id="birthday-comments-list" class="space-y-2.5 mb-4 max-h-48 overflow-y-auto">
-        <p class="text-xs text-slate-500 text-center py-2">Loading birthday messages...</p>
+        <p class="text-xs text-slate-500 text-center py-2" data-i18n="loading_bday_msgs">Loading birthday messages...</p>
       </div>
 
       <form onsubmit="handleBirthdayCommentSubmit(event)" class="space-y-3 pt-3 border-t border-[#262626]">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Your Name / Author</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_bday_author">Your Name / Author</label>
           <input type="text" id="bday-comment-author" required placeholder="e.g. CJ (Player)" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Birthday Message</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_bday_msg">Birthday Message</label>
           <textarea id="bday-comment-text" required rows="2" placeholder="Happy Birthday! Have an awesome day!" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner"></textarea>
         </div>
-        <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl text-xs hover:opacity-90 shadow">Post Birthday Wish 🎉</button>
+        <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl text-xs hover:opacity-90 shadow" data-i18n="btn_post_bday">Post Birthday Wish 🎉</button>
       </form>
     </div>
   </div>
@@ -898,27 +898,27 @@
         <i data-lucide="x" class="w-6 h-6"></i>
       </button>
 
-      <h3 class="text-lg font-bold text-white mb-1">Post Match Day Comment</h3>
-      <p class="text-xs text-slate-400 mb-4">Select today's match from the dropdown and add your comment.</p>
+      <h3 class="text-lg font-bold text-white mb-1" data-i18n="modal_match_comment_title">Post Match Day Comment</h3>
+      <p class="text-xs text-slate-400 mb-4" data-i18n="modal_match_comment_sub">Select today's match from the dropdown and add your comment.</p>
 
       <form id="match-comment-form" onsubmit="handleMatchCommentSubmit(event)" class="space-y-3">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Select Today's Match</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_select_match">Select Today's Match</label>
           <select id="comment-game-select" required class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] font-bold shadow-inner">
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Your Name</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_comment_author">Your Name</label>
           <input type="text" id="comment-author" required placeholder="e.g. CJ (Player) or Parent" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Comment</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_comment_text">Comment</label>
           <textarea id="comment-text" required rows="2" placeholder="Let's get the win today!" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner"></textarea>
         </div>
 
         <div class="pt-3 flex justify-end space-x-2">
-          <button type="button" onclick="toggleModal('match-comment-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl">Cancel</button>
-          <button type="submit" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow">Post Comment</button>
+          <button type="button" onclick="toggleModal('match-comment-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl" data-i18n="btn_cancel">Cancel</button>
+          <button type="submit" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow" data-i18n="btn_post_comment">Post Comment</button>
         </div>
       </form>
     </div>
@@ -931,34 +931,34 @@
         <i data-lucide="x" class="w-6 h-6"></i>
       </button>
 
-      <h3 class="text-lg font-bold text-white mb-1">Post Announcement / Birthday</h3>
-      <p class="text-xs text-slate-400 mb-4">Display a highlighted banner at the top of the dashboard.</p>
+      <h3 class="text-lg font-bold text-white mb-1" data-i18n="modal_ann_title">Post Announcement / Birthday</h3>
+      <p class="text-xs text-slate-400 mb-4" data-i18n="modal_ann_sub">Display a highlighted banner at the top of the dashboard.</p>
 
       <form id="announcement-form" onsubmit="handleAnnouncementSubmit(event)" class="space-y-3">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Badge Type</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_badge_type">Badge Type</label>
           <select id="ann-type" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner">
-            <option value="Birthday">🎉 Birthday</option>
-            <option value="Notice">⚡ Notice / Update</option>
-            <option value="Tournament">🏆 Tournament Alert</option>
+            <option value="Birthday" data-i18n="opt_bday">🎉 Birthday</option>
+            <option value="Notice" data-i18n="opt_notice">⚡ Notice / Update</option>
+            <option value="Tournament" data-i18n="opt_tournament">🏆 Tournament Alert</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Title</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_ann_title">Title</label>
           <input type="text" id="ann-title" required placeholder="e.g. Happy Birthday Jionni!" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Message</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_ann_msg">Message</label>
           <textarea id="ann-content" required rows="2" placeholder="Wishing you a great day!" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner"></textarea>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Expiration Date (Auto-Hide)</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_ann_expires">Expiration Date (Auto-Hide)</label>
           <input type="date" id="ann-expires" required class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
         </div>
 
         <div class="pt-3 flex justify-end space-x-2">
-          <button type="button" onclick="toggleModal('announcement-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl">Cancel</button>
-          <button type="submit" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow">Post Banner</button>
+          <button type="button" onclick="toggleModal('announcement-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl" data-i18n="btn_cancel">Cancel</button>
+          <button type="submit" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow" data-i18n="btn_post_banner">Post Banner</button>
         </div>
       </form>
     </div>
@@ -971,32 +971,32 @@
         <i data-lucide="x" class="w-6 h-6"></i>
       </button>
 
-      <h3 class="text-lg font-bold text-white mb-1">Add Team Milestone</h3>
-      <p class="text-xs text-slate-400 mb-4">Set a new target for the team to track.</p>
+      <h3 class="text-lg font-bold text-white mb-1" data-i18n="modal_ms_title">Add Team Milestone</h3>
+      <p class="text-xs text-slate-400 mb-4" data-i18n="modal_ms_sub">Set a new target for the team to track.</p>
 
       <form id="milestone-form" onsubmit="handleMilestoneSubmit(event)" class="space-y-3">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Milestone Title</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_ms_title">Milestone Title</label>
           <input type="text" id="ms-title" required placeholder="e.g. Season Clean Sheets" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Target Value</label>
+            <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_ms_target">Target Value</label>
             <input type="number" id="ms-target" required min="1" placeholder="10" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Category</label>
+            <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_ms_cat">Category</label>
             <select id="ms-category" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner">
-              <option value="Defense">Defense</option>
-              <option value="Goals">Goals</option>
-              <option value="Wins">Wins</option>
+              <option value="Defense" data-i18n="opt_defense">Defense</option>
+              <option value="Goals" data-i18n="opt_goals">Goals</option>
+              <option value="Wins" data-i18n="opt_wins">Wins</option>
             </select>
           </div>
         </div>
 
         <div class="pt-3 flex justify-end space-x-2">
-          <button type="button" onclick="toggleModal('milestone-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl">Cancel</button>
-          <button type="submit" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow">Save Milestone</button>
+          <button type="button" onclick="toggleModal('milestone-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl" data-i18n="btn_cancel">Cancel</button>
+          <button type="submit" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow" data-i18n="btn_save_ms">Save Milestone</button>
         </div>
       </form>
     </div>
@@ -1009,35 +1009,35 @@
         <i data-lucide="x" class="w-6 h-6"></i>
       </button>
 
-      <h3 class="text-lg font-bold text-white mb-1">Report Injury / Status</h3>
-      <p class="text-xs text-slate-400 mb-4">Log a player's injury type, recovery status, and expected return date.</p>
+      <h3 class="text-lg font-bold text-white mb-1" data-i18n="modal_injury_title">Report Injury / Status</h3>
+      <p class="text-xs text-slate-400 mb-4" data-i18n="modal_injury_sub">Log a player's injury type, recovery status, and expected return date.</p>
 
       <form id="injury-form" onsubmit="handleInjurySubmit(event)" class="space-y-3">
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Player Name</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_injury_player">Player Name</label>
           <select id="inj-player" required class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] font-bold shadow-inner">
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Injury / Condition Type</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_injury_type">Injury / Condition Type</label>
           <input type="text" id="inj-type" required placeholder="e.g. Ankle Sprain, Mild Concussion" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Status</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_injury_status">Status</label>
           <select id="inj-status" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner">
-            <option value="Out">🔴 Out / Resting</option>
-            <option value="Day-to-Day">🟡 Day-to-Day / Limited</option>
-            <option value="Full Recovery">🟢 Cleared / Ready to Play</option>
+            <option value="Out" data-i18n="opt_out">🔴 Out / Resting</option>
+            <option value="Day-to-Day" data-i18n="opt_day2day">🟡 Day-to-Day / Limited</option>
+            <option value="Full Recovery" data-i18n="opt_cleared">🟢 Cleared / Ready to Play</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Expected Return Date</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_injury_return">Expected Return Date</label>
           <input type="date" id="inj-returndate" required class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
         </div>
 
         <div class="pt-3 flex justify-end space-x-2">
-          <button type="button" onclick="toggleModal('injury-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl">Cancel</button>
-          <button type="submit" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow">Save Recovery Log</button>
+          <button type="button" onclick="toggleModal('injury-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl" data-i18n="btn_cancel">Cancel</button>
+          <button type="submit" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow" data-i18n="btn_save_injury">Save Recovery Log</button>
         </div>
       </form>
     </div>
@@ -1052,12 +1052,12 @@
 
       <h3 class="text-lg font-bold text-white mb-1 flex items-center space-x-2">
         <i data-lucide="history" class="text-[#DA291C] w-5 h-5"></i>
-        <span>Saved Team Lineups</span>
+        <span data-i18n="modal_playbook_title">Saved Team Lineups</span>
       </h3>
-      <p class="text-xs text-slate-400 mb-4">Click any saved lineup to load it onto your pitch tactics board.</p>
+      <p class="text-xs text-slate-400 mb-4" data-i18n="modal_playbook_sub">Click any saved lineup to load it onto your pitch tactics board.</p>
 
       <div id="playbook-list" class="space-y-2">
-        <p class="text-xs text-slate-500 py-4 text-center">No saved lineups found in Supabase.</p>
+        <p class="text-xs text-slate-500 py-4 text-center" data-i18n="no_saved_lineups">No saved lineups found in Supabase.</p>
       </div>
     </div>
   </div>
@@ -1071,29 +1071,29 @@
 
       <h3 class="text-lg font-bold text-white mb-1 flex items-center space-x-2">
         <i data-lucide="plus-circle" class="text-[#DA291C] w-5 h-5"></i>
-        <span>Add Game Stats</span>
+        <span data-i18n="modal_stats_title">Add Game Stats</span>
       </h3>
-      <p class="text-xs text-slate-400 mb-6">Enter new match results and performance metrics for as many players as you need.</p>
+      <p class="text-xs text-slate-400 mb-6" data-i18n="modal_stats_sub">Enter new match results and performance metrics for as many players as you need.</p>
 
       <form id="stats-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Opponent Team</label>
+            <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_opponent">Opponent Team</label>
             <input type="text" id="form-opponent" required placeholder="e.g. West Valley Surf U13B" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Date</label>
+            <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_date">Date</label>
             <input type="date" id="form-date" required class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">AZ Surf Score</label>
+            <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_our_score">AZ Surf Score</label>
             <input type="number" id="form-our-score" required min="0" placeholder="3" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Opponent Score</label>
+            <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_their_score">Opponent Score</label>
             <input type="number" id="form-their-score" required min="0" placeholder="1" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
           </div>
         </div>
@@ -1104,12 +1104,12 @@
 
         <button type="button" onclick="addPlayerStatRow()" class="w-full py-2.5 bg-black border border-dashed border-[#262626] hover:border-[#DA291C] text-slate-300 hover:text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-1.5 shadow-sm">
           <i data-lucide="plus" class="w-4 h-4 text-[#DA291C]"></i>
-          <span>Add Another Player's Stats</span>
+          <span data-i18n="btn_add_player_stats">Add Another Player's Stats</span>
         </button>
 
         <div class="pt-4 flex justify-end space-x-3">
-          <button type="button" onclick="toggleModal('admin-modal', false)" class="px-4 py-2 rounded-xl text-sm text-slate-400 hover:text-white border border-[#262626]">Cancel</button>
-          <button type="submit" id="save-btn" class="px-4 py-2 rounded-xl text-sm bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold hover:opacity-90 shadow">Save Match Stats</button>
+          <button type="button" onclick="toggleModal('admin-modal', false)" class="px-4 py-2 rounded-xl text-sm text-slate-400 hover:text-white border border-[#262626]" data-i18n="btn_cancel">Cancel</button>
+          <button type="submit" id="save-btn" class="px-4 py-2 rounded-xl text-sm bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold hover:opacity-90 shadow" data-i18n="btn_save_stats">Save Match Stats</button>
         </div>
       </form>
     </div>
@@ -1130,33 +1130,33 @@
         <div>
           <div class="flex items-center space-x-2">
             <h3 id="pm-name" class="text-xl font-bold text-white leading-tight">Player Name</h3>
-            <span id="pm-captain-tag" class="hidden bg-[#DA291C]/20 text-[#DA291C] border border-[#DA291C]/40 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Captain</span>
+            <span id="pm-captain-tag" class="hidden bg-[#DA291C]/20 text-[#DA291C] border border-[#DA291C]/40 text-[10px] font-bold px-2 py-0.5 rounded uppercase" data-i18n="badge_captain">Captain</span>
           </div>
           <span id="pm-pos" class="inline-block bg-black border border-[#262626] text-[#DA291C] text-xs font-semibold px-2.5 py-0.5 rounded-lg mt-1">Position</span>
         </div>
       </div>
 
       <div id="pm-optional-info" class="hidden mb-6 bg-black/80 border border-[#262626] p-4 rounded-xl text-xs space-y-2">
-        <p class="text-slate-300"><strong class="text-[#DA291C]">Nickname:</strong> <span id="pm-disp-nickname">-</span></p>
+        <p class="text-slate-300"><strong class="text-[#DA291C]" data-i18n="lbl_nickname_card">Nickname:</strong> <span id="pm-disp-nickname">-</span></p>
         <p class="text-slate-200 italic mt-1" id="pm-disp-bio">No bio provided.</p>
         <div id="pm-sms-container" class="pt-1"></div>
       </div>
 
       <div class="grid grid-cols-4 gap-2 mb-6 bg-black/60 p-3.5 rounded-2xl border border-[#262626] text-center shadow-inner">
         <div>
-          <span class="text-[10px] text-slate-400 uppercase font-semibold">Goals</span>
+          <span class="text-[10px] text-slate-400 uppercase font-semibold" data-i18n="lbl_pm_goals">Goals</span>
           <p id="pm-goals" class="text-lg font-black text-emerald-400">0</p>
         </div>
         <div>
-          <span class="text-[10px] text-slate-400 uppercase font-semibold">Shots</span>
+          <span class="text-[10px] text-slate-400 uppercase font-semibold" data-i18n="lbl_pm_shots">Shots</span>
           <p id="pm-shots" class="text-lg font-black text-white">0</p>
         </div>
         <div>
-          <span class="text-[10px] text-slate-400 uppercase font-semibold">Assists</span>
+          <span class="text-[10px] text-slate-400 uppercase font-semibold" data-i18n="lbl_pm_assists">Assists</span>
           <p id="pm-assists" class="text-lg font-black text-white">0</p>
         </div>
         <div>
-          <span class="text-[10px] text-slate-400 uppercase font-semibold">Saves</span>
+          <span class="text-[10px] text-slate-400 uppercase font-semibold" data-i18n="lbl_pm_saves">Saves</span>
           <p id="pm-saves" class="text-lg font-black text-white">0</p>
         </div>
       </div>
@@ -1164,7 +1164,7 @@
       <div class="space-y-4 mb-6 bg-black/40 p-4 rounded-xl border border-[#262626]">
         <div>
           <div class="flex justify-between text-xs font-semibold mb-1">
-            <span class="text-slate-300">Team Goal Contribution %</span>
+            <span class="text-slate-300" data-i18n="lbl_team_goal_contrib">Team Goal Contribution %</span>
             <span id="pm-goal-share" class="text-[#DA291C]">0%</span>
           </div>
           <div class="w-full bg-black rounded-full h-2.5 overflow-hidden border border-[#262626]">
@@ -1174,7 +1174,7 @@
 
         <div>
           <div class="flex justify-between text-xs font-semibold mb-1">
-            <span class="text-slate-300">Team Assist Share %</span>
+            <span class="text-slate-300" data-i18n="lbl_team_assist_share">Team Assist Share %</span>
             <span id="pm-assist-share" class="text-[#DA291C]">0%</span>
           </div>
           <div class="w-full bg-black rounded-full h-2.5 overflow-hidden border border-[#262626]">
@@ -1185,7 +1185,7 @@
 
       <details class="bg-black/60 border border-[#262626] rounded-xl p-3.5">
         <summary class="text-xs font-bold text-slate-300 cursor-pointer flex items-center justify-between">
-          <span>Edit Player Details & Career Stat Correction</span>
+          <span data-i18n="lbl_edit_player_details">Edit Player Details & Career Stat Correction</span>
           <i data-lucide="chevron-down" class="w-4 h-4"></i>
         </summary>
         
@@ -1194,30 +1194,30 @@
           
           <div class="grid grid-cols-3 gap-2">
             <div>
-              <label class="block text-[10px] text-slate-400">Name</label>
+              <label class="block text-[10px] text-slate-400" data-i18n="lbl_edit_name">Name</label>
               <input type="text" id="edit-p-name" required class="w-full bg-black border border-[#262626] rounded-lg px-2.5 py-1.5 text-xs text-white shadow-inner" />
             </div>
             <div>
-              <label class="block text-[10px] text-slate-400">Jersey #</label>
+              <label class="block text-[10px] text-slate-400" data-i18n="lbl_edit_num">Jersey #</label>
               <input type="number" id="edit-p-number" required class="w-full bg-black border border-[#262626] rounded-lg px-2.5 py-1.5 text-xs text-white shadow-inner" />
             </div>
             <div>
-              <label class="block text-[10px] text-slate-400">Position</label>
+              <label class="block text-[10px] text-slate-400" data-i18n="lbl_edit_pos">Position</label>
               <input type="text" id="edit-p-pos" required class="w-full bg-black border border-[#262626] rounded-lg px-2.5 py-1.5 text-xs text-white shadow-inner" />
             </div>
           </div>
 
           <div class="grid grid-cols-6 gap-1.5">
             <div>
-              <label class="block text-[9px] text-slate-400 text-center">Goals</label>
+              <label class="block text-[9px] text-slate-400 text-center" data-i18n="lbl_edit_goals">Goals</label>
               <input type="number" id="edit-p-goals" min="0" class="w-full bg-black border border-[#262626] rounded-lg px-1 py-1.5 text-xs text-center text-white shadow-inner" />
             </div>
             <div>
-              <label class="block text-[9px] text-slate-400 text-center">Shots</label>
+              <label class="block text-[9px] text-slate-400 text-center" data-i18n="lbl_edit_shots">Shots</label>
               <input type="number" id="edit-p-shots" min="0" class="w-full bg-black border border-[#262626] rounded-lg px-1 py-1.5 text-xs text-center text-white shadow-inner" />
             </div>
             <div>
-              <label class="block text-[9px] text-slate-400 text-center">Assists</label>
+              <label class="block text-[9px] text-slate-400 text-center" data-i18n="lbl_edit_assists">Assists</label>
               <input type="number" id="edit-p-assists" min="0" class="w-full bg-black border border-[#262626] rounded-lg px-1 py-1.5 text-xs text-center text-white shadow-inner" />
             </div>
             <div>
@@ -1229,12 +1229,12 @@
               <input type="number" id="edit-p-rc" min="0" class="w-full bg-black border border-[#262626] rounded-lg px-1 py-1.5 text-xs text-center text-white shadow-inner" />
             </div>
             <div>
-              <label class="block text-[9px] text-slate-400 text-center">Saves</label>
+              <label class="block text-[9px] text-slate-400 text-center" data-i18n="lbl_edit_saves">Saves</label>
               <input type="number" id="edit-p-saves" min="0" class="w-full bg-black border border-[#262626] rounded-lg px-1 py-1.5 text-xs text-center text-white shadow-inner" />
             </div>
           </div>
 
-          <button type="submit" class="w-full bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold py-2 rounded-xl text-xs hover:opacity-90 transition-opacity mt-2 shadow">
+          <button type="submit" class="w-full bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold py-2 rounded-xl text-xs hover:opacity-90 transition-opacity mt-2 shadow" data-i18n="btn_save_player">
             Save Player Updates
           </button>
         </form>
@@ -1249,33 +1249,33 @@
         <i data-lucide="x" class="w-6 h-6"></i>
       </button>
 
-      <h3 class="text-lg font-bold text-white mb-4">Edit Game Log</h3>
+      <h3 class="text-lg font-bold text-white mb-4" data-i18n="modal_edit_game_title">Edit Game Log</h3>
 
       <form id="edit-game-form" onsubmit="handleGameEditSubmit(event)" class="space-y-3">
         <input type="hidden" id="edit-g-id" />
         <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Opponent</label>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_edit_opponent">Opponent</label>
           <input type="text" id="edit-g-opponent" required class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
         </div>
 
         <div class="grid grid-cols-3 gap-2">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Date</label>
+            <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_edit_date">Date</label>
             <input type="date" id="edit-g-date" required class="w-full bg-black border border-[#262626] rounded-xl px-2 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">AZ Surf</label>
+            <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_edit_ourscore">AZ Surf</label>
             <input type="number" id="edit-g-ourscore" required min="0" class="w-full bg-black border border-[#262626] rounded-xl px-2 py-2 text-sm text-white text-center focus:outline-none focus:border-[#DA291C] shadow-inner" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Opponent</label>
+            <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_edit_oppscore">Opponent</label>
             <input type="number" id="edit-g-oppscore" required min="0" class="w-full bg-black border border-[#262626] rounded-xl px-2 py-2 text-sm text-white text-center focus:outline-none focus:border-[#DA291C] shadow-inner" />
           </div>
         </div>
 
         <div class="pt-3 flex justify-end space-x-2">
-          <button type="button" onclick="toggleModal('game-edit-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl">Cancel</button>
-          <button type="submit" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow">Update Game</button>
+          <button type="button" onclick="toggleModal('game-edit-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl" data-i18n="btn_cancel">Cancel</button>
+          <button type="submit" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow" data-i18n="btn_update_game">Update Game</button>
         </div>
       </form>
     </div>
@@ -1325,13 +1325,31 @@
       en: {
         sub_title: "U13 BOYS CLUB SOCCER",
         nav_overview: "Overview",
+        nav_matchday: "🔥 Match Day",
         nav_roster: "Roster",
-        nav_tactics: "Tactics Board",
-        nav_games: "Game Log",
-        nav_leaders: "Leaders / Stats",
+        nav_tactics: "Tactics",
+        nav_games: "Games",
+        nav_photos: "📸 Photos",
+        nav_recovery: "Recovery",
+        nav_leaders: "Leaders",
         nav_schedule: "Schedule",
-        btn_add_stats: "Stats",
+        nav_mystats: "⭐ My Stats",
+        nav_menu_sub: "Navigation Menu",
+        footer_club: "AZ Surf U13 Boys Club Soccer • Peoria, AZ",
+        bm_overview: "Overview",
+        bm_matchday: "MatchDay",
+        bm_roster: "Roster",
+        bm_tactics: "Tactics",
+        bm_games: "Games",
+        bm_photos: "Photos",
+        bm_recovery: "Recovery",
+        bm_leaders: "Leaders",
+        bm_schedule: "Schedule",
+        bm_mystats: "MyStats",
+        btn_stats: "Stats",
+        lbl_next_kickoff: "Next Kickoff Countdown",
         lbl_weather: "Field Weather (Peoria, AZ)",
+        lbl_live_api: "Live API",
         hdr_spotlight: "Team Spotlight & Announcements",
         btn_post_ann: "Post Announcement / Birthday",
         stat_record: "Season Record",
@@ -1342,38 +1360,215 @@
         btn_add_ms: "Add Milestone",
         hdr_analytics: "Team Performance Analytics",
         lbl_form: "Form:",
+        lbl_no_games: "No games",
         lbl_winrate: "Win Rate",
         lbl_gpg: "Goals / Game",
+        met_win_pct: "Win %",
         met_gd: "Goal Diff",
         met_gaa: "Avg Goals Allowed",
         met_total: "Total Matches",
+        badge_matchday: "🔥 Today Is Match Day!",
+        matchday_hub_title: "AZ Surf U13 Match Hub",
+        matchday_hub_sub: "Live comments and match day line-up proposals below.",
+        btn_add_comment: "Add Match Comment",
+        hdr_todays_fixtures: "Today's Fixture(s)",
+        hdr_propose_tactics: "Propose Lineup & Tactics for Today",
+        sub_propose_tactics: "Preview the starting formation setup for today's fixture.",
+        btn_view_tactics: "Propose / View Tactics (Read-Only)",
+        hdr_live_comments: "Live Match Day Comments",
+        badge_autodelete: "Auto-deletes after match day",
+        loading_comments: "Loading comments...",
         roster_title: "AZ Surf U13 Squad Roster",
         roster_subtitle: "Click any player to view detailed breakdown grid & direct SMS text buttons",
+        search_placeholder: "Search player...",
+        opt_all_pos: "All Positions",
+        opt_forwards: "Forwards",
+        opt_midfielders: "Midfielders",
+        opt_defenders: "Defenders",
+        opt_goalkeepers: "Goalkeepers",
         tactics_title: "Interactive Pitch Formation & Drawing Board",
         tactics_subtitle: "Drag players OR select a drawing tool to sketch runs and passing lanes!",
-        btn_save_lineup: "Save Lineup",
+        tool_players: "Players",
+        tool_pen: "✏️ Pen",
+        tool_arrow: "↗️ Arrow",
+        tool_clear: "Clear",
+        btn_save_lineup: "Save",
         btn_clear: "Clear",
+        tactics_avail_title: "Tactical Squad Availability",
+        btn_manage_recovery: "Manage Recovery Log",
         bench_title: "Available Roster",
+        tap_mode_hint: "Tap player to select",
         bench_subtitle: "Drag or Tap to place on pitch",
         btn_past_lineups: "See Past Submitted Lineups",
         games_title: "Match History & Box Scores",
         games_subtitle: "Most recent games are displayed right at the top!",
+        photos_title: "Team Photos & Match Highlights Gallery",
+        photos_subtitle: "Submit new game photos or highlight clips, and view past memories submitted by the squad.",
+        btn_upload: "Upload Photo / Video",
+        loading_media: "Loading team photos & videos...",
+        injury_title: "Player Recovery & Injury Status",
+        injury_subtitle: "Track player recovery timelines and injury updates",
+        btn_report_injury: "Report Injury / Status",
+        loading_recovery: "Loading recovery logs...",
+        leaders_title: "Leaderboards & Advanced Team Stats",
+        leaders_subtitle: "Top player rankings alongside complex team efficiency metrics",
+        adv_metrics_title: "Advanced Team Performance Metrics",
+        met_shot_conv: "Shot Conversion Rate",
+        met_goals_shots: "Goals / Total Shots",
+        met_goal_contrib: "Goal Contribution Ratio",
+        met_ga_match: "(Goals + Assists) / Match",
+        met_clean_sheet: "Clean Sheet Rate",
+        met_cs_desc: "Matches with 0 Goals Allowed",
+        met_fair_play: "Fair Play Discipline",
+        met_fp_desc: "Total Yellow / Red Cards",
         lead_goals: "Goals Scored",
         lead_assists: "Assists",
         lead_saves: "Goalie Saves",
         sched_title: "Surf Upcoming Games",
-        sched_subtitle: "Official fixtures and calendar export"
+        sched_subtitle: "Official fixtures and calendar export",
+        btn_edit_profile: "Edit My Profile & Trading Card",
+        stat_goals_card: "Goals",
+        stat_shots_card: "Shots",
+        stat_assists_card: "Assists",
+        stat_saves_card: "Goalie Saves",
+        stat_cards_card: "Cards (Y / R)",
+        chart_title: "Personal Performance vs Team Average",
+        chart_badge: "Live SVG Chart",
+        legend_my_stats: "My Stats",
+        legend_team_avg: "Team Average",
+        lbl_total_contrib: "Total Goal Contributions (G + A)",
+        desc_contrib: "Combined total of goals scored and assists provided.",
+        lbl_clean_record: "Disciplinary Clean Record",
+        desc_discipline: "Based on active yellow and red card counts.",
+        lbl_card_bio: "Custom Trading Card Bio & Comments",
+        lbl_nickname: "Nickname:",
+        lbl_phone: "Phone Number:",
+        lbl_birthday: "Birthday:",
+        modal_preview_title: "Today's Tactical Lineup Preview",
+        modal_preview_sub: "Read-only view of the current tactics board formation.",
+        modal_preview_hint: "To modify this lineup, go to the main <strong>Tactics Board</strong> tab.",
+        btn_open_board: "Open Board",
+        signin_title: "Sign In / Select Profile",
+        signin_sub: "Choose your role and select your name from the roster. No password required!",
+        lbl_iam: "I am a...",
+        opt_player: "⚽ Player",
+        opt_parent: "👨‍👩‍👦 Parent / Guardian",
+        lbl_select_player: "Select Player Name",
+        btn_cancel: "Cancel",
+        btn_continue: "Continue",
+        profile_modal_title: "Edit My Profile & Trading Card",
+        profile_modal_sub: "Upload your trading card photo, write a bio, add your phone & birthday!",
+        lbl_signed_in: "Signed in as:",
+        lbl_card_photo: "Trading Card Photo",
+        lbl_card_bio: "Trading Card Bio / Random Comments",
+        lbl_opt_nickname: "Optional Nickname",
+        lbl_phone_input: "Phone Number (For SMS Direct Text Button)",
+        lbl_bday_input: "Birthday (For Team Countdown & Confetti)",
+        btn_sign_out: "Sign Out",
+        btn_save_profile: "Save Profile",
+        bday_modal_sub: "Leave a birthday shoutout comment for your teammate!",
+        loading_bday_msgs: "Loading birthday messages...",
+        lbl_bday_author: "Your Name / Author",
+        lbl_bday_msg: "Birthday Message",
+        btn_post_bday: "Post Birthday Wish 🎉",
+        modal_match_comment_title: "Post Match Day Comment",
+        modal_match_comment_sub: "Select today's match from the dropdown and add your comment.",
+        lbl_select_match: "Select Today's Match",
+        lbl_comment_author: "Your Name",
+        lbl_comment_text: "Comment",
+        btn_post_comment: "Post Comment",
+        modal_ann_title: "Post Announcement / Birthday",
+        modal_ann_sub: "Display a highlighted banner at the top of the dashboard.",
+        lbl_badge_type: "Badge Type",
+        opt_bday: "🎉 Birthday",
+        opt_notice: "⚡ Notice / Update",
+        opt_tournament: "🏆 Tournament Alert",
+        lbl_ann_title: "Title",
+        lbl_ann_msg: "Message",
+        lbl_ann_expires: "Expiration Date (Auto-Hide)",
+        btn_post_banner: "Post Banner",
+        modal_ms_title: "Add Team Milestone",
+        modal_ms_sub: "Set a new target for the team to track.",
+        lbl_ms_title: "Milestone Title",
+        lbl_ms_target: "Target Value",
+        lbl_ms_cat: "Category",
+        opt_defense: "Defense",
+        opt_goals: "Goals",
+        opt_wins: "Wins",
+        btn_save_ms: "Save Milestone",
+        modal_injury_title: "Report Injury / Status",
+        modal_injury_sub: "Log a player's injury type, recovery status, and expected return date.",
+        lbl_injury_player: "Player Name",
+        lbl_injury_type: "Injury / Condition Type",
+        lbl_injury_status: "Status",
+        opt_out: "🔴 Out / Resting",
+        opt_day2day: "🟡 Day-to-Day / Limited",
+        opt_cleared: "🟢 Cleared / Ready to Play",
+        lbl_injury_return: "Expected Return Date",
+        btn_save_injury: "Save Recovery Log",
+        modal_playbook_title: "Saved Team Lineups",
+        modal_playbook_sub: "Click any saved lineup to load it onto your pitch tactics board.",
+        no_saved_lineups: "No saved lineups found in Supabase.",
+        modal_stats_title: "Add Game Stats",
+        modal_stats_sub: "Enter new match results and performance metrics for as many players as you need.",
+        lbl_opponent: "Opponent Team",
+        lbl_date: "Date",
+        lbl_our_score: "AZ Surf Score",
+        lbl_their_score: "Opponent Score",
+        btn_add_player_stats: "Add Another Player's Stats",
+        btn_save_stats: "Save Match Stats",
+        badge_captain: "Captain",
+        lbl_nickname_card: "Nickname:",
+        lbl_pm_goals: "Goals",
+        lbl_pm_shots: "Shots",
+        lbl_pm_assists: "Assists",
+        lbl_pm_saves: "Saves",
+        lbl_team_goal_contrib: "Team Goal Contribution %",
+        lbl_team_assist_share: "Team Assist Share %",
+        lbl_edit_player_details: "Edit Player Details & Career Stat Correction",
+        lbl_edit_name: "Name",
+        lbl_edit_num: "Jersey #",
+        lbl_edit_pos: "Position",
+        lbl_edit_goals: "Goals",
+        lbl_edit_shots: "Shots",
+        lbl_edit_assists: "Assists",
+        lbl_edit_saves: "Saves",
+        btn_save_player: "Save Player Updates",
+        modal_edit_game_title: "Edit Game Log",
+        lbl_edit_opponent: "Opponent",
+        lbl_edit_date: "Date",
+        lbl_edit_ourscore: "AZ Surf",
+        lbl_edit_oppscore: "Opponent",
+        btn_update_game: "Update Game"
       },
       es: {
         sub_title: "FÚTBOL CLUB SUB-13 VARONIL",
         nav_overview: "Resumen",
+        nav_matchday: "🔥 Días de Partido",
         nav_roster: "Plantilla",
-        nav_tactics: "Pizarra Táctica",
+        nav_tactics: "Táctica",
         nav_games: "Partidos",
-        nav_leaders: "Líderes / Stats",
+        nav_photos: "📸 Fotos",
+        nav_recovery: "Recuperación",
+        nav_leaders: "Líderes",
         nav_schedule: "Calendario",
-        btn_add_stats: "Estadísticas",
-        lbl_weather: "Clima en el Campo (Peoria, AZ)",
+        nav_mystats: "⭐ Mis Stats",
+        nav_menu_sub: "Menú de Navegación",
+        footer_club: "Fútbol Club AZ Surf Sub-13 Varonil • Peoria, AZ",
+        bm_overview: "Resumen",
+        bm_matchday: "Partido",
+        bm_roster: "Plantilla",
+        bm_tactics: "Táctica",
+        bm_games: "Partidos",
+        bm_photos: "Fotos",
+        bm_recovery: "Recuperación",
+        bm_leaders: "Líderes",
+        bm_schedule: "Calendario",
+        bm_mystats: "MisStats",
+        btn_stats: "Stats",
+        lbl_next_kickoff: "Cuenta Regresiva Próximo Partido",
+        lbl_weather: "Clima del Campo (Peoria, AZ)",
+        lbl_live_api: "API en Vivo",
         hdr_spotlight: "Destacados y Anuncios del Equipo",
         btn_post_ann: "Publicar Anuncio / Cumpleaños",
         stat_record: "Récord de Temporada",
@@ -1384,27 +1579,186 @@
         btn_add_ms: "Agregar Hito",
         hdr_analytics: "Analítica de Rendimiento",
         lbl_form: "Forma:",
+        lbl_no_games: "Sin partidos",
         lbl_winrate: "Porcentaje de Victorias",
         lbl_gpg: "Goles / Partido",
+        met_win_pct: "Vic %",
         met_gd: "Dif. de Goles",
         met_gaa: "Prom. Goles Permitidos",
         met_total: "Partidos Totales",
+        badge_matchday: "🔥 ¡Hoy es Día de Partido!",
+        matchday_hub_title: "Centro de Partido AZ Surf Sub-13",
+        matchday_hub_sub: "Comentarios en vivo y propuestas de alineación abajo.",
+        btn_add_comment: "Agregar Comentario",
+        hdr_todays_fixtures: "Partido(s) de Hoy",
+        hdr_propose_tactics: "Proponer Alineación y Táctica para Hoy",
+        sub_propose_tactics: "Vista previa de la formación inicial para el partido de hoy.",
+        btn_view_tactics: "Proponer / Ver Táctica (Solo Lectura)",
+        hdr_live_comments: "Comentarios en Vivo del Partido",
+        badge_autodelete: "Se auto-elimina después del partido",
+        loading_comments: "Cargando comentarios...",
         roster_title: "Plantilla AZ Surf Sub-13",
         roster_subtitle: "Haz clic en cualquier jugador para ver detalles y botones SMS",
+        search_placeholder: "Buscar jugador...",
+        opt_all_pos: "Todas las Posiciones",
+        opt_forwards: "Delanteros",
+        opt_midfielders: "Mediocampistas",
+        opt_defenders: "Defensas",
+        opt_goalkeepers: "Porteros",
         tactics_title: "Formación Interactiva y Pizarra de Dibujo",
         tactics_subtitle: "¡Arrastra jugadores o selecciona una herramienta de dibujo para trazar jugadas!",
-        btn_save_lineup: "Guardar Alineación",
+        tool_players: "Jugadores",
+        tool_pen: "✏️ Lápiz",
+        tool_arrow: "↗️ Flecha",
+        tool_clear: "Limpiar",
+        btn_save_lineup: "Guardar",
         btn_clear: "Limpiar",
-        bench_title: "Jugadores Disponibles",
+        tactics_avail_title: "Disponibilidad Táctica de la Plantilla",
+        btn_manage_recovery: "Gestionar Registro de Recuperación",
+        bench_title: "Plantilla Disponible",
+        tap_mode_hint: "Toca jugador para seleccionar",
         bench_subtitle: "Arrastra o toca para colocar en la cancha",
         btn_past_lineups: "Ver Alineaciones Anteriores",
         games_title: "Historial de Partidos y Marcadores",
         games_subtitle: "¡Los partidos más recientes aparecen arriba!",
+        photos_title: "Galería de Fotos y Momentos Destacados",
+        photos_subtitle: "Envía nuevas fotos o clips de partidos y revive recuerdos pasados.",
+        btn_upload: "Subir Foto / Video",
+        loading_media: "Cargando fotos y videos...",
+        injury_title: "Recuperación y Estado de Lesiones",
+        injury_subtitle: "Rastrea los tiempos de recuperación y actualizaciones",
+        btn_report_injury: "Reportar Lesión / Estado",
+        loading_recovery: "Cargando registros de recuperación...",
+        leaders_title: "Líderes y Estadísticas Avanzadas",
+        leaders_subtitle: "Rankings de jugadores y métricas de eficiencia del equipo",
+        adv_metrics_title: "Métricas Avanzadas de Rendimiento",
+        met_shot_conv: "Tasa de Conversión de Tiros",
+        met_goals_shots: "Goles / Tiros Totales",
+        met_goal_contrib: "Ratio de Contribución de Gol",
+        met_ga_match: "(Goles + Asistencias) / Partido",
+        met_clean_sheet: "Tasa de Valla Invicta",
+        met_cs_desc: "Partidos con 0 Goles Permitidos",
+        met_fair_play: "Disciplina Fair Play",
+        met_fp_desc: "Tarjetas Amarillas / Rojas Totales",
         lead_goals: "Goles Anotados",
         lead_assists: "Asistencias",
         lead_saves: "Atajadas de Portero",
         sched_title: "Próximos Juegos Surf",
-        sched_subtitle: "Calendario oficial de partidos"
+        sched_subtitle: "Calendario oficial de partidos",
+        btn_edit_profile: "Editar Mi Perfil y Tarjeta Coleccionable",
+        stat_goals_card: "Goles",
+        stat_shots_card: "Tiros",
+        stat_assists_card: "Asistencias",
+        stat_saves_card: "Atajadas",
+        stat_cards_card: "Tarjetas (A / R)",
+        chart_title: "Rendimiento Personal vs Promedio del Equipo",
+        chart_badge: "Gráfica SVG en Vivo",
+        legend_my_stats: "Mis Stats",
+        legend_team_avg: "Promedio Equipo",
+        lbl_total_contrib: "Contribuciones Totales de Gol (G + A)",
+        desc_contrib: "Total combinado de goles anotados y asistencias brindadas.",
+        lbl_clean_record: "Récord Disciplinario Limpio",
+        desc_discipline: "Basado en conteo de tarjetas amarillas y rojas.",
+        lbl_card_bio: "Biografía y Comentarios de Tarjeta Coleccionable",
+        lbl_nickname: "Apodo:",
+        lbl_phone: "Teléfono:",
+        lbl_birthday: "Cumpleaños:",
+        modal_preview_title: "Vista Previa de Alineación Táctica",
+        modal_preview_sub: "Vista de solo lectura de la formación en la pizarra.",
+        modal_preview_hint: "Para modificar esta alineación, ve a la pestaña <strong>Pizarra Táctica</strong>.",
+        btn_open_board: "Abrir Pizarra",
+        signin_title: "Iniciar Sesión / Seleccionar Perfil",
+        signin_sub: "Elige tu rol y selecciona tu nombre de la plantilla. ¡Sin contraseña!",
+        lbl_iam: "Soy un...",
+        opt_player: "⚽ Jugador",
+        opt_parent: "👨‍👩‍👦 Padre / Tutor",
+        lbl_select_player: "Selecciona tu Nombre",
+        btn_cancel: "Cancelar",
+        btn_continue: "Continuar",
+        profile_modal_title: "Editar Mi Perfil y Tarjeta Coleccionable",
+        profile_modal_sub: "¡Sube tu foto de tarjeta, escribe una biografía, agrega tu teléfono y cumpleaños!",
+        lbl_signed_in: "Sesión iniciada como:",
+        lbl_card_photo: "Foto de Tarjeta Coleccionable",
+        lbl_card_bio: "Biografía / Comentarios",
+        lbl_opt_nickname: "Apodo Opcional",
+        lbl_phone_input: "Número de Teléfono (Para Botón SMS)",
+        lbl_bday_input: "Cumpleaños (Para Cuenta Regresiva y Confeti)",
+        btn_sign_out: "Cerrar Sesión",
+        btn_save_profile: "Guardar Perfil",
+        bday_modal_sub: "¡Deja un mensaje de felicitación para tu compañero!",
+        loading_bday_msgs: "Cargando mensajes de cumpleaños...",
+        lbl_bday_author: "Tu Nombre / Autor",
+        lbl_bday_msg: "Mensaje de Cumpleaños",
+        btn_post_bday: "Publicar Deseo 🎉",
+        modal_match_comment_title: "Publicar Comentario de Partido",
+        modal_match_comment_sub: "Selecciona el partido de hoy y agrega tu comentario.",
+        lbl_select_match: "Selecciona el Partido de Hoy",
+        lbl_comment_author: "Tu Nombre",
+        lbl_comment_text: "Comentario",
+        btn_post_comment: "Publicar Comentario",
+        modal_ann_title: "Publicar Anuncio / Cumpleaños",
+        modal_ann_sub: "Muestra un banner destacado en la parte superior del tablero.",
+        lbl_badge_type: "Tipo de Insignia",
+        opt_bday: "🎉 Cumpleaños",
+        opt_notice: "⚡ Aviso / Actualización",
+        opt_tournament: "🏆 Alerta de Torneo",
+        lbl_ann_title: "Título",
+        lbl_ann_msg: "Mensaje",
+        lbl_ann_expires: "Fecha de Expiración (Auto-Ocultar)",
+        btn_post_banner: "Publicar Banner",
+        modal_ms_title: "Agregar Hito del Equipo",
+        modal_ms_sub: "Establece un nuevo objetivo para que el equipo lo rastree.",
+        lbl_ms_title: "Título del Hito",
+        lbl_ms_target: "Valor Objetivo",
+        lbl_ms_cat: "Categoría",
+        opt_defense: "Defensa",
+        opt_goals: "Goles",
+        opt_wins: "Victorias",
+        btn_save_ms: "Guardar Hito",
+        modal_injury_title: "Reportar Lesión / Estado",
+        modal_injury_sub: "Registra el tipo de lesión, estado de recuperación y fecha estimada de regreso.",
+        lbl_injury_player: "Nombre del Jugador",
+        lbl_injury_type: "Tipo de Lesión / Condición",
+        lbl_injury_status: "Estado",
+        opt_out: "🔴 Fuera / Descansando",
+        opt_day2day: "🟡 Día a Día / Limitado",
+        opt_cleared: "🟢 Dado de Alta / Listo para Jugar",
+        lbl_injury_return: "Fecha Estimada de Regreso",
+        btn_save_injury: "Guardar Registro",
+        modal_playbook_title: "Alineaciones Guardadas",
+        modal_playbook_sub: "Haz clic en cualquier alineación guardada para cargarla en la pizarra.",
+        no_saved_lineups: "No se encontraron alineaciones guardadas en Supabase.",
+        modal_stats_title: "Agregar Estadísticas de Partido",
+        modal_stats_sub: "Ingresa los resultados y métricas de rendimiento para los jugadores necesarios.",
+        lbl_opponent: "Equipo Oponente",
+        lbl_date: "Fecha",
+        lbl_our_score: "Goles AZ Surf",
+        lbl_their_score: "Goles Oponente",
+        btn_add_player_stats: "Agregar Estadísticas de Otro Jugador",
+        btn_save_stats: "Guardar Estadísticas",
+        badge_captain: "Capitán",
+        lbl_nickname_card: "Apodo:",
+        lbl_pm_goals: "Goles",
+        lbl_pm_shots: "Tiros",
+        lbl_pm_assists: "Asistencias",
+        lbl_pm_saves: "Atajadas",
+        lbl_team_goal_contrib: "% Contribución de Goles del Equipo",
+        lbl_team_assist_share: "% Participación en Asistencias",
+        lbl_edit_player_details: "Editar Detalles de Jugador y Corrección de Estadísticas",
+        lbl_edit_name: "Nombre",
+        lbl_edit_num: "Dorsal #",
+        lbl_edit_pos: "Posición",
+        lbl_edit_goals: "Goles",
+        lbl_edit_shots: "Tiros",
+        lbl_edit_assists: "Asistencias",
+        lbl_edit_saves: "Atajadas",
+        btn_save_player: "Guardar Cambios de Jugador",
+        modal_edit_game_title: "Editar Registro de Partido",
+        lbl_edit_opponent: "Oponente",
+        lbl_edit_date: "Fecha",
+        lbl_edit_ourscore: "AZ Surf",
+        lbl_edit_oppscore: "Oponente",
+        btn_update_game: "Actualizar Partido"
       }
     };
 
@@ -1415,7 +1769,15 @@
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (translations[currentLang][key]) {
-          el.innerText = translations[currentLang][key];
+          el.innerHTML = translations[currentLang][key];
+        }
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (key === 'search_placeholder') {
+          el.placeholder = currentLang === 'en' ? 'Search player...' : 'Buscar jugador...';
+        } else if (key === 'bio_placeholder') {
+          el.placeholder = currentLang === 'en' ? 'Tell us about yourself, favorite player, or fun facts...' : 'Cuéntanos sobre ti, jugador favorito o datos curiosos...';
         }
       });
     }
@@ -1472,7 +1834,7 @@
         hydration: '2 Water Bottles + Electrolytes'
       },
       { 
-        title: 'Holiday Classic Tournament', 
+        title: '🎄 Holiday Classic Tournament', 
         type: 'Tournament', 
         dateStr: '2026-12-11T09:00:00',
         dateOnly: '2026-12-11',
@@ -1480,8 +1842,8 @@
         location: 'TBD', 
         mapUrl: '',
         studs: 'TBD',
-        clothes: 'Yellow Kit',
-        kitType: 'yellow',
+        clothes: 'TBD',
+        kitType: 'tbd',
         hydration: 'TBD'
       }
     ];
@@ -1619,12 +1981,12 @@ END:VCALENDAR`;
       schedule.forEach(item => {
         const matchTime = new Date(item.dateStr).getTime();
         const diff = matchTime - now;
-        // 24 hours in ms = 86400000
-        if (diff > 0 && diff <= 86400000 && Notification.permission === "granted") {
-          const notifKey = `reminded_${item.title}`;
+        // 1 hour before kickoff (3,600,000 ms)
+        if (diff > 0 && diff <= 3600000 && Notification.permission === "granted") {
+          const notifKey = `reminded_1hr_${item.title}`;
           if (!localStorage.getItem(notifKey)) {
-            new Notification("🔥 AZ Surf U13 Game Tomorrow!", {
-              body: `${item.title} at ${item.time}. Location: ${item.location}. Uniform: ${item.clothes}.`,
+            new Notification("🔥 AZ Surf U13 Kickoff in 1 Hour!", {
+              body: `${item.title} at ${item.time}. Location: ${item.location}. Kit: ${item.clothes}.`,
               icon: "https://i.postimg.cc/J7fdWVK/images.jpg"
             });
             localStorage.setItem(notifKey, "true");
@@ -3022,7 +3384,7 @@ END:VCALENDAR`;
       const formContainer = document.getElementById('form-guide-container');
       const recent5 = [...games].reverse().slice(0, 5);
       if (recent5.length === 0) {
-        formContainer.innerHTML = `<span class="text-xs text-slate-500">No games</span>`;
+        formContainer.innerHTML = `<span class="text-xs text-slate-500" data-i18n="lbl_no_games">No games</span>`;
       } else {
         formContainer.innerHTML = recent5.map(g => {
           let bg = 'bg-slate-700 text-slate-200';
@@ -3275,249 +3637,3 @@ END:VCALENDAR`;
             <div class="pt-3 border-t border-[#262626] flex items-center justify-end space-x-2">
               <button onclick="openGameEditModal(${g.id})" class="px-3.5 py-2 bg-black hover:bg-[#262626] border border-[#262626] hover:border-[#DA291C] text-xs text-slate-300 hover:text-white rounded-xl font-bold flex items-center space-x-1.5 transition-all shadow-sm">
                 <i data-lucide="edit-2" class="w-3.5 h-3.5 text-[#DA291C]"></i><span>Edit</span>
-              </button>
-              <button onclick="deleteGame(${g.id})" class="px-3.5 py-2 bg-black hover:bg-[#262626] border border-[#262626] hover:border-[#DA291C] text-xs text-slate-400 hover:text-[#DA291C] rounded-xl font-bold flex items-center space-x-1.5 transition-all shadow-sm">
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Delete</span>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-      lucide.createIcons();
-    }
-
-    function openGameEditModal(gameId) {
-      playFeedback();
-      const g = games.find(x => x.id === gameId);
-      if (!g) return;
-      document.getElementById('edit-g-id').value = g.id;
-      document.getElementById('edit-g-opponent').value = g.opponent;
-      document.getElementById('edit-g-date').value = g.date;
-      document.getElementById('edit-g-ourscore').value = g.ourScore;
-      document.getElementById('edit-g-oppscore').value = g.opponentScore;
-      toggleModal('game-edit-modal', true);
-    }
-
-    async function handleGameEditSubmit(e) {
-      e.preventDefault();
-      const id = parseInt(document.getElementById('edit-g-id').value);
-      const opponent = document.getElementById('edit-g-opponent').value;
-      const date = document.getElementById('edit-g-date').value;
-      const ourScore = parseInt(document.getElementById('edit-g-ourscore').value);
-      const opponentScore = parseInt(document.getElementById('edit-g-oppscore').value);
-
-      let result = "DRAW";
-      if (ourScore > opponentScore) { result = "WIN"; triggerConfetti(); }
-      if (ourScore < opponentScore) result = "LOSS";
-
-      const idx = games.findIndex(g => g.id === id);
-      if (idx !== -1) games[idx] = { id, opponent, date, ourScore, opponentScore, result };
-
-      await supabaseClient.from('games').update({ opponent, date, ourScore, opponentScore, result }).eq('id', id);
-      toggleModal('game-edit-modal', false);
-      renderAll();
-    }
-
-    async function deleteGame(gameId) {
-      if(!confirm("Are you sure you want to delete this game log entry?")) return;
-      games = games.filter(g => g.id !== gameId);
-      await supabaseClient.from('games').delete().eq('id', gameId);
-      renderAll();
-    }
-
-    function renderLeaderboards() {
-      const totalGoals = players.reduce((s, p) => s + (p.goals || 0), 0);
-      const totalShots = players.reduce((s, p) => s + (p.shots || 0), 0);
-      const shotConversion = totalShots > 0 ? Math.round((totalGoals / totalShots) * 100) : 0;
-
-      const totalAssists = players.reduce((s, p) => s + (p.assists || 0), 0);
-      const goalContribRatio = games.length > 0 ? ((totalGoals + totalAssists) / games.length).toFixed(1) : '0.0';
-
-      const cleanSheets = games.filter(g => (g.opponentScore || 0) === 0).length;
-      const cleanSheetRate = games.length > 0 ? Math.round((cleanSheets / games.length) * 100) : 0;
-
-      const totalYellows = players.reduce((s, p) => s + (p.yc || 0), 0);
-      const totalReds = players.reduce((s, p) => s + (p.rc || 0), 0);
-
-      const shotConvEl = document.getElementById('adv-shot-conversion');
-      shotConvEl.innerText = `${shotConversion}%`;
-      shotConvEl.className = `text-xl font-black ${shotConversion >= 25 ? 'text-emerald-400' : shotConversion >= 15 ? 'text-amber-400' : 'text-rose-500'}`;
-
-      const goalContribEl = document.getElementById('adv-goal-contrib');
-      goalContribEl.innerText = goalContribRatio;
-      goalContribEl.className = `text-xl font-black ${parseFloat(goalContribRatio) >= 2.0 ? 'text-emerald-400' : parseFloat(goalContribRatio) >= 1.0 ? 'text-amber-400' : 'text-rose-500'}`;
-
-      const cleanSheetEl = document.getElementById('adv-cleansheet-rate');
-      cleanSheetEl.innerText = `${cleanSheetRate}%`;
-      cleanSheetEl.className = `text-xl font-black ${cleanSheetRate >= 40 ? 'text-emerald-400' : cleanSheetRate >= 20 ? 'text-amber-400' : 'text-rose-500'}`;
-
-      const fairPlayEl = document.getElementById('adv-fairplay');
-      fairPlayEl.innerText = `${totalYellows}Y / ${totalReds}R`;
-      fairPlayEl.className = `text-xl font-black ${totalReds === 0 && totalYellows <= 3 ? 'text-emerald-400' : totalReds <= 1 ? 'text-amber-400' : 'text-rose-500'}`;
-
-      const goalsList = document.getElementById('leaderboard-goals');
-      const assistsList = document.getElementById('leaderboard-assists');
-      const savesList = document.getElementById('leaderboard-saves');
-
-      const byGoals = [...players].sort((a,b) => (b.goals || 0) - (a.goals || 0)).slice(0, 5);
-      const byAssists = [...players].sort((a,b) => (b.assists || 0) - (a.assists || 0)).slice(0, 5);
-      const bySaves = [...players].filter(p => (p.saves || 0) > 0).sort((a,b) => b.saves - a.saves);
-
-      const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
-
-      const generateListHtml = (list, statKey) => {
-        return list.map((p, idx) => {
-          const isPodium = idx < 3;
-          const nameSizeClass = isPodium ? 'text-sm sm:text-base font-extrabold text-white' : 'text-xs text-slate-300 font-semibold';
-          const numSizeClass = isPodium ? 'text-lg font-black' : 'text-sm font-bold';
-          const bgStyle = isPodium ? 'bg-black border-[#262626] shadow-md scale-[1.01]' : 'bg-black/40 border-[#262626]';
-
-          const val = p[statKey] || 0;
-          let colorClass = 'text-rose-500';
-          if (statKey === 'goals') {
-            colorClass = val >= 5 ? 'text-emerald-400' : val >= 2 ? 'text-amber-400' : 'text-rose-500';
-          } else if (statKey === 'assists') {
-            colorClass = val >= 4 ? 'text-emerald-400' : val >= 2 ? 'text-amber-400' : 'text-rose-500';
-          } else if (statKey === 'saves') {
-            colorClass = val >= 10 ? 'text-emerald-400' : val >= 5 ? 'text-amber-400' : 'text-rose-500';
-          }
-
-          const profileInfo = userProfiles.find(up => up.player_id === p.id);
-          const avatarUrl = profileInfo && profileInfo.avatar_url ? profileInfo.avatar_url : '';
-          let avatarHtml = `<span class="w-7 h-7 rounded-full bg-gradient-to-br from-[#DA291C] to-[#FF3333] text-white font-mono font-black flex items-center justify-center text-[10px] shrink-0 border border-[#DA291C]/40">#${p.number}</span>`;
-          if (avatarUrl) {
-            avatarHtml = `<img src="${avatarUrl}" alt="${p.name}" class="w-7 h-7 rounded-full object-cover border border-[#DA291C] shrink-0" />`;
-          }
-
-          return `
-            <li class="flex justify-between items-center p-3.5 rounded-xl border transition-all ${bgStyle}">
-              <div class="flex items-center space-x-3">
-                <span class="${isPodium ? 'text-xl' : 'text-sm'}">${medals[idx] || ''}</span>
-                ${avatarHtml}
-                <div>
-                  <span class="${nameSizeClass}">
-                    ${p.name} ${p.isCaptain ? '(C)' : ''}
-                  </span>
-                </div>
-              </div>
-              <span class="${numSizeClass} ${colorClass} font-mono">${val}</span>
-            </li>
-          `;
-        }).join('');
-      };
-
-      goalsList.innerHTML = generateListHtml(byGoals, 'goals');
-      assistsList.innerHTML = generateListHtml(byAssists, 'assists');
-      savesList.innerHTML = bySaves.length > 0 ? generateListHtml(bySaves, 'saves') : `<p class="text-xs text-slate-500 py-6 text-center">No goalie saves logged yet.</p>`;
-    }
-
-    function renderSchedule() {
-      const grid = document.getElementById('schedule-cards-grid');
-      if (!grid) return;
-
-      grid.innerHTML = schedule.map(item => `
-        <div class="bg-[#141414] border border-[#262626] rounded-2xl p-5 flex flex-col justify-between space-y-4 shadow-xl">
-          <div class="flex justify-between items-start">
-            <div>
-              <span class="text-xs font-bold ${item.type === 'Tournament' ? 'text-[#DA291C]' : 'text-slate-400'} uppercase">${item.type || 'Game'}</span>
-              <h3 class="text-base font-bold text-white mt-0.5">${item.title}</h3>
-              <p class="text-xs text-[#DA291C] mt-1 flex items-center"><i data-lucide="clock" class="w-3 h-3 mr-1 inline"></i>${item.time || 'TBD'}</p>
-              <p class="text-xs text-slate-400 flex items-center mt-0.5"><i data-lucide="map-pin" class="w-3 h-3 mr-1 inline"></i>${item.location || 'TBD'}</p>
-            </div>
-            <div class="flex items-center space-x-1.5">
-              <button onclick='exportIcs(${JSON.stringify(item)})' title="Add to Calendar (.ics)" class="bg-black border border-[#262626] hover:border-[#DA291C] text-xs text-[#DA291C] hover:text-white px-3 py-2 rounded-xl font-semibold flex items-center space-x-1 shrink-0 shadow-sm">
-                <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
-              </button>
-              ${item.mapUrl ? `<a href="${item.mapUrl}" target="_blank" class="bg-black border border-[#262626] hover:border-[#DA291C] text-xs text-slate-300 hover:text-white px-3 py-2 rounded-xl font-semibold flex items-center space-x-1 shrink-0 shadow-sm"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>` : ''}
-            </div>
-          </div>
-
-          <div class="pt-2 border-t border-[#262626] grid grid-cols-3 gap-1.5 text-[10px]">
-            <div class="bg-black border border-[#262626] p-2 rounded-xl flex flex-col items-center text-center shadow-inner">
-              <i data-lucide="footprints" class="w-3.5 h-3.5 text-[#DA291C] mb-1"></i>
-              <span class="text-slate-400 font-semibold">Studs</span>
-              <span class="text-white font-bold truncate max-w-full">${item.studs}</span>
-            </div>
-            <div class="bg-black border border-[#262626] p-2 rounded-xl flex flex-col items-center text-center shadow-inner">
-              <i data-lucide="shirt" class="w-3.5 h-3.5 ${item.kitType === 'yellow' ? 'text-amber-400' : 'text-slate-300'} mb-1"></i>
-              <span class="text-slate-400 font-semibold">Kit</span>
-              <span class="text-white font-bold truncate max-w-full">${item.clothes}</span>
-            </div>
-            <div class="bg-black border border-[#262626] p-2 rounded-xl flex flex-col items-center text-center shadow-inner">
-              <i data-lucide="droplet" class="w-3.5 h-3.5 text-[#DA291C] mb-1"></i>
-              <span class="text-slate-400 font-semibold">Hydration</span>
-              <span class="text-white font-bold truncate max-w-full">${item.hydration}</span>
-            </div>
-          </div>
-        </div>
-      `).join('');
-      lucide.createIcons();
-    }
-
-    async function handleFormSubmit(e) {
-      e.preventDefault();
-      playFeedback();
-      const btn = document.getElementById('save-btn');
-      btn.innerText = "Saving...";
-      btn.disabled = true;
-
-      const opponent = document.getElementById('form-opponent').value;
-      const date = document.getElementById('form-date').value;
-      const ourScore = parseInt(document.getElementById('form-our-score').value);
-      const opponentScore = parseInt(document.getElementById('form-their-score').value);
-      
-      let result = "DRAW";
-      if (ourScore > opponentScore) { result = "WIN"; triggerConfetti(); }
-      if (ourScore < opponentScore) result = "LOSS";
-
-      const newGame = { id: Date.now(), date, opponent, ourScore, opponentScore, result };
-      games.push(newGame);
-      await supabaseClient.from('games').insert([{ date, opponent, ourScore, opponentScore, result }]);
-
-      const rows = document.querySelectorAll('#player-stats-rows-container > div');
-      for (const row of rows) {
-        const selectEl = row.querySelector('.player-select');
-        const pId = parseInt(selectEl.value);
-        if (isNaN(pId)) continue;
-
-        const pGoals = parseInt(row.querySelector('.p-goals').value) || 0;
-        const pShots = parseInt(row.querySelector('.p-shots').value) || 0;
-        const pAssists = parseInt(row.querySelector('.p-assists').value) || 0;
-        const pYc = parseInt(row.querySelector('.p-yc').value) || 0;
-        const pRc = parseInt(row.querySelector('.p-rc').value) || 0;
-        const pSaves = parseInt(row.querySelector('.p-saves').value) || 0;
-
-        const pIdx = players.findIndex(p => p.id === pId);
-        if (pIdx !== -1) {
-          players[pIdx].goals = (players[pIdx].goals || 0) + pGoals;
-          players[pIdx].shots = (players[pIdx].shots || 0) + pShots;
-          players[pIdx].assists = (players[pIdx].assists || 0) + pAssists;
-          players[pIdx].yc = (players[pIdx].yc || 0) + pYc;
-          players[pIdx].rc = (players[pIdx].rc || 0) + pRc;
-          players[pIdx].saves = (players[pIdx].saves || 0) + pSaves;
-
-          await supabaseClient.from('players').upsert([{ 
-            id: players[pIdx].id, 
-            name: players[pIdx].name, 
-            number: players[pIdx].number, 
-            pos: players[pIdx].pos, 
-            goals: players[pIdx].goals, 
-            shots: players[pIdx].shots, 
-            assists: players[pIdx].assists, 
-            yc: players[pIdx].yc, 
-            rc: players[pIdx].rc, 
-            saves: players[pIdx].saves 
-          }]);
-        }
-      }
-
-      renderAll();
-      btn.innerText = "Save Match Stats";
-      btn.disabled = false;
-      toggleModal('admin-modal', false);
-      document.getElementById('stats-form').reset();
-      document.getElementById('player-stats-rows-container').innerHTML = '';
-    }
-  </script>
-</body>
-</html>
