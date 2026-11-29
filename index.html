@@ -2,9 +2,20 @@
 <html lang="en" class="bg-black min-h-screen overflow-x-hidden">
 <head>
   <meta charset="UTF-8" />
-  <!-- FIXED VIEWPORT: Allows zooming properly without locking out touch controls -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"/>
   <title>AZ Surf U13 Boys - Team Dashboard</title>
+
+  <!-- Open Graph & Social Share Meta Tags (Item 3) -->
+  <meta property="og:title" content="AZ Surf U13 Boys - Official Team Dashboard" />
+  <meta property="og:description" content="Live schedule, match stats, roster, and tactics board for AZ Surf U13 Boys Club Soccer in Peoria, AZ." />
+  <meta property="og:image" content="https://i.postimg.cc/5tH5ppVL/images.jpg" />
+  <meta property="og:url" content="https://azsurf973.github.io/AZ-Surf-Website/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AZ Surf U13 Boys - Team Dashboard" />
+  <meta name="twitter:image" content="https://i.postimg.cc/5tH5ppVL/images.jpg" />
+  <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/5tH5ppVL/images.jpg" />
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
@@ -43,23 +54,36 @@
       touch-action: pan-x;
       overscroll-behavior-x: contain;
     }
+    /* Custom SVG Turf Texture for Tactics Board (Item 16) */
+    .turf-pattern {
+      background-color: #032b1c;
+      background-image: 
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 40px, transparent 40px, transparent 80px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 40px, transparent 40px, transparent 80px),
+        radial-gradient(circle at 50% 50%, #064e3b 0%, #022c22 100%);
+    }
   </style>
 </head>
-<body class="min-h-screen text-slate-100 font-sans flex flex-col bg-black pb-28 md:pb-12 antialiased selection:bg-[#DA291C] selection:text-white overflow-x-hidden">
+<body class="min-h-screen text-slate-100 font-sans flex flex-col bg-black pb-28 md:pb-12 antialiased selection:bg-[#DA291C] selection:text-white overflow-x-hidden relative">
+
+  <!-- OFFLINE / TOAST BANNER (Item 5) -->
+  <div id="status-toast-banner" class="hidden fixed top-16 inset-x-0 z-50 bg-amber-500/95 text-black px-4 py-2 text-xs font-black text-center shadow-lg backdrop-blur-md transition-all flex items-center justify-center space-x-2">
+    <i data-lucide="wifi-off" class="w-4 h-4"></i>
+    <span id="status-toast-text">Offline mode: showing cached stats</span>
+  </div>
 
   <!-- TOP HEADER -->
   <header class="bg-black/95 backdrop-blur-md border-b border-[#262626] sticky top-0 z-40 w-full shadow-lg">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
       
-      <!-- Top-Left: Mobile Menu Toggle & Fixed Logo -->
+      <!-- Top-Left: Mobile Menu Toggle & Updated Logo (Item 3) -->
       <div class="flex items-center space-x-2.5 min-w-0">
         <button onclick="toggleMobileMenu(true)" class="md:hidden p-2 rounded-lg bg-gradient-to-br from-[#141414] to-black border border-[#DA291C]/40 text-slate-300 hover:text-white shrink-0 shadow-sm">
           <i data-lucide="menu" class="w-5 h-5 text-[#DA291C]"></i>
         </button>
 
         <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-full border-2 border-[#DA291C] bg-black p-0.5 flex items-center justify-center shadow-md shadow-[#DA291C]/20 overflow-hidden shrink-0">
-          <!-- Logo with robust fallback vector graphic to ensure logo always displays -->
-          <img id="site-logo-img" src="https://i.postimg.cc/J7fdWVK/images.jpg" alt="Surf Crest" class="w-full h-full object-cover rounded-full" onerror="this.style.display='none'; document.getElementById('site-logo-svg').classList.remove('hidden');" />
+          <img id="site-logo-img" src="https://i.postimg.cc/5tH5ppVL/images.jpg" alt="Surf Crest" class="w-full h-full object-cover rounded-full" onerror="this.style.display='none'; document.getElementById('site-logo-svg').classList.remove('hidden');" />
           <svg id="site-logo-svg" viewBox="0 0 100 100" class="w-full h-full hidden rounded-full bg-black">
             <circle cx="50" cy="50" r="46" fill="#000" stroke="#DA291C" stroke-width="5"/>
             <path d="M22 65 Q50 20 78 65 Q50 52 22 65 Z" fill="#DA291C"/>
@@ -114,7 +138,7 @@
         <div class="flex items-center justify-between mb-6 pb-4 border-b border-[#262626]">
           <div class="flex items-center space-x-2">
             <div class="w-8 h-8 rounded-full border border-[#DA291C] bg-black p-0.5 flex items-center justify-center overflow-hidden">
-              <img src="https://i.postimg.cc/J7fdWVK/images.jpg" alt="Surf Crest" class="w-full h-full object-cover rounded-full" onerror="this.style.display='none';" />
+              <img src="https://i.postimg.cc/5tH5ppVL/images.jpg" alt="Surf Crest" class="w-full h-full object-cover rounded-full" onerror="this.style.display='none';" />
             </div>
             <div>
               <h3 class="font-bold text-white text-sm">AZ SURF U13</h3>
@@ -211,14 +235,18 @@
   </nav>
 
   <!-- MAIN CONTENT CONTAINER -->
-  <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 space-y-6">
+  <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 space-y-6 relative z-10">
 
     <!-- OVERVIEW TAB -->
-    <section id="sec-overview" class="space-y-6">
-      <div id="holiday-countdown-banner" class="hidden bg-gradient-to-r from-[#141414] via-[#1A1A1A] to-[#DA291C]/20 border border-[#DA291C]/40 rounded-xl p-4 flex-wrap items-center justify-between gap-3 shadow-xl text-xs sm:text-sm text-white font-medium"></div>
-      <div id="birthday-countdown-banner" class="hidden bg-gradient-to-r from-[#141414] via-[#1A1A1A] to-[#DA291C]/20 border border-[#DA291C]/40 rounded-xl p-4 flex-wrap items-center justify-between gap-3 shadow-xl text-xs sm:text-sm text-white font-medium cursor-pointer" onclick="openBirthdayShoutoutModal()"></div>
+    <section id="sec-overview" class="space-y-6 relative">
+      <!-- Mesh Gradient Background Glows (Item 14) -->
+      <div class="absolute -top-10 -left-10 w-72 h-72 bg-[#DA291C] rounded-full blur-3xl opacity-15 pointer-events-none"></div>
+      <div class="absolute top-60 right-0 w-80 h-80 bg-zinc-700 rounded-full blur-3xl opacity-15 pointer-events-none"></div>
 
-      <div id="tournament-breakdown-section" class="hidden bg-gradient-to-br from-[#141414] via-[#181818] to-[#DA291C]/15 border-2 border-[#DA291C]/50 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-5">
+      <div id="holiday-countdown-banner" class="hidden bg-gradient-to-r from-[#141414] via-[#1A1A1A] to-[#DA291C]/20 border border-[#DA291C]/40 rounded-xl p-4 flex-wrap items-center justify-between gap-3 shadow-xl text-xs sm:text-sm text-white font-medium relative z-10"></div>
+      <div id="birthday-countdown-banner" class="hidden bg-gradient-to-r from-[#141414] via-[#1A1A1A] to-[#DA291C]/20 border border-[#DA291C]/40 rounded-xl p-4 flex-wrap items-center justify-between gap-3 shadow-xl text-xs sm:text-sm text-white font-medium cursor-pointer relative z-10" onclick="openBirthdayShoutoutModal()"></div>
+
+      <div id="tournament-breakdown-section" class="hidden bg-gradient-to-br from-[#141414] via-[#181818] to-[#DA291C]/15 border-2 border-[#DA291C]/50 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-5 relative z-10">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-[#262626] pb-4">
           <div class="flex items-center space-x-3">
             <div class="p-3 bg-gradient-to-br from-[#DA291C] to-[#FF3333] text-white rounded-xl shadow-md shrink-0">
@@ -282,8 +310,9 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-gradient-to-r from-[#DA291C]/20 via-[#141414] to-[#141414] border border-[#DA291C]/50 rounded-2xl p-4 flex items-center justify-between shadow-xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 relative z-10">
+        <div class="bg-gradient-to-r from-[#DA291C]/20 via-[#141414] to-[#141414] border border-[#DA291C]/50 rounded-2xl p-4 flex items-center justify-between shadow-xl relative overflow-hidden">
+          <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-[#DA291C] rounded-full blur-2xl opacity-20 pointer-events-none"></div>
           <div class="flex items-center space-x-3.5">
             <div class="p-3 bg-gradient-to-br from-[#DA291C] to-[#FF3333] text-white rounded-xl shrink-0 shadow-md">
               <i data-lucide="timer" class="w-5 h-5"></i>
@@ -310,7 +339,7 @@
         </div>
       </div>
       
-      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pt-2">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pt-2 relative z-10">
         <h2 class="font-bold text-base sm:text-lg text-white flex items-center space-x-2">
           <div class="p-1.5 bg-[#DA291C]/20 text-[#DA291C] rounded-lg border border-[#DA291C]/30">
             <i data-lucide="bell" class="w-4 h-4"></i>
@@ -323,9 +352,15 @@
         </button>
       </div>
 
-      <div id="announcements-container" class="space-y-3"></div>
+      <div id="announcements-container" class="space-y-3 relative z-10">
+        <!-- Skeleton Loader (Item 15) -->
+        <div class="animate-pulse bg-[#141414] border border-[#262626] rounded-xl p-4 space-y-2">
+          <div class="h-4 bg-zinc-800 rounded w-1/4"></div>
+          <div class="h-3 bg-zinc-800 rounded w-3/4"></div>
+        </div>
+      </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 relative z-10">
         <div class="bg-gradient-to-b from-[#141414] to-[#0A0A0A] border border-[#262626] rounded-2xl p-4 sm:p-5 flex items-center space-x-3 sm:space-x-4 shadow-lg">
           <div class="p-3 bg-[#DA291C]/10 text-[#DA291C] rounded-xl border border-[#DA291C]/30 shrink-0 shadow-inner"><i data-lucide="trophy" class="w-5 h-5 sm:w-6 sm:h-6"></i></div>
           <div><p class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wide" data-i18n="stat_record">Season Record</p><h3 id="stat-record" class="text-lg sm:text-2xl font-black text-white">0 - 0 - 0</h3></div>
@@ -344,7 +379,7 @@
         </div>
       </div>
 
-      <div class="bg-[#141414] border border-[#262626] rounded-2xl p-4 sm:p-6 shadow-xl">
+      <div class="bg-[#141414] border border-[#262626] rounded-2xl p-4 sm:p-6 shadow-xl relative z-10">
         <div class="flex justify-between items-center mb-4">
           <h2 class="font-bold text-base sm:text-lg text-white flex items-center space-x-2">
             <div class="p-1.5 bg-[#DA291C]/20 text-[#DA291C] rounded-lg border border-[#DA291C]/30"><i data-lucide="flag" class="w-4 h-4"></i></div>
@@ -357,7 +392,7 @@
         <div id="milestones-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
 
-      <div class="bg-[#141414] border border-[#262626] rounded-2xl p-4 sm:p-6 shadow-xl">
+      <div class="bg-[#141414] border border-[#262626] rounded-2xl p-4 sm:p-6 shadow-xl relative z-10">
         <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-4 gap-2">
           <h2 class="font-bold text-base sm:text-lg text-white flex items-center space-x-2">
             <div class="p-1.5 bg-[#DA291C]/20 text-[#DA291C] rounded-lg border border-[#DA291C]/30"><i data-lucide="pie-chart" class="w-4 h-4"></i></div>
@@ -463,7 +498,13 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="roster-grid"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="roster-grid">
+        <!-- Skeleton Loaders (Item 15) -->
+        <div class="animate-pulse bg-[#141414] border border-[#262626] rounded-2xl p-4 h-36"></div>
+        <div class="animate-pulse bg-[#141414] border border-[#262626] rounded-2xl p-4 h-36"></div>
+        <div class="animate-pulse bg-[#141414] border border-[#262626] rounded-2xl p-4 h-36"></div>
+        <div class="animate-pulse bg-[#141414] border border-[#262626] rounded-2xl p-4 h-36"></div>
+      </div>
     </section>
 
     <!-- TACTICS & FORMATION BUILDER TAB -->
@@ -491,9 +532,10 @@
             <option value="4-4-2">4-4-2</option>
             <option value="3-4-3">3-4-3</option>
           </select>
-          <button onclick="saveTacticsToSupabase()" class="bg-gradient-to-r from-[#DA291C] to-[#FF3333] hover:opacity-90 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-md" data-i18n="btn_save_lineup">Save</button>
-          <button onclick="exportLineupGraphic()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-md flex items-center space-x-1">
-            <i data-lucide="share-2" class="w-3.5 h-3.5"></i><span>Share Starting XI</span>
+          <button onclick="saveTacticsToSupabase()" id="save-tactics-btn" class="bg-gradient-to-r from-[#DA291C] to-[#FF3333] hover:opacity-90 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-md" data-i18n="btn_save_lineup">Save</button>
+          <!-- Native Share / Picture Export Button (Item 1) -->
+          <button onclick="exportLineupGraphic()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-md flex items-center space-x-1.5">
+            <i data-lucide="share" class="w-3.5 h-3.5"></i><span>Share Lineup Picture</span>
           </button>
           <button onclick="clearPitch()" class="bg-black border border-[#262626] hover:border-[#DA291C] text-slate-300 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-sm" data-i18n="btn_clear">Clear</button>
         </div>
@@ -513,11 +555,21 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-950 border-2 border-emerald-500/40 rounded-2xl p-4 relative min-h-[460px] sm:min-h-[520px] flex flex-col justify-between overflow-hidden shadow-2xl">
-          <div class="absolute inset-x-0 top-1/2 h-0.5 bg-white/40"></div>
-          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 border-2 border-white/40 rounded-full"></div>
-          <div class="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-20 border-b-2 border-x-2 border-white/40 rounded-b-xl"></div>
-          <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-48 h-20 border-t-2 border-x-2 border-white/40 rounded-t-xl"></div>
+        <!-- Custom SVG Turf Pitch Texture (Item 16) -->
+        <div class="lg:col-span-2 turf-pattern border-2 border-emerald-500/40 rounded-2xl p-4 relative min-h-[460px] sm:min-h-[520px] flex flex-col justify-between overflow-hidden shadow-2xl">
+          <!-- Pitch Tactical Markings & Corner Arcs -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-35" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <rect x="2" y="2" width="96" height="96" fill="none" stroke="white" stroke-width="0.4" />
+            <line x1="2" y1="50" x2="98" y2="50" stroke="white" stroke-width="0.4" />
+            <circle cx="50" cy="50" r="10" fill="none" stroke="white" stroke-width="0.4" />
+            <rect x="25" y="2" width="50" height="15" fill="none" stroke="white" stroke-width="0.4" />
+            <rect x="25" y="83" width="50" height="15" fill="none" stroke="white" stroke-width="0.4" />
+            <!-- Corner Arcs -->
+            <path d="M 2 5 A 3 3 0 0 0 5 2" fill="none" stroke="white" stroke-width="0.4" />
+            <path d="M 95 2 A 3 3 0 0 0 98 5" fill="none" stroke="white" stroke-width="0.4" />
+            <path d="M 2 95 A 3 3 0 0 1 5 98" fill="none" stroke="white" stroke-width="0.4" />
+            <path d="M 95 98 A 3 3 0 0 1 98 95" fill="none" stroke="white" stroke-width="0.4" />
+          </svg>
 
           <canvas id="pitch-drawing-canvas" class="absolute inset-0 z-20 w-full h-full cursor-crosshair touch-none"></canvas>
           <div id="pitch-slots-container" class="relative w-full h-[440px] sm:h-[500px] z-30 pointer-events-none"></div>
@@ -552,7 +604,7 @@
       <div id="games-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- TEAM PHOTOS & VIDEOS TAB (FIXED VERTICAL IMAGE CROP ISSUE) -->
+    <!-- TEAM PHOTOS & VIDEOS TAB -->
     <section id="sec-photos" class="hidden space-y-6">
       <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 bg-[#141414] border border-[#262626] rounded-2xl p-6 shadow-xl">
         <div>
@@ -560,7 +612,7 @@
             <i data-lucide="image" class="w-6 h-6 text-[#DA291C]"></i>
             <span data-i18n="photos_title">Team Photos &amp; Match Highlights Gallery</span>
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="photos_subtitle">Submit new game photos or highlight clips, and view past memories submitted by the squad.</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="photos_subtitle">Submit new game photos (max 10MB) or highlight clips (max 50MB).</p>
         </div>
         <label class="bg-gradient-to-r from-[#DA291C] to-[#FF3333] hover:opacity-90 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center space-x-2 shadow-lg shrink-0">
           <i data-lucide="upload" class="w-4 h-4"></i>
@@ -570,11 +622,14 @@
       </div>
 
       <div id="team-media-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-        <p class="text-xs text-slate-500 col-span-full text-center py-8 bg-[#141414] border border-[#262626] rounded-2xl" data-i18n="loading_media">No photos or videos uploaded yet.</p>
+        <!-- Skeleton Loaders (Item 15) -->
+        <div class="animate-pulse bg-[#141414] border border-[#262626] rounded-2xl h-64"></div>
+        <div class="animate-pulse bg-[#141414] border border-[#262626] rounded-2xl h-64"></div>
+        <div class="animate-pulse bg-[#141414] border border-[#262626] rounded-2xl h-64"></div>
       </div>
     </section>
 
-    <!-- PLAYER RECOVERY & INJURY STATUS TAB (WITH AVATAR NEXT TO NAME) -->
+    <!-- PLAYER RECOVERY & INJURY STATUS TAB -->
     <section id="sec-injury" class="hidden space-y-6">
       <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 bg-[#141414] border border-[#262626] rounded-2xl p-5 shadow-xl">
         <div>
@@ -586,21 +641,22 @@
         </button>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="injury-cards-grid">
-        <p class="text-xs text-slate-500 col-span-full" data-i18n="loading_recovery">No active injuries reported. Full squad healthy!</p>
-      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="injury-cards-grid"></div>
     </section>
 
-    <!-- LEADERBOARDS / TEAM STATS TAB (WITH AVATARS NEXT TO NAMES) -->
-    <section id="sec-leaderboards" class="hidden space-y-6">
-      <div class="flex justify-between items-center bg-[#141414] border border-[#262626] rounded-2xl p-5 shadow-xl">
+    <!-- LEADERBOARDS / TEAM STATS TAB -->
+    <section id="sec-leaderboards" class="hidden space-y-6 relative">
+      <!-- Mesh Gradient Glow (Item 14) -->
+      <div class="absolute top-10 right-10 w-64 h-64 bg-[#DA291C] rounded-full blur-3xl opacity-15 pointer-events-none"></div>
+
+      <div class="flex justify-between items-center bg-[#141414] border border-[#262626] rounded-2xl p-5 shadow-xl relative z-10">
         <div>
           <h2 class="text-lg sm:text-xl font-bold text-white" data-i18n="leaders_title">Leaderboards & Advanced Team Stats</h2>
           <p class="text-xs sm:text-sm text-slate-400" data-i18n="leaders_subtitle">Top player rankings alongside complex team efficiency metrics</p>
         </div>
       </div>
 
-      <div class="bg-[#141414] border border-[#262626] rounded-2xl p-5 shadow-xl space-y-4">
+      <div class="bg-[#141414] border border-[#262626] rounded-2xl p-5 shadow-xl space-y-4 relative z-10">
         <h3 class="font-bold text-base text-white flex items-center space-x-2 border-b border-[#262626] pb-3">
           <i data-lucide="trending-up" class="w-5 h-5 text-[#DA291C]"></i><span data-i18n="adv_metrics_title">Advanced Team Performance Metrics</span>
         </h3>
@@ -612,7 +668,7 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 relative z-10">
         <div class="bg-[#141414] border border-[#262626] rounded-2xl p-5 shadow-xl">
           <h3 class="font-bold text-base text-[#DA291C] mb-4 flex items-center justify-between border-b border-[#262626] pb-3"><span data-i18n="lead_goals">Goals Scored</span><i data-lucide="target" class="w-4 h-4"></i></h3>
           <ul id="leaderboard-goals" class="space-y-2.5"></ul>
@@ -640,7 +696,11 @@
         </button>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="schedule-cards-grid"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="schedule-cards-grid">
+        <!-- Skeleton Loaders (Item 15) -->
+        <div class="animate-pulse bg-[#141414] border border-[#262626] rounded-2xl h-48"></div>
+        <div class="animate-pulse bg-[#141414] border border-[#262626] rounded-2xl h-48"></div>
+      </div>
     </section>
 
     <!-- MY STATS / PROFILE TAB -->
@@ -846,7 +906,7 @@
       <button onclick="toggleModal('mini-tactics-modal', false)" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
       <h3 class="text-lg font-bold text-white mb-1 flex items-center space-x-2"><i data-lucide="layout" class="text-[#DA291C] w-5 h-5"></i><span data-i18n="modal_preview_title">Today's Tactical Lineup Preview</span></h3>
       <p class="text-xs text-slate-400 mb-4" data-i18n="modal_preview_sub">Read-only view of the current tactics board formation.</p>
-      <div class="bg-emerald-950 border-2 border-emerald-500/40 rounded-2xl p-3 relative h-80 flex flex-col justify-between overflow-hidden shadow-inner mb-4">
+      <div class="turf-pattern border-2 border-emerald-500/40 rounded-2xl p-3 relative h-80 flex flex-col justify-between overflow-hidden shadow-inner mb-4">
         <div class="absolute inset-x-0 top-1/2 h-0.5 bg-white/40"></div>
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 border-2 border-white/40 rounded-full"></div>
         <div id="mini-pitch-slots" class="relative w-full h-full z-10 pointer-events-none"></div>
@@ -914,7 +974,7 @@
       <form onsubmit="handleBirthdayCommentSubmit(event)" class="space-y-3 pt-3 border-t border-[#262626]">
         <div><label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_bday_author">Your Name / Author</label><input type="text" id="bday-comment-author" required placeholder="e.g. CJ (Player)" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" /></div>
         <div><label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_bday_msg">Birthday Message</label><textarea id="bday-comment-text" required rows="2" placeholder="Happy Birthday! Have an awesome day!" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner"></textarea></div>
-        <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl text-xs hover:opacity-90 shadow" data-i18n="btn_post_bday">Post Birthday Wish 🎉</button>
+        <button type="submit" id="save-bday-btn" class="w-full py-2.5 bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl text-xs hover:opacity-90 shadow" data-i18n="btn_post_bday">Post Birthday Wish 🎉</button>
       </form>
     </div>
   </div>
@@ -930,7 +990,7 @@
         <div><label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_comment_text">Comment</label><textarea id="comment-text" required rows="2" placeholder="Let's get the win today!" class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner"></textarea></div>
         <div class="pt-3 flex justify-end space-x-2">
           <button type="button" onclick="toggleModal('match-comment-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl" data-i18n="btn_cancel">Cancel</button>
-          <button type="submit" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow" data-i18n="btn_post_comment">Post Comment</button>
+          <button type="submit" id="save-match-comment-btn" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow" data-i18n="btn_post_comment">Post Comment</button>
         </div>
       </form>
     </div>
@@ -952,7 +1012,7 @@
         <div><label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_ann_expires">Expiration Date (Auto-Hide)</label><input type="date" id="ann-expires" required class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" /></div>
         <div class="pt-3 flex justify-end space-x-2">
           <button type="button" onclick="toggleModal('announcement-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl" data-i18n="btn_cancel">Cancel</button>
-          <button type="submit" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow" data-i18n="btn_post_banner">Save Banner</button>
+          <button type="submit" id="save-ann-btn" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow" data-i18n="btn_post_banner">Save Banner</button>
         </div>
       </form>
     </div>
@@ -975,7 +1035,7 @@
         </div>
         <div class="pt-3 flex justify-end space-x-2">
           <button type="button" onclick="toggleModal('milestone-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl" data-i18n="btn_cancel">Cancel</button>
-          <button type="submit" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow" data-i18n="btn_save_ms">Save Milestone</button>
+          <button type="submit" id="save-ms-btn" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow" data-i18n="btn_save_ms">Save Milestone</button>
         </div>
       </form>
     </div>
@@ -997,7 +1057,7 @@
         <div><label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="lbl_injury_return">Expected Return Date</label><input type="date" id="inj-returndate" required class="w-full bg-black border border-[#262626] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#DA291C] shadow-inner" /></div>
         <div class="pt-3 flex justify-end space-x-2">
           <button type="button" onclick="toggleModal('injury-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl" data-i18n="btn_cancel">Cancel</button>
-          <button type="submit" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow" data-i18n="btn_save_injury">Save Recovery Log</button>
+          <button type="submit" id="save-inj-btn" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow" data-i18n="btn_save_injury">Save Recovery Log</button>
         </div>
       </form>
     </div>
@@ -1133,7 +1193,7 @@
         </div>
         <div class="pt-3 flex justify-end space-x-2">
           <button type="button" onclick="toggleModal('game-edit-modal', false)" class="px-3.5 py-2 text-xs text-slate-400 hover:text-white border border-[#262626] rounded-xl" data-i18n="btn_cancel">Cancel</button>
-          <button type="submit" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow" data-i18n="btn_update_game">Update Game</button>
+          <button type="submit" id="save-edit-game-btn" class="px-4 py-2 text-xs bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white font-bold rounded-xl hover:opacity-90 shadow" data-i18n="btn_update_game">Update Game</button>
         </div>
       </form>
     </div>
@@ -1152,6 +1212,54 @@
       }
     } catch (e) {
       console.warn('Supabase client failed to initialize:', e);
+    }
+
+    // --- HELPER 1: HTML SANITIZATION (Item 4) ---
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // --- HELPER 2: STRICT INPUT SANITIZATION FOR STATS (Item 12) ---
+    function sanitizeStat(val) {
+      return Math.max(0, Math.floor(Number(val) || 0));
+    }
+
+    // --- HELPER 3: REUSABLE DOUBLE-SUBMIT LOCK (Item 7) ---
+    async function withSubmitLock(buttonId, asyncCallback) {
+      const btn = document.getElementById(buttonId);
+      const originalText = btn ? btn.innerText : '';
+      if (btn) {
+        if (btn.disabled) return;
+        btn.disabled = true;
+        btn.innerText = 'Saving...';
+      }
+      try {
+        await asyncCallback();
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = originalText;
+        }
+      }
+    }
+
+    // --- HELPER 4: TOAST BANNER FOR OFFLINE / ERRORS (Item 5) ---
+    function showToastBanner(message, isError = false) {
+      const banner = document.getElementById('status-toast-banner');
+      const text = document.getElementById('status-toast-text');
+      if (!banner || !text) return;
+      text.innerText = message;
+      banner.className = `fixed top-16 inset-x-0 z-50 px-4 py-2 text-xs font-black text-center shadow-lg backdrop-blur-md transition-all flex items-center justify-center space-x-2 ${isError ? 'bg-rose-600 text-white' : 'bg-amber-500/95 text-black'}`;
+      banner.classList.remove('hidden');
+      setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 5000);
     }
 
     let isAdminUnlocked = false;
@@ -1218,6 +1326,38 @@
 
     let selectedScheduleForCalendar = null;
     let selectedAddressForMaps = '';
+
+    // --- OFFLINE CACHE LOADER ON STARTUP (Item 8) ---
+    function loadCacheFromLocalStorage() {
+      try {
+        const cachedPlayers = localStorage.getItem('az_surf_cache_players');
+        const cachedGames = localStorage.getItem('az_surf_cache_games');
+        const cachedSchedule = localStorage.getItem('az_surf_cache_schedule');
+        const cachedInjuries = localStorage.getItem('az_surf_cache_injuries');
+        const cachedMilestones = localStorage.getItem('az_surf_cache_milestones');
+        const cachedAnnouncements = localStorage.getItem('az_surf_cache_announcements');
+
+        if (cachedPlayers) players = JSON.parse(cachedPlayers);
+        if (cachedGames) games = JSON.parse(cachedGames);
+        if (cachedSchedule) schedule = JSON.parse(cachedSchedule);
+        if (cachedInjuries) injuries = JSON.parse(cachedInjuries);
+        if (cachedMilestones) milestones = JSON.parse(cachedMilestones);
+        if (cachedAnnouncements) announcements = JSON.parse(cachedAnnouncements);
+      } catch (e) {
+        console.warn('Cache load skipped:', e);
+      }
+    }
+
+    function saveCacheToLocalStorage() {
+      try {
+        localStorage.setItem('az_surf_cache_players', JSON.stringify(players));
+        localStorage.setItem('az_surf_cache_games', JSON.stringify(games));
+        localStorage.setItem('az_surf_cache_schedule', JSON.stringify(schedule));
+        localStorage.setItem('az_surf_cache_injuries', JSON.stringify(injuries));
+        localStorage.setItem('az_surf_cache_milestones', JSON.stringify(milestones));
+        localStorage.setItem('az_surf_cache_announcements', JSON.stringify(announcements));
+      } catch (e) {}
+    }
 
     try {
       currentUser = JSON.parse(localStorage.getItem('az_surf_user') || 'null');
@@ -1426,6 +1566,7 @@
       else wrapper.classList.add('hidden');
     }
 
+    // --- LOCAL TIMEZONE DATE HELPER (Item 6) ---
     function getLocalTodayStr() {
       const now = new Date();
       const yr = now.getFullYear();
@@ -1572,7 +1713,8 @@
     let drawingPaths = [];
     let currentPath = null;
 
-    function exportLineupGraphic() {
+    // --- SHARE LINEUP AS PICTURE / NATIVE SHARE SHEET (Item 1) ---
+    async function exportLineupGraphic() {
       playFeedback();
       const canvas = document.createElement('canvas');
       canvas.width = 900;
@@ -1611,7 +1753,7 @@
 
       ctx.fillStyle = '#DA291C';
       ctx.font = 'bold 20px sans-serif';
-      ctx.fillText(`STARTING XI LINEUP • FORMATION: ${currentFormationKey}`, 40, 88);
+      ctx.fillText(`LINEUP • FORMATION: ${currentFormationKey}`, 40, 88);
 
       const slots = FORMATIONS[currentFormationKey] || FORMATIONS['4-3-3'];
       slots.forEach((slot, idx) => {
@@ -1650,17 +1792,39 @@
         }
       });
 
-      const link = document.createElement('a');
-      link.download = `AZ_Surf_Starting_XI_${currentFormationKey}.png`;
-      link.href = canvas.toDataURL('image/png');
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      alert("✅ Starting XI Lineup Graphic downloaded!");
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const fileName = `AZ_Surf_Lineup_${currentFormationKey}.png`;
+        const file = new File([blob], fileName, { type: 'image/png' });
+
+        // Use native Web Share API if supported (iOS/Android/Safari share sheet)
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'AZ Surf U13 Lineup',
+              text: `AZ Surf U13 Lineup (${currentFormationKey})`
+            });
+            return;
+          } catch (err) {
+            if (err.name === 'AbortError') return;
+          }
+        }
+
+        // Fallback download for desktop browsers
+        const link = document.createElement('a');
+        link.download = fileName;
+        link.href = URL.createObjectURL(blob);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }, 'image/png');
     }
 
+    // --- STARTUP INITIALIZATION (Item 2 & Item 8) ---
     document.addEventListener('DOMContentLoaded', () => {
       try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+      loadCacheFromLocalStorage();
       applyAdminUIState();
       initCountdown();
       initHolidayCountdown();
@@ -1743,7 +1907,7 @@
       const tbody = document.getElementById('tourney-h2h-tbody');
       if (!tbody) return;
       if (tourneyGames.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-4 px-3 text-center text-slate-500 italic">No tournament matches played yet for ${activeTourney.title}.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-4 px-3 text-center text-slate-500 italic">No tournament matches played yet for ${escapeHTML(activeTourney.title)}.</td></tr>`;
         return;
       }
 
@@ -1752,10 +1916,10 @@
         const resColor = g.result === 'WIN' ? 'text-emerald-400' : g.result === 'DRAW' ? 'text-amber-400' : 'text-rose-400';
         return `
           <tr class="hover:bg-white/5 transition-colors">
-            <td class="py-2.5 px-3 font-mono text-slate-400">${g.date}</td>
-            <td class="py-2.5 px-3 font-bold text-white">${g.opponent}</td>
+            <td class="py-2.5 px-3 font-mono text-slate-400">${escapeHTML(g.date)}</td>
+            <td class="py-2.5 px-3 font-bold text-white">${escapeHTML(g.opponent)}</td>
             <td class="py-2.5 px-3 text-center font-mono font-black text-white">${g.ourScore} - ${g.opponentScore}</td>
-            <td class="py-2.5 px-3 text-center font-black ${resColor}">${g.result}</td>
+            <td class="py-2.5 px-3 text-center font-black ${resColor}">${escapeHTML(g.result)}</td>
             <td class="py-2.5 px-3 text-right font-mono font-bold text-[#DA291C]">${matchPts}</td>
           </tr>
         `;
@@ -1776,50 +1940,52 @@
       e.preventDefault();
       if (!isAdminUnlocked) return;
       playFeedback();
-      const saveBtn = document.getElementById('save-new-player-btn');
-      if (saveBtn) { saveBtn.innerText = 'Saving...'; saveBtn.disabled = true; }
 
-      const name = document.getElementById('new-p-name').value.trim();
-      const number = parseInt(document.getElementById('new-p-number').value);
-      const pos = document.getElementById('new-p-pos').value;
-      const fileInput = document.getElementById('new-p-avatar');
+      await withSubmitLock('save-new-player-btn', async () => {
+        const name = document.getElementById('new-p-name').value.trim();
+        const number = sanitizeStat(document.getElementById('new-p-number').value);
+        const pos = document.getElementById('new-p-pos').value;
+        const fileInput = document.getElementById('new-p-avatar');
 
-      const newId = players.length > 0 ? Math.max(...players.map(p => p.id)) + 1 : 1;
-      let createdPlayer = { id: newId, name, number, pos, isCaptain: (name === 'CJ' || name === 'Jionni'), goals: 0, shots: 0, assists: 0, yc: 0, rc: 0, saves: 0 };
+        const newId = players.length > 0 ? Math.max(...players.map(p => p.id)) + 1 : 1;
+        let createdPlayer = { id: newId, name, number, pos, isCaptain: (name === 'CJ' || name === 'Jionni'), goals: 0, shots: 0, assists: 0, yc: 0, rc: 0, saves: 0 };
 
-      if (supabaseClient) {
-        try {
-          const { data, error } = await supabaseClient.from('players').insert([{ name, number, pos, goals: 0, shots: 0, assists: 0, yc: 0, rc: 0, saves: 0 }]).select();
-          if (!error && data && data.length > 0) {
-            createdPlayer = { ...data[0], shots: data[0].shots || 0, isCaptain: (data[0].name === 'CJ' || data[0].name === 'Jionni') };
-          }
-        } catch (err) {}
-      }
+        if (supabaseClient) {
+          try {
+            const { data, error } = await supabaseClient.from('players').insert([{ name, number, pos, goals: 0, shots: 0, assists: 0, yc: 0, rc: 0, saves: 0 }]).select();
+            if (!error && data && data.length > 0) {
+              createdPlayer = { ...data[0], shots: data[0].shots || 0, isCaptain: (data[0].name === 'CJ' || data[0].name === 'Jionni') };
+            }
+          } catch (err) {}
+        }
 
-      players.push(createdPlayer);
+        players.push(createdPlayer);
 
-      if (supabaseClient && fileInput && fileInput.files && fileInput.files[0]) {
-        try {
+        if (supabaseClient && fileInput && fileInput.files && fileInput.files[0]) {
           const file = fileInput.files[0];
-          const fileExt = file.name.split('.').pop();
-          const fileName = `avatar_${createdPlayer.id}_${Date.now()}.${fileExt}`;
-          const { error: uploadError } = await supabaseClient.storage.from('player-avatars').upload(fileName, file, { cacheControl: '3600', upsert: true });
+          if (file.type.startsWith('image/') && file.size <= 10 * 1024 * 1024) {
+            try {
+              const fileExt = file.name.split('.').pop();
+              const fileName = `avatar_${createdPlayer.id}_${Date.now()}.${fileExt}`;
+              const { error: uploadError } = await supabaseClient.storage.from('player-avatars').upload(fileName, file, { cacheControl: '3600', upsert: true });
 
-          if (!uploadError) {
-            const { data: pubData } = supabaseClient.storage.from('player-avatars').getPublicUrl(fileName);
-            const avatarUrl = `${pubData.publicUrl}?t=${Date.now()}`;
-            await supabaseClient.from('user_profiles').upsert({ player_id: createdPlayer.id, role: 'Player', avatar_url: avatarUrl }, { onConflict: 'player_id' });
-            userProfiles.push({ player_id: createdPlayer.id, role: 'Player', avatar_url: avatarUrl });
+              if (!uploadError) {
+                const { data: pubData } = supabaseClient.storage.from('player-avatars').getPublicUrl(fileName);
+                const avatarUrl = `${pubData.publicUrl}?t=${Date.now()}`;
+                await supabaseClient.from('user_profiles').upsert({ player_id: createdPlayer.id, role: 'Player', avatar_url: avatarUrl }, { onConflict: 'player_id' });
+                userProfiles.push({ player_id: createdPlayer.id, role: 'Player', avatar_url: avatarUrl });
+              }
+            } catch (imgErr) {}
           }
-        } catch (imgErr) {}
-      }
+        }
 
-      if (saveBtn) { saveBtn.innerText = 'Save New Player'; saveBtn.disabled = false; }
-      populateInjuryPlayerDropdown();
-      populateSignInDropdown();
-      toggleModal('add-player-modal', false);
-      renderAll();
-      alert(`✅ Player #${createdPlayer.number} ${createdPlayer.name} added to squad!`);
+        saveCacheToLocalStorage();
+        populateInjuryPlayerDropdown();
+        populateSignInDropdown();
+        toggleModal('add-player-modal', false);
+        renderAll();
+        alert(`✅ Player #${createdPlayer.number} ${createdPlayer.name} added to squad!`);
+      });
     }
 
     async function deletePlayerAdmin() {
@@ -1833,6 +1999,7 @@
       if (supabaseClient) {
         await supabaseClient.from('players').delete().eq('id', id).catch(()=>{});
       }
+      saveCacheToLocalStorage();
       populateInjuryPlayerDropdown();
       populateSignInDropdown();
       toggleModal('player-modal', false);
@@ -1888,59 +2055,58 @@
       e.preventDefault();
       if (!isAdminUnlocked) return;
       playFeedback();
-      const btn = document.getElementById('save-sched-btn');
-      if (btn) { btn.innerText = 'Saving...'; btn.disabled = true; }
 
-      try {
-        const editIdxStr = document.getElementById('sched-edit-id').value;
-        const title = document.getElementById('sched-title').value.trim();
-        const type = document.getElementById('sched-type').value;
-        const time24 = document.getElementById('sched-time-24').value || '11:00';
-        const displayTime = formatTime24To12(time24);
-        const dateOnly = document.getElementById('sched-date-start').value;
-        const endDateOnly = document.getElementById('sched-date-end').value || null;
-        const location = document.getElementById('sched-location').value.trim();
-        const clothes = document.getElementById('sched-clothes').value.trim() || 'Black Kit';
-        const studs = document.getElementById('sched-studs').value.trim() || 'Firm Ground Cleats';
+      await withSubmitLock('save-sched-btn', async () => {
+        try {
+          const editIdxStr = document.getElementById('sched-edit-id').value;
+          const title = document.getElementById('sched-title').value.trim();
+          const type = document.getElementById('sched-type').value;
+          const time24 = document.getElementById('sched-time-24').value || '11:00';
+          const displayTime = formatTime24To12(time24);
+          const dateOnly = document.getElementById('sched-date-start').value;
+          const endDateOnly = document.getElementById('sched-date-end').value || null;
+          const location = document.getElementById('sched-location').value.trim();
+          const clothes = document.getElementById('sched-clothes').value.trim() || 'Black Kit';
+          const studs = document.getElementById('sched-studs').value.trim() || 'Firm Ground Cleats';
 
-        const dateStr = `${dateOnly}T${time24}:00-07:00`;
-        const kitType = clothes.toLowerCase().includes('red') ? 'red' : 'black';
+          const dateStr = `${dateOnly}T${time24}:00-07:00`;
+          const kitType = clothes.toLowerCase().includes('red') ? 'red' : 'black';
 
-        const payload = {
-          title, type, date_str: dateStr, date_only: dateOnly, end_date_only: endDateOnly, time: displayTime, location,
-          map_url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`,
-          studs, clothes, kit_type: kitType, hydration: '2 Water Bottles + Electrolytes'
-        };
-
-        if (editIdxStr !== '') {
-          const idx = parseInt(editIdxStr);
-          const existing = schedule[idx];
-          schedule[idx] = { ...existing, title, type, dateStr, dateOnly, endDateOnly, time: displayTime, location, rawAddress: location, studs, clothes, kitType };
-          if (supabaseClient && existing.isDb && existing.id) {
-            await supabaseClient.from('schedule').update(payload).eq('id', existing.id);
-          }
-        } else {
-          const localItem = {
-            id: Date.now(), title, type, dateStr, dateOnly, endDateOnly, time: displayTime, location, rawAddress: location, studs, clothes, kitType,
-            hydration: '2 Water Bottles + Electrolytes', isDb: false
+          const payload = {
+            title, type, date_str: dateStr, date_only: dateOnly, end_date_only: endDateOnly, time: displayTime, location,
+            map_url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`,
+            studs, clothes, kit_type: kitType, hydration: '2 Water Bottles + Electrolytes'
           };
-          schedule.push(localItem);
-          if (supabaseClient) {
-            const { data } = await supabaseClient.from('schedule').insert([payload]).select();
-            if (data && data.length > 0) schedule[schedule.length - 1] = mapDbScheduleRow(data[0]);
+
+          if (editIdxStr !== '') {
+            const idx = parseInt(editIdxStr);
+            const existing = schedule[idx];
+            schedule[idx] = { ...existing, title, type, dateStr, dateOnly, endDateOnly, time: displayTime, location, rawAddress: location, studs, clothes, kitType };
+            if (supabaseClient && existing.isDb && existing.id) {
+              await supabaseClient.from('schedule').update(payload).eq('id', existing.id);
+            }
+          } else {
+            const localItem = {
+              id: Date.now(), title, type, dateStr, dateOnly, endDateOnly, time: displayTime, location, rawAddress: location, studs, clothes, kitType,
+              hydration: '2 Water Bottles + Electrolytes', isDb: false
+            };
+            schedule.push(localItem);
+            if (supabaseClient) {
+              const { data } = await supabaseClient.from('schedule').insert([payload]).select();
+              if (data && data.length > 0) schedule[schedule.length - 1] = mapDbScheduleRow(data[0]);
+            }
           }
+          saveCacheToLocalStorage();
+          toggleModal('schedule-admin-modal', false);
+          checkMatchDayStatus();
+          renderTournamentSection();
+          renderSchedule();
+          alert(`✅ "${title}" saved to schedule!`);
+        } catch (err) {
+          toggleModal('schedule-admin-modal', false);
+          renderSchedule();
         }
-        toggleModal('schedule-admin-modal', false);
-        checkMatchDayStatus();
-        renderTournamentSection();
-        renderSchedule();
-        alert(`✅ "${title}" saved to schedule!`);
-      } catch (err) {
-        toggleModal('schedule-admin-modal', false);
-        renderSchedule();
-      } finally {
-        if (btn) { btn.innerText = 'Save Schedule'; btn.disabled = false; }
-      }
+      });
     }
 
     async function deleteScheduleItem(idx) {
@@ -1951,6 +2117,7 @@
       if (supabaseClient && item.isDb && item.id) {
         await supabaseClient.from('schedule').delete().eq('id', item.id).catch(()=>{});
       }
+      saveCacheToLocalStorage();
       checkMatchDayStatus();
       renderTournamentSection();
       renderSchedule();
@@ -1964,9 +2131,33 @@
       };
     }
 
+    // --- FILE UPLOAD SIZE & TYPE LIMITER (Item 13) ---
     async function handleMediaUpload(event) {
       const file = event.target.files[0];
       if (!file || !supabaseClient) return;
+
+      const isImage = file.type.startsWith('image/');
+      const isVideo = file.type.startsWith('video/');
+
+      if (!isImage && !isVideo) {
+        alert('❌ Unsupported file format. Please select an image or video file.');
+        event.target.value = '';
+        return;
+      }
+
+      const maxImageBytes = 10 * 1024 * 1024; // 10MB
+      const maxVideoBytes = 50 * 1024 * 1024; // 50MB
+
+      if (isImage && file.size > maxImageBytes) {
+        alert('❌ Image file is too large! Maximum allowed size for photos is 10MB.');
+        event.target.value = '';
+        return;
+      }
+      if (isVideo && file.size > maxVideoBytes) {
+        alert('❌ Video file is too large! Maximum allowed size for videos is 50MB.');
+        event.target.value = '';
+        return;
+      }
 
       const btnText = document.getElementById('upload-btn-text');
       if (btnText) btnText.innerText = 'Uploading...';
@@ -1980,9 +2171,10 @@
         event.target.value = '';
 
         if (error) alert('Upload failed: ' + error.message);
-        else { alert('Uploaded successfully!'); loadTeamMedia(); }
+        else { alert('✅ Uploaded successfully!'); loadTeamMedia(); }
       } catch (err) {
         if (btnText) btnText.innerText = 'Upload Photo / Video';
+        alert('❌ Network error during upload.');
       }
     }
 
@@ -1995,10 +2187,13 @@
       } catch (e) {}
     }
 
-    // FIXED VERTICAL IMAGE CROP ISSUE: Using `object-contain` and flexible container so vertical photos are fully preserved
     async function loadTeamMedia() {
       const grid = document.getElementById('team-media-grid');
-      if (!grid || !supabaseClient) return;
+      if (!grid) return;
+      if (!supabaseClient) {
+        grid.innerHTML = `<p class="text-xs text-slate-500 col-span-full text-center py-8 bg-[#141414] border border-[#262626] rounded-xl">Offline mode: media gallery unavailable.</p>`;
+        return;
+      }
 
       try {
         const { data, error } = await supabaseClient.storage.from('team-media').list('', { limit: 50, sortBy: { column: 'created_at', order: 'desc' } });
@@ -2019,7 +2214,7 @@
           const isVideo = /\.(mp4|mov|webm|ogg)$/i.test(item.name);
 
           const adminDelBtn = isAdminUnlocked ? `
-            <button onclick="deleteTeamMedia('${item.name}')" class="absolute top-2 right-2 bg-rose-600 hover:bg-rose-500 text-white p-2 rounded-xl shadow-lg z-10 flex items-center space-x-1 text-[10px] font-bold">
+            <button onclick="deleteTeamMedia('${escapeHTML(item.name)}')" class="absolute top-2 right-2 bg-rose-600 hover:bg-rose-500 text-white p-2 rounded-xl shadow-lg z-10 flex items-center space-x-1 text-[10px] font-bold">
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Delete</span>
             </button>
           ` : '';
@@ -2053,7 +2248,7 @@
       const select = document.getElementById('signin-player-select');
       if (!select) return;
       const sorted = [...players].sort((a,b) => a.number - b.number);
-      select.innerHTML = sorted.map(p => `<option value="${p.id}">#${p.number} - ${p.name} ${p.isCaptain ? '(C)' : ''}</option>`).join('');
+      select.innerHTML = sorted.map(p => `<option value="${p.id}">#${p.number} - ${escapeHTML(p.name)} ${p.isCaptain ? '(C)' : ''}</option>`).join('');
     }
 
     async function handleSignInSubmit(e) {
@@ -2093,53 +2288,56 @@
     async function handleMyProfileSubmit(e) {
       e.preventDefault();
       playFeedback();
-      const saveBtn = document.getElementById('save-profile-btn');
-      if (saveBtn) { saveBtn.innerText = "Saving..."; saveBtn.disabled = true; }
 
-      const nickname = document.getElementById('profile-nickname').value.trim();
-      const phone = document.getElementById('profile-phone').value.trim();
-      const birthday = document.getElementById('profile-birthday').value.trim();
-      const bio = document.getElementById('profile-bio').value.trim();
-      const fileInput = document.getElementById('profile-avatar-input');
-      let avatarUrl = currentUser.avatar_url || '';
+      await withSubmitLock('save-profile-btn', async () => {
+        const nickname = document.getElementById('profile-nickname').value.trim();
+        const rawPhone = document.getElementById('profile-phone').value.trim();
+        const phone = rawPhone.replace(/[^0-9+\-\(\)\s]/g, ''); // Phone validation guard (Item 12)
+        const birthday = document.getElementById('profile-birthday').value.trim();
+        const bio = document.getElementById('profile-bio').value.trim();
+        const fileInput = document.getElementById('profile-avatar-input');
+        let avatarUrl = currentUser.avatar_url || '';
 
-      try {
-        if (supabaseClient && fileInput && fileInput.files && fileInput.files[0]) {
-          const file = fileInput.files[0];
-          const fileExt = file.name.split('.').pop();
-          const fileName = `avatar_${currentUser.playerId}_${Date.now()}.${fileExt}`;
-          const { error: uploadError } = await supabaseClient.storage.from('player-avatars').upload(fileName, file, { cacheControl: '3600', upsert: true });
-
-          if (!uploadError) {
-            const { data: publicUrlData } = supabaseClient.storage.from('player-avatars').getPublicUrl(fileName);
-            avatarUrl = publicUrlData.publicUrl + `?t=${Date.now()}`;
-          }
-        }
-      } catch (uploadErr) {}
-
-      currentUser.nickname = nickname;
-      currentUser.phone = phone;
-      currentUser.birthday = birthday;
-      currentUser.bio = bio;
-      currentUser.avatar_url = avatarUrl;
-      try { localStorage.setItem('az_surf_user', JSON.stringify(currentUser)); } catch(err){}
-
-      if (supabaseClient) {
         try {
-          await supabaseClient.from('user_profiles').upsert({ player_id: currentUser.playerId, role: currentUser.role, nickname, phone, birthday, avatar_url: avatarUrl, bio }, { onConflict: 'player_id' });
-        } catch (dbErr) {}
-      }
+          if (supabaseClient && fileInput && fileInput.files && fileInput.files[0]) {
+            const file = fileInput.files[0];
+            if (!file.type.startsWith('image/') || file.size > 10 * 1024 * 1024) {
+              alert('❌ Avatar image must be under 10MB.');
+              return;
+            }
+            const fileExt = file.name.split('.').pop();
+            const fileName = `avatar_${currentUser.playerId}_${Date.now()}.${fileExt}`;
+            const { error: uploadError } = await supabaseClient.storage.from('player-avatars').upload(fileName, file, { cacheControl: '3600', upsert: true });
 
-      if (saveBtn) { saveBtn.innerText = "Save Profile"; saveBtn.disabled = false; }
+            if (!uploadError) {
+              const { data: publicUrlData } = supabaseClient.storage.from('player-avatars').getPublicUrl(fileName);
+              avatarUrl = publicUrlData.publicUrl + `?t=${Date.now()}`;
+            }
+          }
+        } catch (uploadErr) {}
 
-      const idx = userProfiles.findIndex(up => up.player_id === currentUser.playerId);
-      if (idx !== -1) userProfiles[idx] = { ...userProfiles[idx], nickname, phone, birthday, avatar_url: avatarUrl, bio };
-      else userProfiles.push({ player_id: currentUser.playerId, role: currentUser.role, nickname, phone, birthday, avatar_url: avatarUrl, bio });
+        currentUser.nickname = nickname;
+        currentUser.phone = phone;
+        currentUser.birthday = birthday;
+        currentUser.bio = bio;
+        currentUser.avatar_url = avatarUrl;
+        try { localStorage.setItem('az_surf_user', JSON.stringify(currentUser)); } catch(err){}
 
-      toggleModal('my-profile-modal', false);
-      initBirthdayCountdowns();
-      renderAll();
-      alert("Trading card profile saved successfully!");
+        if (supabaseClient) {
+          try {
+            await supabaseClient.from('user_profiles').upsert({ player_id: currentUser.playerId, role: currentUser.role, nickname, phone, birthday, avatar_url: avatarUrl, bio }, { onConflict: 'player_id' });
+          } catch (dbErr) {}
+        }
+
+        const idx = userProfiles.findIndex(up => up.player_id === currentUser.playerId);
+        if (idx !== -1) userProfiles[idx] = { ...userProfiles[idx], nickname, phone, birthday, avatar_url: avatarUrl, bio };
+        else userProfiles.push({ player_id: currentUser.playerId, role: currentUser.role, nickname, phone, birthday, avatar_url: avatarUrl, bio });
+
+        toggleModal('my-profile-modal', false);
+        initBirthdayCountdowns();
+        renderAll();
+        alert("Trading card profile saved successfully!");
+      });
     }
 
     function signOut() {
@@ -2292,7 +2490,7 @@
         window.activeBirthdayPlayerName = activeBday.name;
         banner.classList.remove('hidden');
         banner.classList.add('flex');
-        banner.innerHTML = activeBday.days === 0 ? `🎉 <strong>Happy Birthday ${activeBday.name}! Click here for confetti & shoutouts!</strong> 🎂` : `🎈 Birthday Countdown: Only <strong>${activeBday.days} days left</strong> until <strong>${activeBday.name}'s</strong> birthday! Click to leave a wish! 🥳`;
+        banner.innerHTML = activeBday.days === 0 ? `🎉 <strong>Happy Birthday ${escapeHTML(activeBday.name)}! Click here for confetti & shoutouts!</strong> 🎂` : `🎈 Birthday Countdown: Only <strong>${activeBday.days} days left</strong> until <strong>${escapeHTML(activeBday.name)}'s</strong> birthday! Click to leave a wish! 🥳`;
       } else {
         window.activeBirthdayPlayerName = null;
         banner.classList.add('hidden');
@@ -2313,25 +2511,27 @@
     async function handleBirthdayCommentSubmit(e) {
       e.preventDefault();
       playFeedback();
-      const playerName = window.activeBirthdayPlayerName || 'Teammate';
-      const author_name = document.getElementById('bday-comment-author').value.trim();
-      const comment = document.getElementById('bday-comment-text').value.trim();
+      await withSubmitLock('save-bday-btn', async () => {
+        const playerName = window.activeBirthdayPlayerName || 'Teammate';
+        const author_name = document.getElementById('bday-comment-author').value.trim();
+        const comment = document.getElementById('bday-comment-text').value.trim();
 
-      if (supabaseClient) {
-        try {
-          const { data } = await supabaseClient.from('birthday_comments').insert([{ player_name: playerName, author_name, comment }]).select();
-          if (data && data.length > 0) birthdayComments.push(data[0]);
-          else birthdayComments.push({ player_name: playerName, author_name, comment, created_at: new Date().toISOString() });
-        } catch (err) {
+        if (supabaseClient) {
+          try {
+            const { data } = await supabaseClient.from('birthday_comments').insert([{ player_name: playerName, author_name, comment }]).select();
+            if (data && data.length > 0) birthdayComments.push(data[0]);
+            else birthdayComments.push({ player_name: playerName, author_name, comment, created_at: new Date().toISOString() });
+          } catch (err) {
+            birthdayComments.push({ player_name: playerName, author_name, comment, created_at: new Date().toISOString() });
+          }
+        } else {
           birthdayComments.push({ player_name: playerName, author_name, comment, created_at: new Date().toISOString() });
         }
-      } else {
-        birthdayComments.push({ player_name: playerName, author_name, comment, created_at: new Date().toISOString() });
-      }
 
-      document.getElementById('bday-comment-text').value = '';
-      renderBirthdayComments();
-      triggerConfetti();
+        document.getElementById('bday-comment-text').value = '';
+        renderBirthdayComments();
+        triggerConfetti();
+      });
     }
 
     function renderBirthdayComments() {
@@ -2347,16 +2547,22 @@
 
       container.innerHTML = filtered.map(c => `
         <div class="bg-black border border-[#262626] p-3 rounded-xl">
-          <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold text-[#DA291C]">${c.author_name}</span><span class="text-[9px] text-slate-500 font-mono">${new Date(c.created_at || Date.now()).toLocaleDateString()}</span></div>
-          <p class="text-xs text-slate-200">${c.comment}</p>
+          <div class="flex items-center justify-between mb-1"><span class="text-xs font-bold text-[#DA291C]">${escapeHTML(c.author_name)}</span><span class="text-[9px] text-slate-500 font-mono">${new Date(c.created_at || Date.now()).toLocaleDateString()}</span></div>
+          <p class="text-xs text-slate-200">${escapeHTML(c.comment)}</p>
         </div>
       `).join('');
     }
 
+    // --- ROBUST SUPABASE LOADER & AUTOMATIC SESSION SYNC (Items 2, 5, 8, 9) ---
     async function loadDataFromDatabase() {
-      if (!supabaseClient) return;
+      if (!supabaseClient) {
+        showToastBanner('Offline mode: showing cached stats');
+        return;
+      }
+
       try {
-        const [pRes, gRes, aRes, mRes, pbRes, iRes, upRes, mcRes, bcRes, sRes] = await Promise.allSettled([
+        const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Supabase timeout')), 8000));
+        const queriesPromise = Promise.allSettled([
           supabaseClient.from('players').select('*'),
           supabaseClient.from('games').select('*'),
           supabaseClient.from('announcements').select('*'),
@@ -2369,25 +2575,32 @@
           supabaseClient.from('schedule').select('*')
         ]);
 
-        if (pRes.status === 'fulfilled' && pRes.value.data && pRes.value.data.length > 0) {
+        const [pRes, gRes, aRes, mRes, pbRes, iRes, upRes, mcRes, bcRes, sRes] = await Promise.race([queriesPromise, timeoutPromise]);
+
+        let hasAnyError = false;
+
+        if (pRes.status === 'fulfilled' && !pRes.value.error && pRes.value.data && pRes.value.data.length > 0) {
           players = pRes.value.data.map(p => ({ ...p, shots: p.shots || 0, isCaptain: (p.name === 'CJ' || p.name === 'Jionni') }));
+        } else if (pRes.status === 'rejected' || pRes.value.error) {
+          hasAnyError = true;
         }
-        if (gRes.status === 'fulfilled' && gRes.value.data) games = gRes.value.data;
-        if (aRes.status === 'fulfilled' && aRes.value.data) announcements = aRes.value.data;
-        if (mRes.status === 'fulfilled' && mRes.value.data) milestones = mRes.value.data;
-        if (iRes.status === 'fulfilled' && iRes.value.data) injuries = iRes.value.data;
-        if (upRes.status === 'fulfilled' && upRes.value.data) userProfiles = upRes.value.data;
-        if (bcRes.status === 'fulfilled' && bcRes.value.data) birthdayComments = bcRes.value.data;
-        if (sRes.status === 'fulfilled' && sRes.value.data && sRes.value.data.length > 0) {
+
+        if (gRes.status === 'fulfilled' && !gRes.value.error && gRes.value.data) games = gRes.value.data;
+        if (aRes.status === 'fulfilled' && !aRes.value.error && aRes.value.data) announcements = aRes.value.data;
+        if (mRes.status === 'fulfilled' && !mRes.value.error && mRes.value.data) milestones = mRes.value.data;
+        if (iRes.status === 'fulfilled' && !iRes.value.error && iRes.value.data) injuries = iRes.value.data;
+        if (upRes.status === 'fulfilled' && !upRes.value.error && upRes.value.data) userProfiles = upRes.value.data;
+        if (bcRes.status === 'fulfilled' && !bcRes.value.error && bcRes.value.data) birthdayComments = bcRes.value.data;
+        if (sRes.status === 'fulfilled' && !sRes.value.error && sRes.value.data && sRes.value.data.length > 0) {
           schedule = sRes.value.data.map(mapDbScheduleRow);
         }
 
         const todayStr = getLocalTodayStr();
-        if (mcRes.status === 'fulfilled' && mcRes.value.data) {
+        if (mcRes.status === 'fulfilled' && !mcRes.value.error && mcRes.value.data) {
           matchComments = mcRes.value.data.filter(c => c.match_date >= todayStr);
         }
 
-        if (pbRes.status === 'fulfilled' && pbRes.value.data && pbRes.value.data.length > 0) {
+        if (pbRes.status === 'fulfilled' && !pbRes.value.error && pbRes.value.data && pbRes.value.data.length > 0) {
           savedPlaybooks = pbRes.value.data;
           currentFormationKey = savedPlaybooks[0].formation_key;
           pitchAssignments = savedPlaybooks[0].assignments || {};
@@ -2395,15 +2608,39 @@
           if (sel) sel.value = currentFormationKey;
         }
 
+        // --- AUTOMATIC LOCALSTORAGE SESSION SYNC (Item 9) ---
+        if (currentUser) {
+          const syncedPlayer = players.find(p => p.id === currentUser.playerId);
+          const syncedProfile = userProfiles.find(up => up.player_id === currentUser.playerId);
+          if (syncedPlayer) currentUser.playerName = syncedPlayer.name;
+          if (syncedProfile) {
+            currentUser.nickname = syncedProfile.nickname || currentUser.nickname;
+            currentUser.phone = syncedProfile.phone || currentUser.phone;
+            currentUser.birthday = syncedProfile.birthday || currentUser.birthday;
+            currentUser.avatar_url = syncedProfile.avatar_url || currentUser.avatar_url;
+            currentUser.bio = syncedProfile.bio || currentUser.bio;
+          }
+          try { localStorage.setItem('az_surf_user', JSON.stringify(currentUser)); } catch (e) {}
+        }
+
+        if (hasAnyError) {
+          showToastBanner('Offline mode: showing cached stats');
+        } else {
+          saveCacheToLocalStorage();
+        }
+
         populateInjuryPlayerDropdown();
         populateSignInDropdown();
         updateAuthButtonUI();
         updateMyStatsTabVisibility();
         checkMatchDayStatus();
+        renderTournamentSection();
         initBirthdayCountdowns();
         loadTeamMedia();
         renderAll();
       } catch (err) {
+        console.warn('Database connection failed, using cached fallback:', err);
+        showToastBanner('Offline mode: showing cached stats');
         renderAll();
       }
     }
@@ -2411,7 +2648,7 @@
     function populateInjuryPlayerDropdown() {
       const select = document.getElementById('inj-player');
       if (!select) return;
-      select.innerHTML = players.map(p => `<option value="${p.name}">#${p.number} - ${p.name}</option>`).join('');
+      select.innerHTML = players.map(p => `<option value="${escapeHTML(p.name)}">#${p.number} - ${escapeHTML(p.name)}</option>`).join('');
     }
 
     function switchTab(tabName) {
@@ -2475,7 +2712,7 @@
       });
       const select = document.getElementById('comment-game-select');
       if (todayGames.length === 0) select.innerHTML = `<option value="">No matches scheduled for today (${todayStr})</option>`;
-      else select.innerHTML = todayGames.map(g => `<option value="${g.title}">${g.title} (${g.time})</option>`).join('');
+      else select.innerHTML = todayGames.map(g => `<option value="${escapeHTML(g.title)}">${escapeHTML(g.title)} (${escapeHTML(g.time)})</option>`).join('');
 
       if (currentUser) {
         const player = players.find(p => p.id === currentUser.playerId);
@@ -2487,28 +2724,30 @@
     async function handleMatchCommentSubmit(e) {
       e.preventDefault();
       playFeedback();
-      const gameTitle = document.getElementById('comment-game-select').value;
-      const author = document.getElementById('comment-author').value.trim();
-      const comment = document.getElementById('comment-text').value.trim();
-      const todayStr = getLocalTodayStr();
+      await withSubmitLock('save-match-comment-btn', async () => {
+        const gameTitle = document.getElementById('comment-game-select').value;
+        const author = document.getElementById('comment-author').value.trim();
+        const comment = document.getElementById('comment-text').value.trim();
+        const todayStr = getLocalTodayStr();
 
-      if (!gameTitle || gameTitle.includes('No matches')) {
-        alert("You can only post comments on days with a scheduled game!");
-        return;
-      }
+        if (!gameTitle || gameTitle.includes('No matches')) {
+          alert("You can only post comments on days with a scheduled game!");
+          return;
+        }
 
-      const newEntry = { game_title: gameTitle, match_date: todayStr, author_name: author, comment };
-      if (supabaseClient) {
-        try {
-          const { data } = await supabaseClient.from('match_comments').insert([newEntry]).select();
-          if (data && data.length > 0) matchComments.push(data[0]);
-          else matchComments.push(newEntry);
-        } catch (err) { matchComments.push(newEntry); }
-      } else { matchComments.push(newEntry); }
+        const newEntry = { game_title: gameTitle, match_date: todayStr, author_name: author, comment };
+        if (supabaseClient) {
+          try {
+            const { data } = await supabaseClient.from('match_comments').insert([newEntry]).select();
+            if (data && data.length > 0) matchComments.push(data[0]);
+            else matchComments.push(newEntry);
+          } catch (err) { matchComments.push(newEntry); }
+        } else { matchComments.push(newEntry); }
 
-      toggleModal('match-comment-modal', false);
-      document.getElementById('match-comment-form').reset();
-      renderMatchComments();
+        toggleModal('match-comment-modal', false);
+        document.getElementById('match-comment-form').reset();
+        renderMatchComments();
+      });
     }
 
     function renderMatchComments() {
@@ -2521,10 +2760,10 @@
       container.innerHTML = matchComments.map(c => `
         <div class="bg-black border border-[#262626] rounded-xl p-3.5 flex justify-between items-start gap-3 shadow">
           <div>
-            <div class="flex items-center space-x-2 mb-1"><span class="bg-[#DA291C]/20 text-[#DA291C] border border-[#DA291C]/40 text-[10px] font-bold px-2 py-0.5 rounded">${c.game_title}</span><span class="text-xs font-bold text-white">${c.author_name}</span></div>
-            <p class="text-xs text-slate-300 leading-relaxed">${c.comment}</p>
+            <div class="flex items-center space-x-2 mb-1"><span class="bg-[#DA291C]/20 text-[#DA291C] border border-[#DA291C]/40 text-[10px] font-bold px-2 py-0.5 rounded">${escapeHTML(c.game_title)}</span><span class="text-xs font-bold text-white">${escapeHTML(c.author_name)}</span></div>
+            <p class="text-xs text-slate-300 leading-relaxed">${escapeHTML(c.comment)}</p>
           </div>
-          <span class="text-[10px] text-slate-500 font-mono shrink-0">${c.match_date}</span>
+          <span class="text-[10px] text-slate-500 font-mono shrink-0">${escapeHTML(c.match_date)}</span>
         </div>
       `).join('');
     }
@@ -2544,16 +2783,16 @@
           container.innerHTML = todayGames.map(item => `
             <div class="bg-[#141414] border border-[#DA291C]/40 rounded-2xl p-5 flex flex-col justify-between shadow-xl">
               <div>
-                <span class="bg-[#DA291C]/20 text-[#DA291C] border border-[#DA291C]/40 text-[10px] font-bold px-2.5 py-0.5 rounded uppercase mb-2 inline-block">${item.type}</span>
-                <h3 class="font-bold text-lg text-white mb-2">${item.title}</h3>
+                <span class="bg-[#DA291C]/20 text-[#DA291C] border border-[#DA291C]/40 text-[10px] font-bold px-2.5 py-0.5 rounded uppercase mb-2 inline-block">${escapeHTML(item.type)}</span>
+                <h3 class="font-bold text-lg text-white mb-2">${escapeHTML(item.title)}</h3>
                 <div class="space-y-1.5 text-xs text-slate-300">
-                  <div class="flex items-center space-x-2"><i data-lucide="clock" class="w-4 h-4 text-[#DA291C]"></i><span class="font-bold">${item.time}</span></div>
-                  <div class="flex items-center space-x-2"><i data-lucide="map-pin" class="w-4 h-4 text-[#DA291C]"></i><span>${item.location}</span></div>
-                  <div class="flex items-center space-x-2"><i data-lucide="shirt" class="w-4 h-4 text-[#DA291C]"></i><span>Kit: <strong>${item.clothes}</strong></span></div>
+                  <div class="flex items-center space-x-2"><i data-lucide="clock" class="w-4 h-4 text-[#DA291C]"></i><span class="font-bold">${escapeHTML(item.time)}</span></div>
+                  <div class="flex items-center space-x-2"><i data-lucide="map-pin" class="w-4 h-4 text-[#DA291C]"></i><span>${escapeHTML(item.location)}</span></div>
+                  <div class="flex items-center space-x-2"><i data-lucide="shirt" class="w-4 h-4 text-[#DA291C]"></i><span>Kit: <strong>${escapeHTML(item.clothes)}</strong></span></div>
                 </div>
               </div>
               <div class="mt-4 pt-3 border-t border-[#262626] flex justify-end">
-                <button onclick="openMapsChoiceModal('${item.location.replace(/'/g, "\\'")}')" class="bg-black border border-[#262626] hover:border-[#DA291C] text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center space-x-1 shadow-sm">
+                <button onclick="openMapsChoiceModal('${escapeHTML(item.location).replace(/'/g, "\\'")}')" class="bg-black border border-[#262626] hover:border-[#DA291C] text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center space-x-1 shadow-sm">
                   <i data-lucide="navigation" class="w-3.5 h-3.5 text-[#DA291C]"></i><span>Get Directions</span>
                 </button>
               </div>
@@ -2583,7 +2822,7 @@
         if (player) {
           el.innerHTML = `
             <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#DA291C] to-[#FF3333] border-2 border-white text-white font-mono font-black text-[10px] flex items-center justify-center shadow-lg">#${player.number}</div>
-            <span class="bg-black/90 text-white font-bold text-[8px] px-1.5 py-0.5 rounded mt-0.5 border border-[#DA291C]/50 whitespace-nowrap">${player.name}</span>
+            <span class="bg-black/90 text-white font-bold text-[8px] px-1.5 py-0.5 rounded mt-0.5 border border-[#DA291C]/50 whitespace-nowrap">${escapeHTML(player.name)}</span>
           `;
         } else {
           el.innerHTML = `<div class="w-6 h-6 rounded-full bg-black/60 border border-dashed border-white/50 text-white font-bold text-[8px] flex items-center justify-center">${slot.label}</div>`;
@@ -2601,7 +2840,7 @@
         modal.classList.remove('hidden');
         if (id === 'admin-modal') {
           const dateEl = document.getElementById('form-date');
-          if (dateEl) dateEl.valueAsDate = new Date();
+          if (dateEl) dateEl.value = getLocalTodayStr();
           const container = document.getElementById('player-stats-rows-container');
           if (container) { container.innerHTML = ''; addPlayerStatRow(); }
         }
@@ -2620,7 +2859,7 @@
       const container = document.getElementById('player-stats-rows-container');
       if (!container) return;
       const rowId = `stat-row-${Date.now()}-${Math.floor(Math.random()*1000)}`;
-      const optionsHtml = players.map(p => `<option value="${p.id}">#${p.number} - ${p.name}</option>`).join('');
+      const optionsHtml = players.map(p => `<option value="${p.id}">#${p.number} - ${escapeHTML(p.name)}</option>`).join('');
 
       const div = document.createElement('div');
       div.id = rowId;
@@ -2660,33 +2899,37 @@
       if (!confirm('Delete this announcement?')) return;
       announcements = announcements.filter(a => a.id != id);
       if (supabaseClient) await supabaseClient.from('announcements').delete().eq('id', id).catch(()=>{});
+      saveCacheToLocalStorage();
       renderAnnouncements();
     }
 
     async function handleAnnouncementSubmit(e) {
       e.preventDefault();
       playFeedback();
-      const editId = document.getElementById('ann-edit-id').value;
-      const type = document.getElementById('ann-type').value;
-      const title = document.getElementById('ann-title').value.trim();
-      const content = document.getElementById('ann-content').value.trim();
-      const expires_at = document.getElementById('ann-expires').value;
+      await withSubmitLock('save-ann-btn', async () => {
+        const editId = document.getElementById('ann-edit-id').value;
+        const type = document.getElementById('ann-type').value;
+        const title = document.getElementById('ann-title').value.trim();
+        const content = document.getElementById('ann-content').value.trim();
+        const expires_at = document.getElementById('ann-expires').value;
 
-      if (editId) {
-        const idx = announcements.findIndex(a => a.id == editId);
-        if (idx !== -1) announcements[idx] = { ...announcements[idx], type, title, content, expires_at };
-        if (supabaseClient) await supabaseClient.from('announcements').update({ type, title, content, expires_at }).eq('id', editId).catch(()=>{});
-      } else {
-        if (supabaseClient) {
-          try {
-            const { data } = await supabaseClient.from('announcements').insert([{ type, title, content, expires_at }]).select();
-            if (data && data.length > 0) announcements.unshift(data[0]);
-            else announcements.unshift({ id: Date.now(), type, title, content, expires_at });
-          } catch (err) { announcements.unshift({ id: Date.now(), type, title, content, expires_at }); }
-        } else { announcements.unshift({ id: Date.now(), type, title, content, expires_at }); }
-      }
-      toggleModal('announcement-modal', false);
-      renderAnnouncements();
+        if (editId) {
+          const idx = announcements.findIndex(a => a.id == editId);
+          if (idx !== -1) announcements[idx] = { ...announcements[idx], type, title, content, expires_at };
+          if (supabaseClient) await supabaseClient.from('announcements').update({ type, title, content, expires_at }).eq('id', editId).catch(()=>{});
+        } else {
+          if (supabaseClient) {
+            try {
+              const { data } = await supabaseClient.from('announcements').insert([{ type, title, content, expires_at }]).select();
+              if (data && data.length > 0) announcements.unshift(data[0]);
+              else announcements.unshift({ id: Date.now(), type, title, content, expires_at });
+            } catch (err) { announcements.unshift({ id: Date.now(), type, title, content, expires_at }); }
+          } else { announcements.unshift({ id: Date.now(), type, title, content, expires_at }); }
+        }
+        saveCacheToLocalStorage();
+        toggleModal('announcement-modal', false);
+        renderAnnouncements();
+      });
     }
 
     function openEditMilestone(id) {
@@ -2705,32 +2948,36 @@
       if (!confirm('Delete this milestone?')) return;
       milestones = milestones.filter(m => m.id != id);
       if (supabaseClient) await supabaseClient.from('team_milestones').delete().eq('id', id).catch(()=>{});
+      saveCacheToLocalStorage();
       renderMilestones();
     }
 
     async function handleMilestoneSubmit(e) {
       e.preventDefault();
       playFeedback();
-      const editId = document.getElementById('ms-edit-id').value;
-      const title = document.getElementById('ms-title').value.trim();
-      const target_value = parseInt(document.getElementById('ms-target').value);
-      const category = document.getElementById('ms-category').value;
+      await withSubmitLock('save-ms-btn', async () => {
+        const editId = document.getElementById('ms-edit-id').value;
+        const title = document.getElementById('ms-title').value.trim();
+        const target_value = Math.max(1, sanitizeStat(document.getElementById('ms-target').value));
+        const category = document.getElementById('ms-category').value;
 
-      if (editId) {
-        const idx = milestones.findIndex(m => m.id == editId);
-        if (idx !== -1) milestones[idx] = { ...milestones[idx], title, target_value, category };
-        if (supabaseClient) await supabaseClient.from('team_milestones').update({ title, target_value, category }).eq('id', editId).catch(()=>{});
-      } else {
-        if (supabaseClient) {
-          try {
-            const { data } = await supabaseClient.from('team_milestones').insert([{ title, current_value: 0, target_value, category }]).select();
-            if (data && data.length > 0) milestones.push(data[0]);
-            else milestones.push({ id: Date.now(), title, current_value: 0, target_value, category });
-          } catch (err) { milestones.push({ id: Date.now(), title, current_value: 0, target_value, category }); }
-        } else { milestones.push({ id: Date.now(), title, current_value: 0, target_value, category }); }
-      }
-      toggleModal('milestone-modal', false);
-      renderMilestones();
+        if (editId) {
+          const idx = milestones.findIndex(m => m.id == editId);
+          if (idx !== -1) milestones[idx] = { ...milestones[idx], title, target_value, category };
+          if (supabaseClient) await supabaseClient.from('team_milestones').update({ title, target_value, category }).eq('id', editId).catch(()=>{});
+        } else {
+          if (supabaseClient) {
+            try {
+              const { data } = await supabaseClient.from('team_milestones').insert([{ title, current_value: 0, target_value, category }]).select();
+              if (data && data.length > 0) milestones.push(data[0]);
+              else milestones.push({ id: Date.now(), title, current_value: 0, target_value, category });
+            } catch (err) { milestones.push({ id: Date.now(), title, current_value: 0, target_value, category }); }
+          } else { milestones.push({ id: Date.now(), title, current_value: 0, target_value, category }); }
+        }
+        saveCacheToLocalStorage();
+        toggleModal('milestone-modal', false);
+        renderMilestones();
+      });
     }
 
     function openEditInjury(id) {
@@ -2752,6 +2999,7 @@
       if (!confirm('Remove this recovery log entry?')) return;
       injuries = injuries.filter(i => i.id != id);
       if (supabaseClient) await supabaseClient.from('injuries').delete().eq('id', id).catch(()=>{});
+      saveCacheToLocalStorage();
       renderInjuries();
       updateTacticsRecoverySummary();
     }
@@ -2760,28 +3008,31 @@
       e.preventDefault();
       if (!isAdminUnlocked) return;
       playFeedback();
-      const editId = document.getElementById('inj-edit-id').value;
-      const player_name = document.getElementById('inj-player').value;
-      const injury_type = document.getElementById('inj-type').value.trim();
-      const status = document.getElementById('inj-status').value;
-      const return_date = document.getElementById('inj-returndate').value;
+      await withSubmitLock('save-inj-btn', async () => {
+        const editId = document.getElementById('inj-edit-id').value;
+        const player_name = document.getElementById('inj-player').value;
+        const injury_type = document.getElementById('inj-type').value.trim();
+        const status = document.getElementById('inj-status').value;
+        const return_date = document.getElementById('inj-returndate').value;
 
-      if (editId) {
-        const idx = injuries.findIndex(i => i.id == editId);
-        if (idx !== -1) injuries[idx] = { ...injuries[idx], player_name, injury_type, status, return_date };
-        if (supabaseClient) await supabaseClient.from('injuries').update({ player_name, injury_type, status, return_date }).eq('id', editId).catch(()=>{});
-      } else {
-        if (supabaseClient) {
-          try {
-            const { data } = await supabaseClient.from('injuries').insert([{ player_name, injury_type, status, return_date }]).select();
-            if (data && data.length > 0) injuries.push(data[0]);
-            else injuries.push({ id: Date.now(), player_name, injury_type, status, return_date });
-          } catch (err) { injuries.push({ id: Date.now(), player_name, injury_type, status, return_date }); }
-        } else { injuries.push({ id: Date.now(), player_name, injury_type, status, return_date }); }
-      }
-      toggleModal('injury-modal', false);
-      renderInjuries();
-      updateTacticsRecoverySummary();
+        if (editId) {
+          const idx = injuries.findIndex(i => i.id == editId);
+          if (idx !== -1) injuries[idx] = { ...injuries[idx], player_name, injury_type, status, return_date };
+          if (supabaseClient) await supabaseClient.from('injuries').update({ player_name, injury_type, status, return_date }).eq('id', editId).catch(()=>{});
+        } else {
+          if (supabaseClient) {
+            try {
+              const { data } = await supabaseClient.from('injuries').insert([{ player_name, injury_type, status, return_date }]).select();
+              if (data && data.length > 0) injuries.push(data[0]);
+              else injuries.push({ id: Date.now(), player_name, injury_type, status, return_date });
+            } catch (err) { injuries.push({ id: Date.now(), player_name, injury_type, status, return_date }); }
+          } else { injuries.push({ id: Date.now(), player_name, injury_type, status, return_date }); }
+        }
+        saveCacheToLocalStorage();
+        toggleModal('injury-modal', false);
+        renderInjuries();
+        updateTacticsRecoverySummary();
+      });
     }
 
     function openPlaybookModal() {
@@ -2799,7 +3050,7 @@
       }
       listEl.innerHTML = savedPlaybooks.map(pb => `
         <div class="bg-black border border-[#262626] p-3.5 rounded-xl flex justify-between items-center hover:border-[#DA291C] transition-colors">
-          <div><h4 class="font-bold text-white text-sm">${pb.name || 'Saved Formation'} (${pb.formation_key})</h4><span class="text-[10px] text-slate-400">Saved on ${new Date(pb.created_at).toLocaleDateString()}</span></div>
+          <div><h4 class="font-bold text-white text-sm">${escapeHTML(pb.name || 'Saved Formation')} (${escapeHTML(pb.formation_key)})</h4><span class="text-[10px] text-slate-400">Saved on ${new Date(pb.created_at).toLocaleDateString()}</span></div>
           <div class="flex items-center space-x-2">
             <button onclick="loadPlaybookFromHistory(${pb.id})" class="bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:opacity-90">Load</button>
             <button onclick="deletePlaybook(${pb.id})" class="text-[#DA291C] hover:text-white p-1" title="Delete Lineup"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
@@ -2828,122 +3079,284 @@
       renderPlaybookList();
     }
 
+    // --- MATCH STAT SUBMISSION WITH PLAYER_STATS JSON SNAPSHOT (Item 11 & Item 12) ---
     async function handleFormSubmit(e) {
       e.preventDefault();
       playFeedback();
-      const saveBtn = document.getElementById('save-btn');
-      if (saveBtn) { saveBtn.innerText = "Saving..."; saveBtn.disabled = true; }
+      await withSubmitLock('save-btn', async () => {
+        const opponent = document.getElementById('form-opponent').value.trim();
+        const date = document.getElementById('form-date').value;
+        const ourScore = sanitizeStat(document.getElementById('form-our-score').value);
+        const opponentScore = sanitizeStat(document.getElementById('form-their-score').value);
+        const is_tournament = document.getElementById('form-is-tournament')?.checked || false;
+        const tournament_name = document.getElementById('form-tournament-name')?.value.trim() || null;
 
-      const opponent = document.getElementById('form-opponent').value.trim();
-      const date = document.getElementById('form-date').value;
-      const ourScore = parseInt(document.getElementById('form-our-score').value);
-      const opponentScore = parseInt(document.getElementById('form-their-score').value);
-      const is_tournament = document.getElementById('form-is-tournament')?.checked || false;
-      const tournament_name = document.getElementById('form-tournament-name')?.value.trim() || null;
+        let result = 'DRAW';
+        if (ourScore > opponentScore) result = 'WIN';
+        else if (ourScore < opponentScore) result = 'LOSS';
 
-      let result = 'DRAW';
-      if (ourScore > opponentScore) result = 'WIN';
-      else if (ourScore < opponentScore) result = 'LOSS';
+        let scorers = [];
+        let assisters = [];
+        let playerStatsSnapshot = [];
 
-      let scorers = [];
-      let assisters = [];
-      const rows = document.querySelectorAll('#player-stats-rows-container > div');
-      for (let row of rows) {
-        const playerId = parseInt(row.querySelector('.row-player-select').value);
-        const goalsAdded = parseInt(row.querySelector('.row-goals').value) || 0;
-        const shotsAdded = parseInt(row.querySelector('.row-shots').value) || 0;
-        const assistsAdded = parseInt(row.querySelector('.row-assists').value) || 0;
-        const ycAdded = parseInt(row.querySelector('.row-yc').value) || 0;
-        const rcAdded = parseInt(row.querySelector('.row-rc').value) || 0;
-        const savesAdded = parseInt(row.querySelector('.row-saves').value) || 0;
+        const rows = document.querySelectorAll('#player-stats-rows-container > div');
+        for (let row of rows) {
+          const playerId = parseInt(row.querySelector('.row-player-select').value);
+          const goalsAdded = sanitizeStat(row.querySelector('.row-goals').value);
+          const shotsAdded = sanitizeStat(row.querySelector('.row-shots').value);
+          const assistsAdded = sanitizeStat(row.querySelector('.row-assists').value);
+          const ycAdded = sanitizeStat(row.querySelector('.row-yc').value);
+          const rcAdded = sanitizeStat(row.querySelector('.row-rc').value);
+          const savesAdded = sanitizeStat(row.querySelector('.row-saves').value);
 
-        const player = players.find(p => p.id === playerId);
-        if (player) {
-          player.goals = (player.goals || 0) + goalsAdded;
-          player.shots = (player.shots || 0) + shotsAdded;
-          player.assists = (player.assists || 0) + assistsAdded;
-          player.yc = (player.yc || 0) + ycAdded;
-          player.rc = (player.rc || 0) + rcAdded;
-          player.saves = (player.saves || 0) + savesAdded;
+          const player = players.find(p => p.id === playerId);
+          if (player) {
+            player.goals = (player.goals || 0) + goalsAdded;
+            player.shots = (player.shots || 0) + shotsAdded;
+            player.assists = (player.assists || 0) + assistsAdded;
+            player.yc = (player.yc || 0) + ycAdded;
+            player.rc = (player.rc || 0) + rcAdded;
+            player.saves = (player.saves || 0) + savesAdded;
 
-          if (goalsAdded > 0) scorers.push(`${player.name} (${goalsAdded})`);
-          if (assistsAdded > 0) assisters.push(`${player.name} (${assistsAdded})`);
+            if (goalsAdded > 0) scorers.push(`${player.name} (${goalsAdded})`);
+            if (assistsAdded > 0) assisters.push(`${player.name} (${assistsAdded})`);
 
-          if (supabaseClient) {
-            await supabaseClient.from('players').update({ goals: player.goals, shots: player.shots, assists: player.assists, yc: player.yc, rc: player.rc, saves: player.saves }).eq('id', player.id).catch(()=>{});
+            playerStatsSnapshot.push({
+              playerId: player.id,
+              goals: goalsAdded,
+              shots: shotsAdded,
+              assists: assistsAdded,
+              yc: ycAdded,
+              rc: rcAdded,
+              saves: savesAdded
+            });
+
+            if (supabaseClient) {
+              await supabaseClient.from('players').update({
+                goals: player.goals, shots: player.shots, assists: player.assists, yc: player.yc, rc: player.rc, saves: player.saves
+              }).eq('id', player.id).catch(()=>{});
+            }
+          }
+        }
+
+        const newGame = {
+          id: Date.now(), date, opponent, ourScore, opponentScore, result,
+          scorers: scorers.join(', ') || 'Team Effort',
+          assisters: assisters.join(', ') || 'None',
+          is_tournament, tournament_name,
+          player_stats: playerStatsSnapshot
+        };
+
+        if (supabaseClient) {
+          try {
+            const { data } = await supabaseClient.from('games').insert([{
+              date, opponent, our_score: ourScore, opponent_score: opponentScore, result,
+              scorers: newGame.scorers, assisters: newGame.assisters,
+              is_tournament, tournament_name, player_stats: playerStatsSnapshot
+            }]).select();
+            if (data && data.length > 0) newGame.id = data[0].id;
+          } catch (err) {}
+        }
+
+        games.unshift(newGame);
+        saveCacheToLocalStorage();
+        toggleModal('admin-modal', false);
+        document.getElementById('stats-form').reset();
+        renderAll();
+        renderTournamentSection();
+        if (result === 'WIN') triggerConfetti();
+      });
+    }
+
+    function openEditGameModal(id) {
+      if (!isAdminUnlocked) { promptAdminPin(); return; }
+      playFeedback();
+      const game = games.find(g => g.id == id);
+      if (!game) return;
+      document.getElementById('edit-g-id').value = game.id;
+      document.getElementById('edit-g-opponent').value = game.opponent;
+      document.getElementById('edit-g-date').value = game.date;
+      document.getElementById('edit-g-ourscore').value = game.ourScore !== undefined ? game.ourScore : game.our_score;
+      document.getElementById('edit-g-oppscore').value = game.opponentScore !== undefined ? game.opponentScore : game.opponent_score;
+      document.getElementById('edit-g-istourney').checked = !!game.is_tournament;
+      document.getElementById('edit-g-tourneyname').value = game.tournament_name || '';
+      toggleModal('game-edit-modal', true);
+    }
+
+    async function handleGameEditSubmit(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) return;
+      playFeedback();
+      await withSubmitLock('save-edit-game-btn', async () => {
+        const id = document.getElementById('edit-g-id').value;
+        const opponent = document.getElementById('edit-g-opponent').value.trim();
+        const date = document.getElementById('edit-g-date').value;
+        const ourScore = sanitizeStat(document.getElementById('edit-g-ourscore').value);
+        const opponentScore = sanitizeStat(document.getElementById('edit-g-oppscore').value);
+        const is_tournament = document.getElementById('edit-g-istourney').checked;
+        const tournament_name = document.getElementById('edit-g-tourneyname').value.trim() || null;
+
+        let result = 'DRAW';
+        if (ourScore > opponentScore) result = 'WIN';
+        else if (ourScore < opponentScore) result = 'LOSS';
+
+        const gameIdx = games.findIndex(g => g.id == id);
+        if (gameIdx !== -1) {
+          games[gameIdx] = { ...games[gameIdx], opponent, date, ourScore, opponentScore, our_score: ourScore, opponent_score: opponentScore, result, is_tournament, tournament_name };
+        }
+
+        if (supabaseClient) {
+          await supabaseClient.from('games').update({ opponent, date, our_score: ourScore, opponent_score: opponentScore, result, is_tournament, tournament_name }).eq('id', id).catch(()=>{});
+        }
+        saveCacheToLocalStorage();
+        toggleModal('game-edit-modal', false);
+        renderAll();
+        renderTournamentSection();
+      });
+    }
+
+    // --- STAT ROLLBACK & DELETION SYNC FOR GAMES (Item 11) ---
+    async function deleteGame(id) {
+      if (!isAdminUnlocked) { promptAdminPin(); return; }
+      if (!confirm('Are you sure you want to delete this match record? Any player stats logged in this game will also be rolled back.')) return;
+
+      const targetGame = games.find(g => g.id == id);
+      if (targetGame && Array.isArray(targetGame.player_stats)) {
+        for (const entry of targetGame.player_stats) {
+          const player = players.find(p => p.id === entry.playerId);
+          if (player) {
+            player.goals = Math.max(0, (player.goals || 0) - (entry.goals || 0));
+            player.shots = Math.max(0, (player.shots || 0) - (entry.shots || 0));
+            player.assists = Math.max(0, (player.assists || 0) - (entry.assists || 0));
+            player.yc = Math.max(0, (player.yc || 0) - (entry.yc || 0));
+            player.rc = Math.max(0, (player.rc || 0) - (entry.rc || 0));
+            player.saves = Math.max(0, (player.saves || 0) - (entry.saves || 0));
+
+            if (supabaseClient) {
+              await supabaseClient.from('players').update({
+                goals: player.goals, shots: player.shots, assists: player.assists, yc: player.yc, rc: player.rc, saves: player.saves
+              }).eq('id', player.id).catch(()=>{});
+            }
           }
         }
       }
 
-      const gamePayload = { opponent, date, ourScore, opponentScore, result, scorers, assisters, is_tournament, tournament_name };
-      if (supabaseClient) {
-        try {
-          const { data } = await supabaseClient.from('games').insert([gamePayload]).select();
-          if (data && data.length > 0) games.push(data[0]);
-          else games.push({ id: Date.now(), ...gamePayload });
-        } catch (err) { games.push({ id: Date.now(), ...gamePayload }); }
-      } else { games.push({ id: Date.now(), ...gamePayload }); }
-
-      if (saveBtn) { saveBtn.innerText = "Save Match Stats"; saveBtn.disabled = false; }
-      toggleModal('admin-modal', false);
-      renderTournamentSection();
+      games = games.filter(g => g.id != id);
+      if (supabaseClient) await supabaseClient.from('games').delete().eq('id', id).catch(()=>{});
+      saveCacheToLocalStorage();
       renderAll();
+      renderTournamentSection();
     }
 
-    function openPlayerModal(playerId) {
+    async function handleEditPlayerSubmit(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) { promptAdminPin(); return; }
       playFeedback();
-      const player = players.find(p => p.id === playerId);
+      await withSubmitLock('save-edit-player-btn', async () => {
+        const id = parseInt(document.getElementById('edit-p-id').value);
+        const name = document.getElementById('edit-p-name').value.trim();
+        const number = sanitizeStat(document.getElementById('edit-p-number').value);
+        const pos = document.getElementById('edit-p-pos').value.trim();
+        const goals = sanitizeStat(document.getElementById('edit-p-goals').value);
+        const shots = sanitizeStat(document.getElementById('edit-p-shots').value);
+        const assists = sanitizeStat(document.getElementById('edit-p-assists').value);
+        const yc = sanitizeStat(document.getElementById('edit-p-yc').value);
+        const rc = sanitizeStat(document.getElementById('edit-p-rc').value);
+        const saves = sanitizeStat(document.getElementById('edit-p-saves').value);
+        const avatarInput = document.getElementById('edit-p-avatar');
+
+        const pIndex = players.findIndex(p => p.id === id);
+        if (pIndex !== -1) {
+          players[pIndex] = { ...players[pIndex], name, number, pos, goals, shots, assists, yc, rc, saves, isCaptain: (name === 'CJ' || name === 'Jionni') };
+        }
+
+        if (supabaseClient) {
+          await supabaseClient.from('players').update({ name, number, pos, goals, shots, assists, yc, rc, saves }).eq('id', id).catch(()=>{});
+
+          if (avatarInput && avatarInput.files && avatarInput.files[0]) {
+            const file = avatarInput.files[0];
+            if (file.type.startsWith('image/') && file.size <= 10 * 1024 * 1024) {
+              try {
+                const fileExt = file.name.split('.').pop();
+                const fileName = `avatar_${id}_${Date.now()}.${fileExt}`;
+                const { error: uploadError } = await supabaseClient.storage.from('player-avatars').upload(fileName, file, { cacheControl: '3600', upsert: true });
+
+                if (!uploadError) {
+                  const { data: pubData } = supabaseClient.storage.from('player-avatars').getPublicUrl(fileName);
+                  const avatarUrl = `${pubData.publicUrl}?t=${Date.now()}`;
+                  await supabaseClient.from('user_profiles').upsert({ player_id: id, role: 'Player', avatar_url: avatarUrl }, { onConflict: 'player_id' });
+                  const upIdx = userProfiles.findIndex(u => u.player_id === id);
+                  if (upIdx !== -1) userProfiles[upIdx].avatar_url = avatarUrl;
+                  else userProfiles.push({ player_id: id, role: 'Player', avatar_url: avatarUrl });
+                  if (currentUser && currentUser.playerId === id) {
+                    currentUser.avatar_url = avatarUrl;
+                    try { localStorage.setItem('az_surf_user', JSON.stringify(currentUser)); } catch(err){}
+                  }
+                }
+              } catch (imgErr) {}
+            }
+          }
+        }
+        saveCacheToLocalStorage();
+        toggleModal('player-modal', false);
+        renderAll();
+      });
+    }
+
+    function openPlayerModal(id) {
+      playFeedback();
+      const player = players.find(p => p.id === id);
       if (!player) return;
 
-      const totalTeamGoals = players.reduce((s, p) => s + (p.goals || 0), 0);
-      const totalTeamAssists = players.reduce((s, p) => s + (p.assists || 0), 0);
-      const goalShare = totalTeamGoals > 0 ? Math.round(((player.goals || 0) / totalTeamGoals) * 100) : 0;
-      const assistShare = totalTeamAssists > 0 ? Math.round(((player.assists || 0) / totalTeamAssists) * 100) : 0;
-
-      document.getElementById('pm-badge-num').innerText = `#${player.number}`;
-      document.getElementById('pm-name').innerText = player.name;
-      document.getElementById('pm-pos').innerText = player.pos;
-
-      const capTag = document.getElementById('pm-captain-tag');
-      if (capTag) {
-        if (player.isCaptain) capTag.classList.remove('hidden');
-        else capTag.classList.add('hidden');
-      }
+      const totalTeamGoals = players.reduce((sum, p) => sum + (p.goals || 0), 0);
+      const totalTeamAssists = players.reduce((sum, p) => sum + (p.assists || 0), 0);
+      const goalPct = totalTeamGoals > 0 ? Math.round(((player.goals || 0) / totalTeamGoals) * 100) : 0;
+      const assistPct = totalTeamAssists > 0 ? Math.round(((player.assists || 0) / totalTeamAssists) * 100) : 0;
 
       const profileInfo = userProfiles.find(up => up.player_id === player.id);
-      const optBox = document.getElementById('pm-optional-info');
-      const avatarImg = document.getElementById('pm-avatar-img');
-      const badgeNum = document.getElementById('pm-badge-num');
-      const smsContainer = document.getElementById('pm-sms-container');
-
       const avatarSrc = getPlayerAvatarSrc(player, profileInfo);
-      if (avatarSrc && avatarImg) {
-        avatarImg.src = avatarSrc;
-        avatarImg.classList.remove('hidden');
-        badgeNum.classList.add('hidden');
-      } else if (avatarImg) {
-        avatarImg.classList.add('hidden');
-        badgeNum.classList.remove('hidden');
+      
+      const badgeNumEl = document.getElementById('pm-badge-num');
+      const badgeImgEl = document.getElementById('pm-avatar-img');
+      if (avatarSrc) {
+        badgeImgEl.src = avatarSrc;
+        badgeImgEl.classList.remove('hidden');
+        badgeNumEl.classList.add('hidden');
+      } else {
+        badgeImgEl.classList.add('hidden');
+        badgeNumEl.classList.remove('hidden');
+        badgeNumEl.innerText = `#${player.number}`;
       }
 
-      if (profileInfo && (profileInfo.nickname || profileInfo.phone || profileInfo.bio)) {
-        optBox.classList.remove('hidden');
-        document.getElementById('pm-disp-nickname').innerText = profileInfo.nickname || 'None';
-        document.getElementById('pm-disp-bio').innerText = profileInfo.bio || 'No bio provided.';
-        if (profileInfo.phone && smsContainer) {
-          const cleanPhone = profileInfo.phone.replace(/[^0-9]/g, '');
-          smsContainer.innerHTML = `<a href="sms:${cleanPhone}" class="inline-flex items-center space-x-1.5 bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-600/30 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all mt-1"><i data-lucide="message-square" class="w-3.5 h-3.5"></i><span>Text ${player.name} (${profileInfo.phone})</span></a>`;
-        } else if (smsContainer) { smsContainer.innerHTML = ''; }
-      } else if (optBox) { optBox.classList.add('hidden'); }
-
+      document.getElementById('pm-name').innerText = player.name;
+      document.getElementById('pm-pos').innerText = player.pos;
       document.getElementById('pm-goals').innerText = player.goals || 0;
       document.getElementById('pm-shots').innerText = player.shots || 0;
       document.getElementById('pm-assists').innerText = player.assists || 0;
       document.getElementById('pm-saves').innerText = player.saves || 0;
-      document.getElementById('pm-goal-share').innerText = `${goalShare}%`;
-      document.getElementById('pm-bar-goals').style.width = `${goalShare}%`;
-      document.getElementById('pm-assist-share').innerText = `${assistShare}%`;
-      document.getElementById('pm-bar-assists').style.width = `${assistShare}%`;
+      document.getElementById('pm-goal-share').innerText = `${goalPct}%`;
+      document.getElementById('pm-assist-share').innerText = `${assistPct}%`;
+      document.getElementById('pm-bar-goals').style.width = `${goalPct}%`;
+      document.getElementById('pm-bar-assists').style.width = `${assistPct}%`;
+
+      const optBox = document.getElementById('pm-optional-info');
+      const smsContainer = document.getElementById('pm-sms-container');
+      if (profileInfo && (profileInfo.nickname || profileInfo.phone || profileInfo.bio)) {
+        optBox.classList.remove('hidden');
+        document.getElementById('pm-disp-nickname').innerText = profileInfo.nickname || 'None';
+        document.getElementById('pm-disp-bio').innerText = profileInfo.bio ? `"${profileInfo.bio}"` : 'No bio provided.';
+        if (profileInfo.phone) {
+          const cleanPhone = profileInfo.phone.replace(/[^0-9+]/g, '');
+          smsContainer.innerHTML = `<a href="sms:${cleanPhone}" class="inline-flex items-center space-x-1.5 bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30 font-bold px-3 py-1.5 rounded-xl text-xs transition-all"><i data-lucide="message-square" class="w-3.5 h-3.5"></i><span>Text ${escapeHTML(player.name)} (${escapeHTML(profileInfo.phone)})</span></a>`;
+        } else { smsContainer.innerHTML = ''; }
+      } else {
+        optBox.classList.add('hidden');
+        smsContainer.innerHTML = '';
+      }
+
+      const capTag = document.getElementById('pm-captain-tag');
+      if (player.isCaptain) capTag.classList.remove('hidden');
+      else capTag.classList.add('hidden');
 
       document.getElementById('edit-p-id').value = player.id;
       document.getElementById('edit-p-name').value = player.name;
@@ -2955,133 +3368,58 @@
       document.getElementById('edit-p-yc').value = player.yc || 0;
       document.getElementById('edit-p-rc').value = player.rc || 0;
       document.getElementById('edit-p-saves').value = player.saves || 0;
-
-      const editDetailsBox = document.getElementById('player-edit-details-box');
-      if (editDetailsBox) {
-        if (isAdminUnlocked) editDetailsBox.classList.remove('hidden');
-        else editDetailsBox.classList.add('hidden');
-      }
+      const editAvatarInput = document.getElementById('edit-p-avatar');
+      if (editAvatarInput) editAvatarInput.value = '';
 
       toggleModal('player-modal', true);
     }
 
-    async function handleEditPlayerSubmit(e) {
-      e.preventDefault();
-      if (!isAdminUnlocked) { promptAdminPin(); return; }
-      playFeedback();
-      const saveBtn = document.getElementById('save-edit-player-btn');
-      if (saveBtn) { saveBtn.innerText = 'Saving...'; saveBtn.disabled = true; }
-
-      const id = parseInt(document.getElementById('edit-p-id').value);
-      const name = document.getElementById('edit-p-name').value.trim();
-      const number = parseInt(document.getElementById('edit-p-number').value);
-      const pos = document.getElementById('edit-p-pos').value.trim();
-      const goals = parseInt(document.getElementById('edit-p-goals').value) || 0;
-      const shots = parseInt(document.getElementById('edit-p-shots').value) || 0;
-      const assists = parseInt(document.getElementById('edit-p-assists').value) || 0;
-      const yc = parseInt(document.getElementById('edit-p-yc').value) || 0;
-      const rc = parseInt(document.getElementById('edit-p-rc').value) || 0;
-      const saves = parseInt(document.getElementById('edit-p-saves').value) || 0;
-      const fileInput = document.getElementById('edit-p-avatar');
-
-      const player = players.find(p => p.id === id);
-      if (player) {
-        player.name = name;
-        player.number = number;
-        player.pos = pos;
-        player.goals = goals;
-        player.shots = shots;
-        player.assists = assists;
-        player.yc = yc;
-        player.rc = rc;
-        player.saves = saves;
-        player.isCaptain = (name === 'CJ' || name === 'Jionni');
-
-        if (supabaseClient) {
-          await supabaseClient.from('players').update({ name, number, pos, goals, shots, assists, yc, rc, saves }).eq('id', id).catch(()=>{});
-          if (fileInput && fileInput.files && fileInput.files[0]) {
-            try {
-              const file = fileInput.files[0];
-              const fileExt = file.name.split('.').pop();
-              const fileName = `avatar_${id}_${Date.now()}.${fileExt}`;
-              const { error: uploadError } = await supabaseClient.storage.from('player-avatars').upload(fileName, file, { cacheControl: '3600', upsert: true });
-
-              if (!uploadError) {
-                const { data: pubData } = supabaseClient.storage.from('player-avatars').getPublicUrl(fileName);
-                const avatarUrl = `${pubData.publicUrl}?t=${Date.now()}`;
-                await supabaseClient.from('user_profiles').upsert({ player_id: id, role: 'Player', avatar_url: avatarUrl }, { onConflict: 'player_id' });
-                const idx = userProfiles.findIndex(up => up.player_id === id);
-                if (idx !== -1) userProfiles[idx].avatar_url = avatarUrl;
-                else userProfiles.push({ player_id: id, role: 'Player', avatar_url: avatarUrl });
-              }
-            } catch (imgErr) {}
-          }
-        }
+    function updateTacticsRecoverySummary() {
+      const textEl = document.getElementById('tactics-recovery-text');
+      if (!textEl) return;
+      const injuredList = injuries.filter(i => i.status === 'Out' || i.status === 'Day-to-Day');
+      if (injuredList.length === 0) {
+        textEl.innerText = "All players fully fit and available for selection.";
+        textEl.className = "text-xs text-slate-300";
+      } else {
+        const names = injuredList.map(i => `${i.player_name} (${i.status})`).join(', ');
+        textEl.innerHTML = `⚠️ Players currently on Recovery Log: <strong class="text-white">${escapeHTML(names)}</strong>`;
       }
-
-      if (saveBtn) { saveBtn.innerText = 'Save Player Updates'; saveBtn.disabled = false; }
-      toggleModal('player-modal', false);
-      renderAll();
     }
 
-    function openEditGameModal(gameId) {
+    function changeFormation(val) {
       playFeedback();
-      const game = games.find(g => g.id === gameId);
-      if (!game) return;
-      document.getElementById('edit-g-id').value = game.id;
-      document.getElementById('edit-g-opponent').value = game.opponent;
-      document.getElementById('edit-g-date').value = game.date;
-      document.getElementById('edit-g-ourscore').value = game.ourScore;
-      document.getElementById('edit-g-oppscore').value = game.opponentScore;
-      document.getElementById('edit-g-istourney').checked = !!game.is_tournament;
-      document.getElementById('edit-g-tourneyname').value = game.tournament_name || '';
-      toggleModal('game-edit-modal', true);
+      currentFormationKey = val;
+      renderTacticsBoard();
     }
 
-    async function handleGameEditSubmit(e) {
-      e.preventDefault();
+    function clearPitch() {
       playFeedback();
-      const id = parseInt(document.getElementById('edit-g-id').value);
-      const opponent = document.getElementById('edit-g-opponent').value.trim();
-      const date = document.getElementById('edit-g-date').value;
-      const ourScore = parseInt(document.getElementById('edit-g-ourscore').value);
-      const opponentScore = parseInt(document.getElementById('edit-g-oppscore').value);
-      const is_tournament = document.getElementById('edit-g-istourney').checked;
-      const tournament_name = document.getElementById('edit-g-tourneyname').value.trim() || null;
+      pitchAssignments = {};
+      selectedBenchPlayerId = null;
+      renderTacticsBoard();
+    }
 
-      let result = 'DRAW';
-      if (ourScore > opponentScore) result = 'WIN';
-      else if (ourScore < opponentScore) result = 'LOSS';
+    async function saveTacticsToSupabase() {
+      playFeedback();
+      await withSubmitLock('save-tactics-btn', async () => {
+        if (!supabaseClient) { alert('Lineup saved locally!'); return; }
+        const lineupName = prompt('Enter a name for this lineup (e.g., "Weekend Starting XI"):', `${currentFormationKey} Lineup`);
+        if (lineupName === null) return;
 
-      const game = games.find(g => g.id === id);
-      if (game) {
-        game.opponent = opponent; game.date = date; game.ourScore = ourScore; game.opponentScore = opponentScore;
-        game.result = result; game.is_tournament = is_tournament; game.tournament_name = tournament_name;
-        if (supabaseClient) {
-          await supabaseClient.from('games').update({ opponent, date, ourScore, opponentScore, result, is_tournament, tournament_name }).eq('id', id).catch(()=>{});
+        try {
+          const { data } = await supabaseClient.from('playbook').insert([{ name: lineupName.trim() || `${currentFormationKey} Lineup`, formation_key: currentFormationKey, assignments: pitchAssignments }]).select();
+          if (data && data.length > 0) savedPlaybooks.unshift(data[0]);
+          alert('Lineup saved to team playbook in Supabase!');
+        } catch (err) {
+          alert('Lineup saved locally!');
         }
-      }
-      toggleModal('game-edit-modal', false);
-      renderTournamentSection();
-      renderAll();
-    }
-
-    async function deleteGame(gameId) {
-      if (!confirm('Delete this match?')) return;
-      games = games.filter(g => g.id !== gameId);
-      if (supabaseClient) await supabaseClient.from('games').delete().eq('id', gameId).catch(()=>{});
-      renderTournamentSection();
-      renderAll();
+      });
     }
 
     function setDrawMode(mode) {
       playFeedback();
       drawMode = mode;
-      const canvas = document.getElementById('pitch-drawing-canvas');
-      if (canvas) {
-        if (mode === 'select') canvas.classList.add('pointer-events-none');
-        else canvas.classList.remove('pointer-events-none');
-      }
       ['select', 'pen', 'arrow'].forEach(m => {
         const btn = document.getElementById(`tool-${m}`);
         if (btn) {
@@ -3089,38 +3427,653 @@
           else { btn.classList.remove('bg-[#DA291C]', 'text-white'); btn.classList.add('text-slate-300'); }
         }
       });
+      const canvas = document.getElementById('pitch-drawing-canvas');
+      if (canvas) canvas.style.pointerEvents = (mode === 'select') ? 'none' : 'auto';
     }
 
     function initTacticsCanvas() {
       const canvas = document.getElementById('pitch-drawing-canvas');
       if (!canvas) return;
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-      if (drawMode === 'select') canvas.classList.add('pointer-events-none');
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+      }
       redrawCanvas();
+      canvas.style.pointerEvents = (drawMode === 'select') ? 'none' : 'auto';
 
       canvas.onpointerdown = (e) => {
         if (drawMode === 'select') return;
         isDrawing = true;
-        const rect = canvas.getBoundingClientRect();
-        currentPath = { type: drawMode, points: [{ x: e.clientX - rect.left, y: e.clientY - rect.top }] };
+        const r = canvas.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        currentPath = { type: drawMode, points: [{ x, y }], startX: x, startY: y, endX: x, endY: y };
       };
+
       canvas.onpointermove = (e) => {
-        if (!isDrawing || drawMode === 'select') return;
-        const rect = canvas.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        if (drawMode === 'pen') currentPath.points.push({ x, y });
-        else if (drawMode === 'arrow') currentPath.points[1] = { x, y };
+        if (!isDrawing || !currentPath) return;
+        const r = canvas.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        if (currentPath.type === 'pen') currentPath.points.push({ x, y });
+        else if (currentPath.type === 'arrow') { currentPath.endX = x; currentPath.endY = y; }
         redrawCanvas();
+        drawSinglePath(canvas.getContext('2d'), currentPath);
       };
+
       canvas.onpointerup = () => {
         if (!isDrawing) return;
         isDrawing = false;
-        if (currentPath) drawingPaths.push(currentPath);
-        currentPath = null;
+        if (currentPath) { drawingPaths.push(currentPath); currentPath = null; }
         redrawCanvas();
       };
     }
 
-    function redraw
+    // --- TACTICS CANVAS RESIZE & REDRAW LISTENER (Item 10) ---
+    window.addEventListener('resize', () => {
+      const secTactics = document.getElementById('sec-tactics');
+      if (secTactics && !secTactics.classList.contains('hidden')) {
+        initTacticsCanvas();
+      }
+    });
+
+    function clearCanvas() {
+      playFeedback();
+      drawingPaths = [];
+      redrawCanvas();
+    }
+
+    function redrawCanvas() {
+      const canvas = document.getElementById('pitch-drawing-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawingPaths.forEach(p => drawSinglePath(ctx, p));
+    }
+
+    function drawSinglePath(ctx, path) {
+      ctx.strokeStyle = '#FACC15';
+      ctx.fillStyle = '#FACC15';
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (path.type === 'pen' && path.points.length > 0) {
+        ctx.beginPath();
+        ctx.moveTo(path.points[0].x, path.points[0].y);
+        for (let i = 1; i < path.points.length; i++) ctx.lineTo(path.points[i].x, path.points[i].y);
+        ctx.stroke();
+      } else if (path.type === 'arrow') {
+        const headlen = 12;
+        const dx = path.endX - path.startX;
+        const dy = path.endY - path.startY;
+        const angle = Math.atan2(dy, dx);
+        ctx.beginPath();
+        ctx.moveTo(path.startX, path.startY);
+        ctx.lineTo(path.endX, path.endY);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(path.endX, path.endY);
+        ctx.lineTo(path.endX - headlen * Math.cos(angle - Math.PI / 6), path.endY - headlen * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(path.endX - headlen * Math.cos(angle + Math.PI / 6), path.endY - headlen * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    function renderTacticsBoard() {
+      const slotsContainer = document.getElementById('pitch-slots-container');
+      const benchContainer = document.getElementById('bench-container');
+      const indicator = document.getElementById('tap-mode-indicator');
+      if (!slotsContainer || !benchContainer) return;
+
+      const slots = FORMATIONS[currentFormationKey] || FORMATIONS['4-3-3'];
+      slotsContainer.innerHTML = '';
+
+      if (indicator) {
+        indicator.innerText = selectedBenchPlayerId ? "Now tap a position on the pitch!" : "Tap player to select";
+      }
+
+      slots.forEach((slot, idx) => {
+        const assignedPlayerId = pitchAssignments[idx];
+        const player = players.find(p => p.id === assignedPlayerId);
+        const slotEl = document.createElement('div');
+        slotEl.style.top = slot.top;
+        slotEl.style.left = slot.left;
+        slotEl.className = 'absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center cursor-pointer transition-transform hover:scale-105 select-none pointer-events-auto';
+
+        slotEl.ondragover = (e) => { e.preventDefault(); slotEl.classList.add('scale-110'); };
+        slotEl.ondragleave = () => { slotEl.classList.remove('scale-110'); };
+        slotEl.ondrop = (e) => {
+          e.preventDefault();
+          slotEl.classList.remove('scale-110');
+          const droppedPlayerId = parseInt(e.dataTransfer.getData('text/plain'));
+          if (droppedPlayerId) assignPlayerToSlot(idx, droppedPlayerId);
+        };
+
+        slotEl.onclick = () => {
+          playFeedback();
+          if (selectedBenchPlayerId) {
+            assignPlayerToSlot(idx, selectedBenchPlayerId);
+            selectedBenchPlayerId = null;
+          } else if (player) {
+            delete pitchAssignments[idx];
+            renderTacticsBoard();
+          }
+        };
+
+        if (player) {
+          slotEl.innerHTML = `
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#DA291C] to-[#FF3333] border-2 border-white text-white font-mono font-black text-xs flex items-center justify-center shadow-lg relative">#${player.number}</div>
+            <span class="bg-black/95 text-white font-bold text-[10px] px-2 py-0.5 rounded mt-1 border border-[#DA291C]/50 shadow whitespace-nowrap">${escapeHTML(player.name)}</span>
+          `;
+        } else {
+          slotEl.innerHTML = `
+            <div class="w-10 h-10 rounded-full bg-black/60 border-2 border-dashed ${selectedBenchPlayerId ? 'border-[#DA291C] animate-pulse' : 'border-white/50'} text-white font-bold text-[10px] flex items-center justify-center hover:border-[#DA291C] hover:bg-black/80 transition-colors shadow-inner">${slot.label}</div>
+            <span class="text-white/90 font-semibold text-[9px] mt-0.5 bg-black/50 px-1.5 rounded">${slot.label}</span>
+          `;
+        }
+        slotsContainer.appendChild(slotEl);
+      });
+
+      const assignedIds = Object.values(pitchAssignments);
+      benchContainer.innerHTML = players.map(p => {
+        const isAssigned = assignedIds.includes(p.id);
+        const isSelected = selectedBenchPlayerId === p.id;
+        return `
+          <div draggable="true" ondragstart="event.dataTransfer.setData('text/plain', '${p.id}')" onclick="selectBenchPlayer(${p.id})"
+               class="p-2.5 rounded-xl border flex items-center justify-between cursor-grab active:cursor-grabbing transition-all select-none ${isSelected ? 'bg-[#DA291C]/20 border-[#DA291C]' : isAssigned ? 'bg-black/40 border-[#262626] opacity-50' : 'bg-black border-[#262626] hover:border-[#DA291C]'}">
+            <div class="flex items-center space-x-2.5">
+              <span class="font-mono text-xs font-black text-[#DA291C] w-6">#${p.number}</span>
+              <div>
+                <p class="text-xs font-bold text-white leading-tight">${escapeHTML(p.name)} ${p.isCaptain ? '<span class="text-[#DA291C] text-[10px]">(C)</span>' : ''}</p>
+                <span class="text-[10px] text-slate-400">${escapeHTML(p.pos)}</span>
+              </div>
+            </div>
+            ${isAssigned ? '<span class="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-bold border border-emerald-500/30">On Pitch</span>' : '<i data-lucide="grip-vertical" class="w-4 h-4 text-slate-500"></i>'}
+          </div>
+        `;
+      }).join('');
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+    }
+
+    function selectBenchPlayer(id) {
+      playFeedback();
+      selectedBenchPlayerId = (selectedBenchPlayerId === id) ? null : id;
+      renderTacticsBoard();
+    }
+
+    function assignPlayerToSlot(slotIdx, playerId) {
+      Object.keys(pitchAssignments).forEach(k => {
+        if (pitchAssignments[k] === playerId) delete pitchAssignments[k];
+      });
+      pitchAssignments[slotIdx] = playerId;
+      renderTacticsBoard();
+    }
+
+    function renderMyStats() {
+      if (!currentUser) return;
+      const player = players.find(p => p.id === currentUser.playerId);
+      if (!player) return;
+
+      const numTextEl = document.getElementById('mystats-jersey-num-text');
+      const avatarImgEl = document.getElementById('mystats-avatar-preview');
+      const avatarSrc = getPlayerAvatarSrc(player, currentUser);
+
+      if (avatarSrc) {
+        avatarImgEl.src = avatarSrc;
+        avatarImgEl.classList.remove('hidden');
+        numTextEl.classList.add('hidden');
+      } else {
+        avatarImgEl.classList.add('hidden');
+        numTextEl.classList.remove('hidden');
+        numTextEl.innerText = `#${player.number}`;
+      }
+
+      document.getElementById('mystats-name').innerText = player.name;
+      document.getElementById('mystats-role-badge').innerText = currentUser.role;
+      document.getElementById('mystats-position').innerText = `${player.pos} ${player.isCaptain ? '• Team Captain' : ''}`;
+
+      document.getElementById('mystats-goals').innerText = player.goals || 0;
+      document.getElementById('mystats-shots').innerText = player.shots || 0;
+      document.getElementById('mystats-assists').innerText = player.assists || 0;
+      document.getElementById('mystats-saves').innerText = player.saves || 0;
+      document.getElementById('mystats-cards').innerText = `${player.yc || 0} / ${player.rc || 0}`;
+
+      const contrib = (player.goals || 0) + (player.assists || 0);
+      document.getElementById('mystats-contributions').innerText = contrib;
+
+      const totalCards = (player.yc || 0) + (player.rc || 0);
+      const discEl = document.getElementById('mystats-discipline');
+      if (totalCards === 0) {
+        discEl.innerText = "Perfect 🟢";
+        discEl.className = "text-xl font-black text-emerald-400";
+      } else {
+        discEl.innerText = `${player.yc || 0} Yellow, ${player.rc || 0} Red 🟡`;
+        discEl.className = "text-xl font-black text-amber-400";
+      }
+
+      document.getElementById('mystats-disp-bio').innerText = currentUser.bio ? `"${currentUser.bio}"` : 'No custom bio written yet.';
+      document.getElementById('mystats-disp-nickname').innerText = currentUser.nickname || 'None set';
+      document.getElementById('mystats-disp-phone').innerText = currentUser.phone || 'None set';
+      document.getElementById('mystats-disp-birthday').innerText = currentUser.birthday || 'None set';
+
+      const avgGoals = players.length > 0 ? players.reduce((s, p) => s + (p.goals || 0), 0) / players.length : 0;
+      const avgShots = players.length > 0 ? players.reduce((s, p) => s + (p.shots || 0), 0) / players.length : 0;
+      const avgAssists = players.length > 0 ? players.reduce((s, p) => s + (p.assists || 0), 0) / players.length : 0;
+      const avgSaves = players.length > 0 ? players.reduce((s, p) => s + (p.saves || 0), 0) / players.length : 0;
+
+      const categories = [
+        { label: 'Goals', myVal: player.goals || 0, avgVal: avgGoals, x: 90 },
+        { label: 'Shots', myVal: player.shots || 0, avgVal: avgShots, x: 195 },
+        { label: 'Assists', myVal: player.assists || 0, avgVal: avgAssists, x: 300 },
+        { label: 'Saves', myVal: player.saves || 0, avgVal: avgSaves, x: 405 }
+      ];
+
+      const maxVal = Math.max(10, ...categories.map(c => Math.max(c.myVal, c.avgVal)));
+      const chartGroup = document.getElementById('chart-bars-group');
+      if (chartGroup) {
+        chartGroup.innerHTML = categories.map(c => {
+          const myH = Math.round((c.myVal / maxVal) * 140);
+          const avgH = Math.round((c.avgVal / maxVal) * 140);
+          return `
+            <rect x="${c.x - 24}" y="${170 - myH}" width="20" height="${myH}" rx="4" fill="#DA291C" />
+            <text x="${c.x - 14}" y="${164 - myH}" fill="#FFF" font-size="10" font-weight="bold" text-anchor="middle">${c.myVal}</text>
+            <rect x="${c.x + 4}" y="${170 - avgH}" width="20" height="${avgH}" rx="4" fill="#475569" />
+            <text x="${c.x + 14}" y="${164 - avgH}" fill="#94A3B8" font-size="10" text-anchor="middle">${c.avgVal.toFixed(1)}</text>
+            <text x="${c.x}" y="190" fill="#CBD5E1" font-size="11" font-weight="bold" text-anchor="middle">${c.label}</text>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderAll() {
+      renderStatsAndAnalytics();
+      renderAnnouncements();
+      renderMilestones();
+      renderRoster();
+      renderGames();
+      renderInjuries();
+      renderLeaderboardsAndMetrics();
+      renderSchedule();
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+    }
+
+    function renderAnnouncements() {
+      const container = document.getElementById('announcements-container');
+      if (!container) return;
+
+      const todayStr = getLocalTodayStr();
+      const activeAnnouncements = announcements.filter(a => !a.expires_at || a.expires_at >= todayStr);
+
+      if (activeAnnouncements.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500 bg-[#141414] border border-[#262626] p-4 rounded-xl text-center">No active announcements or birthdays right now.</p>`;
+        return;
+      }
+
+      container.innerHTML = activeAnnouncements.map(ann => {
+        let icon = 'bell';
+        if (ann.type === 'Birthday') icon = 'cake';
+        else if (ann.type === 'Tournament') icon = 'trophy';
+
+        return `
+          <div class="bg-[#141414] border border-[#DA291C]/40 rounded-xl p-4 flex items-center justify-between gap-3 shadow-lg">
+            <div class="flex items-center space-x-3">
+              <div class="p-2.5 bg-gradient-to-br from-[#DA291C] to-[#FF3333] text-white rounded-xl shrink-0 shadow"><i data-lucide="${icon}" class="w-5 h-5"></i></div>
+              <div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-[#DA291C]/15 text-[#DA291C] border border-[#DA291C]/30">${escapeHTML(ann.type)}</span>
+                  <h4 class="font-bold text-white text-sm sm:text-base">${escapeHTML(ann.title)}</h4>
+                </div>
+                <p class="text-xs text-slate-300 mt-1">${escapeHTML(ann.content)}</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-1 shrink-0">
+              <button onclick="openEditAnnouncement('${ann.id}')" class="text-slate-400 hover:text-white p-1.5" title="Edit"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
+              <button onclick="deleteAnnouncement('${ann.id}')" class="text-[#DA291C] hover:text-white p-1.5" title="Delete"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMilestones() {
+      const grid = document.getElementById('milestones-grid');
+      if (!grid) return;
+
+      const totalGoals = players.reduce((s, p) => s + (p.goals || 0), 0);
+      const wins = games.filter(g => g.result === 'WIN').length;
+      const cleanSheets = games.filter(g => g.opponentScore === 0).length;
+
+      if (milestones.length === 0) {
+        grid.innerHTML = `<p class="text-xs text-slate-500 col-span-full py-2 text-center">No milestones tracked yet.</p>`;
+        return;
+      }
+
+      grid.innerHTML = milestones.map(ms => {
+        let current = ms.current_value || 0;
+        if (ms.category === 'Goals') current = totalGoals;
+        else if (ms.category === 'Wins') current = wins;
+        else if (ms.category === 'Defense') current = cleanSheets;
+
+        const pct = Math.min(100, Math.round((current / ms.target_value) * 100));
+        const isDone = current >= ms.target_value;
+
+        return `
+          <div class="bg-black border border-[#262626] p-4 rounded-xl flex flex-col justify-between space-y-2 shadow-inner">
+            <div class="flex justify-between items-center text-xs font-bold">
+              <span class="text-white">${escapeHTML(ms.title)} ${isDone ? '🏆' : ''}</span>
+              <div class="flex items-center space-x-2">
+                <span class="${isDone ? 'text-emerald-400' : 'text-[#DA291C]'} font-mono">${current} / ${ms.target_value}</span>
+                <button onclick="openEditMilestone('${ms.id}')" class="text-slate-400 hover:text-white" title="Edit"><i data-lucide="edit-2" class="w-3.5 h-3.5"></i></button>
+                <button onclick="deleteMilestone('${ms.id}')" class="text-[#DA291C] hover:text-white" title="Delete"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+            <div class="w-full bg-[#141414] rounded-full h-2.5 overflow-hidden border border-[#262626]">
+              <div class="${isDone ? 'bg-emerald-500' : 'bg-gradient-to-r from-[#DA291C] to-[#FF3333]'} h-full transition-all duration-700" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStatsAndAnalytics() {
+      const totalGoals = players.reduce((sum, p) => sum + (p.goals || 0), 0);
+      const totalAssists = players.reduce((sum, p) => sum + (p.assists || 0), 0);
+      const totalSaves = players.reduce((sum, p) => sum + (p.saves || 0), 0);
+      
+      let wins = 0, losses = 0, draws = 0, goalsAgainst = 0;
+      games.forEach(g => {
+        if (g.result === 'WIN') wins++;
+        else if (g.result === 'LOSS') losses++;
+        else if (g.result === 'DRAW') draws++;
+        goalsAgainst += (g.opponentScore || 0);
+      });
+
+      const totalGames = games.length;
+      const winPct = totalGames > 0 ? Math.round((wins / totalGames) * 100) : 0;
+      const drawPct = totalGames > 0 ? Math.round((draws / totalGames) * 100) : 0;
+      const lossPct = totalGames > 0 ? Math.max(0, 100 - winPct - drawPct) : 0;
+
+      document.getElementById('stat-record').innerText = `${wins} - ${losses} - ${draws}`;
+      document.getElementById('stat-total-goals').innerText = totalGoals;
+      document.getElementById('stat-total-assists').innerText = totalAssists;
+      document.getElementById('stat-total-saves').innerText = totalSaves;
+
+      document.getElementById('win-rate-pct').innerText = `${winPct}%`;
+      document.getElementById('goals-per-game').innerText = totalGames > 0 ? (totalGoals / totalGames).toFixed(1) : '0.0';
+      document.getElementById('bar-wins').style.width = `${winPct}%`;
+      document.getElementById('bar-draws').style.width = `${drawPct}%`;
+      document.getElementById('bar-losses').style.width = `${lossPct}%`;
+
+      document.getElementById('metric-win-pct').innerText = `${winPct}%`;
+      const gd = totalGoals - goalsAgainst;
+      document.getElementById('metric-gd').innerText = gd >= 0 ? `+${gd}` : `${gd}`;
+      document.getElementById('metric-gaa').innerText = totalGames > 0 ? (goalsAgainst / totalGames).toFixed(1) : '0.0';
+      document.getElementById('metric-total-games').innerText = totalGames;
+
+      const formContainer = document.getElementById('form-guide-container');
+      if (formContainer) {
+        if (games.length === 0) {
+          formContainer.innerHTML = `<span class="text-xs text-slate-500">No games</span>`;
+        } else {
+          formContainer.innerHTML = games.slice(0, 5).map(g => {
+            if (g.result === 'WIN') return `<span class="w-5 h-5 rounded flex items-center justify-center bg-emerald-500 text-black font-black text-[10px]">W</span>`;
+            if (g.result === 'LOSS') return `<span class="w-5 h-5 rounded flex items-center justify-center bg-rose-500 text-white font-black text-[10px]">L</span>`;
+            return `<span class="w-5 h-5 rounded flex items-center justify-center bg-amber-500 text-black font-black text-[10px]">D</span>`;
+          }).join('');
+        }
+      }
+    }
+
+    function renderLeaderboardsAndMetrics() {
+      const totalGoals = players.reduce((s, p) => s + (p.goals || 0), 0);
+      const totalShots = players.reduce((s, p) => s + (p.shots || 0), 0);
+      const totalAssists = players.reduce((s, p) => s + (p.assists || 0), 0);
+      const totalCards = players.reduce((s, p) => s + (p.yc || 0) + (p.rc || 0), 0);
+      const totalGames = games.length;
+      const cleanSheets = games.filter(g => g.opponentScore === 0).length;
+
+      const shotConvEl = document.getElementById('adv-shot-conversion');
+      const goalContribEl = document.getElementById('adv-goal-contrib');
+      const csRateEl = document.getElementById('adv-cleansheet-rate');
+      const fpEl = document.getElementById('adv-fairplay');
+
+      if (shotConvEl) shotConvEl.innerText = totalShots > 0 ? `${Math.round((totalGoals / totalShots) * 100)}%` : '0%';
+      if (goalContribEl) goalContribEl.innerText = totalGames > 0 ? ((totalGoals + totalAssists) / totalGames).toFixed(1) : '0.0';
+      if (csRateEl) csRateEl.innerText = totalGames > 0 ? `${Math.round((cleanSheets / totalGames) * 100)}%` : '0%';
+      if (fpEl) fpEl.innerText = `${totalCards} Cards`;
+
+      renderLeaderboards();
+    }
+
+    function filterRoster() { renderRoster(); }
+
+    function renderRoster() {
+      const grid = document.getElementById('roster-grid');
+      if (!grid) return;
+
+      const searchTerm = (document.getElementById('roster-search')?.value || '').toLowerCase();
+      const posFilter = document.getElementById('roster-pos-filter')?.value || 'ALL';
+
+      const filtered = players.filter(p => {
+        const matchesName = p.name.toLowerCase().includes(searchTerm) || String(p.number).includes(searchTerm);
+        const matchesPos = posFilter === 'ALL' || p.pos.includes(posFilter);
+        return matchesName && matchesPos;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p class="text-slate-400 text-sm col-span-full py-6 text-center">No players match your filter.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.sort((a,b) => a.number - b.number).map(p => {
+        const profileInfo = userProfiles.find(up => up.player_id === p.id);
+        const avatarSrc = getPlayerAvatarSrc(p, profileInfo);
+        
+        const badgeContent = avatarSrc
+          ? `<img src="${avatarSrc}" alt="${escapeHTML(p.name)}" class="w-full h-full object-cover" onerror="this.outerHTML='#${p.number}'" />`
+          : `#${p.number}`;
+
+        return `
+          <div onclick="openPlayerModal(${p.id})" class="bg-gradient-to-b from-[#141414] to-[#0A0A0A] border border-[#262626] rounded-2xl p-4 hover:border-[#DA291C] transition-all cursor-pointer flex flex-col justify-between group relative overflow-hidden shadow-lg">
+            ${p.isCaptain ? `<div class="absolute top-0 right-0 bg-gradient-to-r from-[#DA291C] to-[#FF3333] text-white text-[10px] font-black px-2.5 py-0.5 rounded-bl-xl shadow">CAPTAIN</div>` : ''}
+            <div class="flex items-center space-x-3 mb-4">
+              <div class="w-11 h-11 rounded-xl bg-black text-[#DA291C] font-mono font-bold text-sm flex items-center justify-center border border-[#DA291C]/40 group-hover:border-[#DA291C] transition-colors shrink-0 shadow-inner overflow-hidden">
+                ${badgeContent}
+              </div>
+              <div>
+                <h3 class="font-bold text-white text-base leading-tight">${escapeHTML(p.name)}</h3>
+                <span class="text-xs text-[#DA291C] font-semibold">${escapeHTML(p.pos)}</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 gap-1 bg-black/80 border border-[#262626] p-2.5 rounded-xl text-center">
+              <div><span class="text-[9px] text-slate-400 uppercase block">G</span><span class="font-bold text-xs text-white">${p.goals || 0}</span></div>
+              <div><span class="text-[9px] text-slate-400 uppercase block">SH</span><span class="font-bold text-xs text-white">${p.shots || 0}</span></div>
+              <div><span class="text-[9px] text-slate-400 uppercase block">A</span><span class="font-bold text-xs text-white">${p.assists || 0}</span></div>
+              <div><span class="text-[9px] text-slate-400 uppercase block">SV</span><span class="font-bold text-xs text-white">${p.saves || 0}</span></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGames() {
+      const container = document.getElementById('games-cards-container');
+      if (!container) return;
+
+      if (games.length === 0) {
+        container.innerHTML = `<p class="text-slate-400 text-sm col-span-full py-6 text-center bg-[#141414] border border-[#262626] rounded-xl">No match history logged yet. Click "+ Stats" at the top right to log a game!</p>`;
+        return;
+      }
+
+      container.innerHTML = games.map(g => {
+        let badgeColor = 'bg-slate-800 text-slate-300';
+        if (g.result === 'WIN') badgeColor = 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+        else if (g.result === 'LOSS') badgeColor = 'bg-rose-500/20 text-rose-400 border border-rose-500/30';
+        else if (g.result === 'DRAW') badgeColor = 'bg-amber-500/20 text-amber-400 border border-amber-500/30';
+
+        const adminGameBtns = isAdminUnlocked ? `
+          <div class="flex items-center space-x-1">
+            <button onclick="openEditGameModal('${g.id}')" class="text-amber-400 hover:text-white p-1" title="Admin Edit Game"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
+            <button onclick="deleteGame('${g.id}')" class="text-rose-400 hover:text-white p-1" title="Admin Delete Game"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
+        ` : '';
+
+        return `
+          <div class="bg-[#141414] border border-[#262626] rounded-2xl p-5 flex flex-col justify-between shadow-xl">
+            <div>
+              <div class="flex justify-between items-center mb-3">
+                <span class="text-xs text-slate-400 font-mono">${escapeHTML(g.date)}</span>
+                <div class="flex items-center space-x-1.5">
+                  ${g.is_tournament ? `<span class="text-[9px] font-black px-2 py-0.5 rounded bg-[#DA291C]/20 text-[#DA291C] border border-[#DA291C]/40 uppercase">🏆 Tourney</span>` : ''}
+                  <span class="text-xs font-extrabold px-2.5 py-0.5 rounded ${badgeColor}">${escapeHTML(g.result)}</span>
+                  ${adminGameBtns}
+                </div>
+              </div>
+              <div class="flex items-center justify-between bg-black border border-[#262626] p-3.5 rounded-xl mb-4 shadow-inner">
+                <div class="text-left">
+                  <span class="text-xs font-bold text-[#DA291C] block">AZ Surf U13</span>
+                  <span class="text-xs text-slate-300 font-semibold">${escapeHTML(g.opponent)}</span>
+                </div>
+                <div class="text-2xl font-black text-white font-mono">${g.ourScore} - ${g.opponentScore}</div>
+              </div>
+            </div>
+            <div class="space-y-1.5 text-xs text-slate-400 border-t border-[#262626] pt-3">
+              ${g.tournament_name ? `<p><strong class="text-[#DA291C]">Event:</strong> ${escapeHTML(g.tournament_name)}</p>` : ''}
+              <p><strong class="text-slate-300">Scorers:</strong> ${escapeHTML(g.scorers || 'None')}</p>
+              <p><strong class="text-slate-300">Assists:</strong> ${escapeHTML(g.assisters || 'None')}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderInjuries() {
+      const grid = document.getElementById('injury-cards-grid');
+      if (!grid) return;
+
+      if (injuries.length === 0) {
+        grid.innerHTML = `<p class="text-slate-400 text-sm col-span-full py-6 text-center bg-[#141414] border border-[#262626] rounded-xl">All squad players are currently healthy and cleared to play! 🟢</p>`;
+        return;
+      }
+
+      grid.innerHTML = injuries.map(inj => {
+        let badgeStyle = 'bg-rose-500/20 text-rose-400 border border-rose-500/30';
+        if (inj.status === 'Day-to-Day') badgeStyle = 'bg-amber-500/20 text-amber-400 border border-amber-500/30';
+        else if (inj.status === 'Full Recovery') badgeStyle = 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+
+        const adminInjBtns = isAdminUnlocked ? `
+          <div class="flex items-center space-x-1">
+            <button onclick="openEditInjury('${inj.id}')" class="text-amber-400 hover:text-white p-1" title="Admin Edit"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
+            <button onclick="deleteInjury('${inj.id}')" class="text-rose-400 hover:text-white p-1" title="Admin Delete"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
+        ` : '';
+
+        return `
+          <div class="bg-[#141414] border border-[#262626] rounded-2xl p-5 flex flex-col justify-between shadow-xl">
+            <div>
+              <div class="flex justify-between items-start mb-3">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded ${badgeStyle}">${escapeHTML(inj.status)}</span>
+                ${adminInjBtns}
+              </div>
+              <h3 class="font-bold text-white text-base mb-1">${escapeHTML(inj.player_name)}</h3>
+              <p class="text-xs text-[#DA291C] font-semibold mb-3">${escapeHTML(inj.injury_type)}</p>
+            </div>
+            <div class="text-xs text-slate-400 border-t border-[#262626] pt-3 flex items-center space-x-2">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#DA291C]"></i>
+              <span>Expected Return: <strong class="text-white">${escapeHTML(inj.return_date)}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLeaderboards() {
+      const renderList = (id, key) => {
+        const ul = document.getElementById(id);
+        if (!ul) return;
+        const sorted = [...players].sort((a, b) => (b[key] || 0) - (a[key] || 0)).slice(0, 5);
+        ul.innerHTML = sorted.map((p, idx) => `
+          <li onclick="openPlayerModal(${p.id})" class="flex items-center justify-between p-2.5 rounded-xl bg-black border border-[#262626] hover:border-[#DA291C] cursor-pointer transition-colors">
+            <div class="flex items-center space-x-3">
+              <span class="font-mono text-xs font-bold ${idx === 0 ? 'text-[#DA291C]' : 'text-slate-500'}">#${idx + 1}</span>
+              <span class="text-xs font-bold text-white">${escapeHTML(p.name)}</span>
+            </div>
+            <span class="font-mono font-bold text-sm text-[#DA291C]">${p[key] || 0}</span>
+          </li>
+        `).join('');
+      };
+      renderList('leaderboard-goals', 'goals');
+      renderList('leaderboard-assists', 'assists');
+      renderList('leaderboard-saves', 'saves');
+    }
+
+    function renderSchedule() {
+      const grid = document.getElementById('schedule-cards-grid');
+      if (!grid) return;
+
+      const sortedSchedule = [...schedule].sort((a, b) => {
+        let isoA = a.dateStr;
+        if (isoA && !isoA.includes('Z') && !isoA.includes('-07:00') && !isoA.includes('+')) isoA += '-07:00';
+        let isoB = b.dateStr;
+        if (isoB && !isoB.includes('Z') && !isoB.includes('-07:00') && !isoB.includes('+')) isoB += '-07:00';
+        return new Date(isoA).getTime() - new Date(isoB).getTime();
+      });
+
+      grid.innerHTML = sortedSchedule.map((item) => {
+        const originalIdx = schedule.indexOf(item);
+        const kitBadgeStyle = item.kitType === 'black'
+          ? 'bg-black text-white border border-slate-600'
+          : 'bg-[#DA291C]/20 text-[#DA291C] border border-[#DA291C]/40';
+
+        const adminSchedControls = isAdminUnlocked ? `
+          <div class="flex items-center space-x-1">
+            <button onclick="openEditScheduleModal(${originalIdx})" class="text-amber-400 hover:text-white p-1" title="Admin Edit"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
+            <button onclick="deleteScheduleItem(${originalIdx})" class="text-rose-400 hover:text-white p-1" title="Admin Delete"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
+        ` : '';
+
+        return `
+          <div class="bg-[#141414] border border-[#262626] rounded-2xl p-5 flex flex-col justify-between shadow-xl">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-[#DA291C]/15 text-[#DA291C] border border-[#DA291C]/30 text-xs font-bold px-2.5 py-0.5 rounded uppercase">${escapeHTML(item.type)}</span>
+                <div class="flex items-center space-x-2">
+                  <span class="text-xs text-slate-400 font-semibold">${escapeHTML(item.time)}</span>
+                  ${adminSchedControls}
+                </div>
+              </div>
+              <h3 class="font-bold text-lg text-white mb-2">${escapeHTML(item.title)}</h3>
+              <p class="text-xs text-slate-400 mb-4 flex items-center space-x-1">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#DA291C] shrink-0"></i><span>${escapeHTML(item.location)}</span>
+              </p>
+
+              <div class="bg-black border border-[#262626] rounded-xl p-3.5 mb-4 space-y-2 shadow-inner">
+                <h4 class="text-[11px] font-bold text-[#DA291C] uppercase tracking-wider flex items-center space-x-1">
+                  <i data-lucide="backpack" class="w-3.5 h-3.5"></i><span>Game Day Gear &amp; Kit</span>
+                </h4>
+                <div class="flex flex-wrap gap-2 text-xs">
+                  <span class="px-2.5 py-1 rounded-lg font-bold ${kitBadgeStyle}">👕 ${escapeHTML(item.clothes)}</span>
+                  <span class="bg-[#141414] text-slate-200 px-2.5 py-1 rounded-lg border border-[#262626]">👟 ${escapeHTML(item.studs)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-[#262626] flex justify-between items-center gap-2">
+              <button onclick="openCalendarChoiceModal(${originalIdx})" class="flex-1 bg-black border border-[#262626] hover:border-[#DA291C] text-slate-200 hover:text-white text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center space-x-1.5 transition-all shadow-sm">
+                <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-[#DA291C]"></i><span>+ Add to Schedule</span>
+              </button>
+              <button onclick="openMapsChoiceModal('${escapeHTML(item.location).replace(/'/g, "\\'")}')" class="flex-1 bg-gradient-to-r from-[#DA291C] to-[#FF3333] hover:opacity-90 text-white text-xs font-bold py-2.5 px-3 rounded-xl flex items-center justify-center space-x-1.5 transition-all shadow-md">
+                <i data-lucide="navigation" class="w-3.5 h-3.5"></i><span>Get Directions</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
